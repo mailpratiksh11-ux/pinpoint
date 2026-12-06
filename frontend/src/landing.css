@@ -137,7 +137,7 @@ h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; font-wei
 .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .seg b { flex: 1; padding: 7px 4px; text-align: center; border-left: 1px solid var(--line); white-space: nowrap; }
 .seg b:first-child { border-left: 0; }
-.seg b.on { background: var(--ink); color: #fff; font-weight: 600; }
+.seg b.on { background: var(--ink); color: var(--paper); font-weight: 600; }
 .rows { display: grid; gap: 2px; }
 .rows b { padding: 4px 8px; border-radius: 6px; }
 .rows b.on { background: var(--tint); font-weight: 700; color: #2a37b3; }
@@ -206,3 +206,11 @@ h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; font-wei
   .city-count { grid-column: 1 / -1; text-align: left; }
   .key { display: none; }
 }
+
+/* ---------- Dark mode: components with fixed light colours ---------- */
+:root[data-theme="dark"] .nav { background: rgba(13, 19, 31, 0.9); }
+:root[data-theme="dark"] #hero-map { background: #10151f; }
+:root[data-theme="dark"] .hero-map figcaption { background: rgba(22, 31, 48, 0.95); }
+:root[data-theme="dark"] .rows b.on { color: var(--fresh-0); }
+:root[data-theme="dark"] .city-bar { background: #20283a; }
+:root[data-theme="dark"] .hero-pin { border-color: #0d131f; }

@@ -3,6 +3,7 @@ import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import { ago, escapeHtml, experienceLabel, freshness, postedMs, safeUrl } from "./format.js";
 import { normalizeOffice, pinPosition } from "./pins.js";
+import { addBasemap } from "./basemap.js";
 
 // leaflet.markercluster extends the global L, so it loads after L is set.
 window.L = L;
@@ -54,13 +55,7 @@ function popupHtml(data, companyId, city, jobs) {
 export function createMap(element, { onCompany }) {
   const map = L.map(element, { zoomControl: true, worldCopyJump: true }).setView([20.6, 78.9], 5);
 
-  // Esri's light grey basemap needs no key. Labels are a layer drawn on top.
-  const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
-  L.tileLayer(`${esri}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
-    maxZoom: 16,
-    attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
-  }).addTo(map);
-  L.tileLayer(`${esri}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16 }).addTo(map);
+  addBasemap(map);
 
   const cluster = L.markerClusterGroup({
     showCoverageOnHover: false,

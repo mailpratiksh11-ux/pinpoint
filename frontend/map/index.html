@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Startup jobs on a map. Filter by when they were posted, experience and role." />
+    <script>
+      (function(){try{var t=localStorage.getItem('pinpoint:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();
+    </script>
+    <meta name="description" content="Jobs on a map. Filter by when they were posted, experience, role and work mode." />
     <title>Pinpoint: job map</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +31,7 @@
         <input id="search" type="search" placeholder="Search job titles or companies" autocomplete="off" />
       </label>
       <p class="stats" id="stats">Loading jobs…</p>
+      <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme"></button>
       <button class="button ghost" id="refresh" type="button">Fetch latest jobs</button>
     </header>
 

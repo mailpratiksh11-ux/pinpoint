@@ -5,6 +5,10 @@ import "./landing.css";
 import { fetchSummary } from "./api.js";
 import { ago, companyHue, freshness, initials } from "./format.js";
 import { pinPosition } from "./pins.js";
+import { addBasemap } from "./basemap.js";
+import { initTheme } from "./theme.js";
+
+initTheme();
 
 const MAP = `${import.meta.env.BASE_URL}map/`;
 const $ = (id) => document.getElementById(id);
@@ -39,11 +43,7 @@ function heroMap(city) {
   }).setView([city.lat, city.lng], 12);
   // Credit in the top corner, clear of the caption along the bottom.
   L.control.attribution({ position: "topright", prefix: false }).addTo(map);
-  const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
-  L.tileLayer(`${esri}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
-    maxZoom: 16,
-    attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
-  }).addTo(map);
+  addBasemap(map, { labels: false });
 
   // Newest first, so the freshest pins land first and sit on top.
   const pins = [...city.pins].sort((a, b) => (b.newest ?? "").localeCompare(a.newest ?? ""));

@@ -1,5 +1,8 @@
 import "./tokens.css";
 import "./styles.css";
+import { initTheme } from "./theme.js";
+
+initTheme();
 import { canRefresh, fetchJobs, requestRefresh } from "./api.js";
 import { createMap } from "./map.js";
 import { saved, toggleSaved } from "./saved.js";

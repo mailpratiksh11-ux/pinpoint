@@ -22,7 +22,7 @@ body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; ove
 }
 .button:hover { border-color: #c3cbd9; }
 .button:disabled { color: var(--ink-soft); cursor: progress; }
-.button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .button.ghost { background: transparent; }
 .button.ghost:hover { background: var(--surface); }
 
@@ -326,7 +326,7 @@ select {
 .legend .ring.approx { background: none; border: 1.5px dashed var(--ink-soft); box-shadow: none; }
 .cluster {
   display: grid; place-items: center;
-  border-radius: 50%; background: var(--ink); color: #fff;
+  border-radius: 50%; background: var(--cluster); color: #fff;
   font-weight: 700; font-size: 12px;
   border: 3px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 1px 4px rgba(24, 32, 46, 0.35);
@@ -403,3 +403,17 @@ select {
   .legend { left: 10px; right: 10px; bottom: 10px; gap: 8px; }
   .legend-title { display: none; }
 }
+
+/* ---------- Dark mode: components with fixed light colours ---------- */
+:root[data-theme="dark"] .chip { background: #223049; color: #c7d2e6; }
+:root[data-theme="dark"] .chip.quiet { background: #121a28; color: var(--ink-soft); }
+:root[data-theme="dark"] .chip.mode { background: #15322b; color: #8fd3c0; }
+:root[data-theme="dark"] .chip.new { background: var(--fresh-0); color: #0d131f; }
+:root[data-theme="dark"] .job:hover { background: #1b2436; }
+:root[data-theme="dark"] .tag { background: var(--tint); border-color: #35406a; color: #aab4f6; }
+:root[data-theme="dark"] #map { background: #10151f; }
+:root[data-theme="dark"] .legend { background: rgba(22, 31, 48, 0.95); }
+:root[data-theme="dark"] .leaflet-popup-content-wrapper,
+:root[data-theme="dark"] .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
+:root[data-theme="dark"] .pin { border-color: #0d131f; }
+:root[data-theme="dark"] .legend .ring.approx { border-color: var(--ink-soft); }
