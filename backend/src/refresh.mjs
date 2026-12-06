@@ -11,6 +11,12 @@ import { loadOffices, lookUpOffices } from "./offices.mjs";
 
 const CONCURRENCY = 6;
 
+// Systems that rate-limit bursts across all their boards: these boards are
+// read one at a time, with this pause between them, while every other
+// system's boards are read in parallel. (Workable answered 429 to six
+// boards requested together from GitHub's servers.)
+const ONE_AT_A_TIME_MS = { workable: 3_000, workday: 15_000 };
+
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 async function mapLimit(items, limit, fn) {
@@ -27,7 +33,7 @@ export async function refreshJobs({ log = () => {} } = {}) {
   const jobs = [];
   const errors = [];
 
-  await mapLimit(list, CONCURRENCY, async (company) => {
+  const readBoard = async (company) => {
     const slug = slugify(company.name);
     const read = SOURCES[company.ats];
     if (!read) {
@@ -62,7 +68,23 @@ export async function refreshJobs({ log = () => {} } = {}) {
       errors.push({ company: company.name, error: String(error.message ?? error) });
       log(`  ${company.name}: failed (${error.message ?? error})`);
     }
+  };
+
+  // Rate-limited systems each get one queue; everything else runs in parallel
+  // alongside them.
+  const queued = new Map();
+  const parallel = [];
+  for (const company of list) {
+    if (ONE_AT_A_TIME_MS[company.ats] === undefined) parallel.push(company);
+    else queued.set(company.ats, [...(queued.get(company.ats) ?? []), company]);
+  }
+  const queues = [...queued].map(async ([ats, boards]) => {
+    for (const [i, company] of boards.entries()) {
+      if (i) await new Promise((r) => setTimeout(r, ONE_AT_A_TIME_MS[ats]));
+      await readBoard(company);
+    }
   });
+  await Promise.all([mapLimit(parallel, CONCURRENCY, readBoard), ...queues]);
 
   const usedCities = new Set(jobs.flatMap((j) => j.cities));
   const output = {
