@@ -1,0 +1,16 @@
+{
+  "name": "pinpoint-backend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Fetches startup jobs from public job boards and serves them as an API.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch-path=src src/server.mjs",
+    "fetch": "node src/fetch.mjs",
+    "discover": "node src/discover.mjs"
+  }
+}

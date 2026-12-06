@@ -1,0 +1,17 @@
+{
+  "name": "pinpoint",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Startup jobs on a map, filtered by when they were posted, experience and role.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm --prefix frontend install",
+    "dev": "node scripts/dev.mjs",
+    "fetch": "npm --prefix backend run fetch",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start"
+  }
+}

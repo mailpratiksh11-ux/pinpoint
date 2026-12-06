@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Startup jobs on a map. Filter by when they were posted, experience and role." />
+    <title>Pinpoint: job map</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+    />
+  </head>
+  <body data-view="list">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Pinpoint home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5c-4 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3-6.9-7-6.9Z" />
+          <circle cx="12" cy="9.5" r="2.6" />
+        </svg>
+        Pinpoint
+      </a>
+      <label class="search">
+        <span class="visually-hidden">Search job titles or companies</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
+        <input id="search" type="search" placeholder="Search job titles or companies" autocomplete="off" />
+      </label>
+      <p class="stats" id="stats">Loading jobs…</p>
+      <button class="button ghost" id="refresh" type="button">Fetch latest jobs</button>
+    </header>
+
+    <nav class="tabs" aria-label="Show">
+      <button type="button" data-view="list" aria-pressed="true">List</button>
+      <button type="button" data-view="map" aria-pressed="false">Map</button>
+    </nav>
+
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button class="link" id="clear" type="button" hidden>Clear all</button>
+          <button class="icon-button close-filters" id="close-filters" type="button" aria-label="Close filters">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+          </button>
+        </div>
+
+        <section class="facet">
+          <h3 id="posted-label">Posted</h3>
+          <div class="options" id="range" role="group" aria-labelledby="posted-label"></div>
+        </section>
+
+        <section class="facet">
+          <h3 id="exp-label">Experience</h3>
+          <div class="options" id="experience" role="group" aria-labelledby="exp-label"></div>
+          <p class="hint">Years come from the job description. Where it gives none, they are estimated from the title.</p>
+        </section>
+
+        <section class="facet">
+          <h3 id="mode-label">Work mode</h3>
+          <div class="options" id="modes" role="group" aria-labelledby="mode-label"></div>
+        </section>
+
+        <section class="facet">
+          <h3 id="role-label">Role</h3>
+          <div class="role-groups" id="roles" role="group" aria-labelledby="role-label"></div>
+        </section>
+
+        <section class="facet">
+          <h3><label for="city">City</label></h3>
+          <select id="city"></select>
+        </section>
+
+        <section class="facet">
+          <label class="switch">
+            <input id="saved-only" type="checkbox" />
+            <span>Saved jobs only <span class="count" id="saved-count"></span></span>
+          </label>
+        </section>
+
+        <button class="button primary show-results" id="show-results" type="button">Show jobs</button>
+      </aside>
+      <div class="scrim" id="scrim" hidden></div>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-head">
+          <h1 id="results-title">Jobs</h1>
+          <div class="results-tools">
+            <button class="button ghost open-filters" id="open-filters" type="button">
+              Filters <span class="badge" id="filter-count" hidden></span>
+            </button>
+            <label class="sort">
+              <span class="visually-hidden">Sort jobs</span>
+              <select id="sort">
+                <option value="newest">Newest first</option>
+                <option value="experience">Least experience first</option>
+                <option value="company">Company A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="active" id="active" aria-label="Active filters"></div>
+        <ol class="jobs" id="jobs" aria-live="polite"></ol>
+        <button class="button more" id="more" type="button" hidden>Show more jobs</button>
+      </section>
+
+      <main class="map-pane">
+        <div id="map" aria-label="Map of companies hiring"></div>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-title">Newest role</span>
+          <span><i class="dot f0"></i>Today</span>
+          <span><i class="dot f1"></i>This week</span>
+          <span><i class="dot f2"></i>This month</span>
+          <span><i class="dot f3"></i>Older</span>
+          <span class="legend-break"><i class="ring"></i>Office</span>
+          <span><i class="ring approx"></i>City area</span>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

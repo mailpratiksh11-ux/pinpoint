@@ -1,0 +1,72 @@
+# Publishes the site on GitHub Pages and refreshes the jobs every 6 hours.
+# No server: GitHub fetches the job boards, builds the page with the jobs
+# beside it, and publishes both.
+#
+# One-time setup: repository Settings > Pages > Source: "GitHub Actions".
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Offices found on earlier runs, so each is looked up only once.
+      - uses: actions/cache@v4
+        with:
+          path: backend/offices.json
+          key: offices-${{ github.run_id }}
+          restore-keys: offices-
+
+      - name: Fetch jobs and look up new offices
+        run: npm --prefix backend run fetch
+        env:
+          OFFICE_LOOKUPS: "150"
+
+      - name: Build the site
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+          cp backend/data/jobs.json frontend/dist/jobs.json
+          cp backend/data/summary.json frontend/dist/summary.json
+        env:
+          VITE_STATIC: "1"
+          # A <user>.github.io repository is served from the root; others from /<repository>/.
+          BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

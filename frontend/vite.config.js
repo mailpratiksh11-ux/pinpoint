@@ -1,0 +1,25 @@
+import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
+
+const page = (path) => fileURLToPath(new URL(path, import.meta.url));
+
+// In development the frontend runs on 5173 and passes /api to the backend.
+// BASE_PATH is the folder the site is served from, e.g. /pinpoint/ on
+// GitHub Pages. VITE_API_URL and VITE_STATIC are read in src/api.js.
+export default defineConfig({
+  base: process.env.BASE_PATH ?? "/",
+  server: {
+    port: 5173,
+    proxy: {
+      "/api": process.env.API_PROXY_TARGET ?? "http://localhost:4000",
+    },
+  },
+  build: {
+    outDir: "dist",
+    chunkSizeWarningLimit: 800,
+    // Two pages: the landing page at / and the job map at /map/.
+    rollupOptions: {
+      input: { landing: page("./index.html"), map: page("./map/index.html") },
+    },
+  },
+});

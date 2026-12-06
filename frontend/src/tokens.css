@@ -1,0 +1,38 @@
+/*
+  Pinpoint shared tokens: colours, type and base rules for the landing page and the map.
+  Indigo is spent on freshness and selection only; everything else is ink on cool paper.
+*/
+:root {
+  --paper: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #18202e;
+  --ink-soft: #566074;
+  --ink-faint: #8a93a5;
+  --line: #dce2ec;
+  --tint: #eef0fd;
+  --fresh-0: #3446e0; /* posted today */
+  --fresh-1: #6f7ef0; /* this week */
+  --fresh-2: #aeb7f4; /* this month */
+  --fresh-3: #b9bfc9; /* older */
+  --radius: 10px;
+  --topbar: 64px;
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+/* Component display rules must not override the hidden attribute. */
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--fresh-0); outline-offset: 2px; }
+svg { flex: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

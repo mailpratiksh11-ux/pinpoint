@@ -1,0 +1,193 @@
+# Exact job boards to add with `npm run discover`. One per line:
+#   system  board-name  Company Name
+# system is greenhouse, lever, ashby, smartrecruiters, workable, recruitee or breezy;
+# board-name is the part of the careers address after the system's domain,
+# e.g. jobs.lever.co/hevodata -> lever hevodata. A board is only added when it
+# has jobs in an Indian city. Found by searching each system's job pages for
+# Indian cities.
+
+lever endpointclinical Endpoint Clinical
+lever zimperium Zimperium
+lever saviynt Saviynt
+lever weekdayworks Weekday
+lever acceldata Acceldata
+lever safe Safe Security
+lever brillio-2 Brillio
+lever hevodata Hevo Data
+lever paytmpayments Paytm Payments Services
+lever smart-working-solutions Smart Working Solutions
+lever thinkahead AHEAD
+lever acronaviation Acron Aviation
+lever Wayground Wayground
+
+greenhouse emergentlabsinc Emergent Labs
+greenhouse karya Karya
+greenhouse instawork Instawork
+greenhouse kraftonindia KRAFTON India
+greenhouse hackerrank HackerRank
+greenhouse konovo Konovo
+greenhouse hyreo Hyreo
+greenhouse cloudsek CloudSEK
+greenhouse sigmoid Sigmoid
+greenhouse gleanwork Glean
+greenhouse capco Capco
+greenhouse neuraflash NeuraFlash
+greenhouse neweratech New Era Technology
+greenhouse xebiaapac Xebia
+greenhouse doordashindia DoorDash India
+greenhouse liveperson LivePerson
+greenhouse saucelabs Sauce Labs
+greenhouse agoda Agoda
+greenhouse anaplan Anaplan
+greenhouse pay2dc PayPay India
+greenhouse sonymusicentertainment Sony Music
+greenhouse sumologic Sumo Logic
+greenhouse liberis Liberis
+greenhouse putnamassociatesllc Putnam Associates
+
+ashby Commure Commure
+ashby aiprise AiPrise
+ashby netgear NETGEAR
+ashby collinear-ai Collinear AI
+ashby Meraki-Labs Meraki Labs
+ashby handshake Handshake
+ashby sardine Sardine
+ashby axelera Axelera AI
+ashby qlub qlub
+ashby uipath UiPath
+ashby thoughtworks Thoughtworks
+ashby sentilink SentiLink
+ashby diagrid Diagrid
+ashby certifyos CertifyOS
+ashby 3y-health 3Y Health
+ashby bjakcareer Bjak
+ashby interview-kickstart Interview Kickstart
+ashby reacher Reacher
+
+workable mercari-india Mercari India
+workable lokal-app Lokal
+workable crewai CrewAI
+workable leucine Leucine
+workable intellectsoft Intellectsoft
+workable richpanel-1 Richpanel
+workable weekday-1 Weekday AI
+workable gsstech-group GSSTech Group
+workable interpath-advisory Interpath Advisory
+workable mrsool-3 Mrsool
+workable accellor Accellor
+
+breezy nexthire Nexthire
+breezy commutatus Commutatus
+breezy knowcross Knowcross
+breezy falkonry Falkonry
+
+lever extremenetworks Extreme Networks
+lever levelai Level AI
+lever xsolla Xsolla
+lever Sprinto Sprinto
+lever sambatv Samba TV
+lever jumpcloud JumpCloud
+
+greenhouse sonicwall SonicWall
+greenhouse turing Turing
+greenhouse commerceiq CommerceIQ
+greenhouse degreed Degreed
+greenhouse zetaglobal Zeta Global
+greenhouse tenstorrent Tenstorrent
+greenhouse vmlenterprisesolutions VML Enterprise Solutions
+
+ashby Redis Redis
+ashby junipersquare Juniper Square
+ashby glomo Glomopay
+ashby kong Kong
+ashby fin Fin
+
+workable articore-group Articore Group
+workable corouter-solutions-pvt-ltd Corouter Solutions
+workable appsforbharat AppsForBharat
+workable piggy Piggy
+workable maker-lab Maker Lab
+workable creators Creators Lab
+workable appfoster Appfoster
+
+smartrecruiters PHONEPELIMITED PhonePe
+smartrecruiters Eurofins Eurofins
+smartrecruiters ProcoreTechnologies Procore
+smartrecruiters Conga Conga
+
+# Round 4 (job type x city searches)
+lever jobgether Jobgether
+lever coupa Coupa
+lever wmg Warner Music Group
+lever protolabs Protolabs
+lever portcast Portcast
+lever fireworkhq Firework
+lever kenko Kenko AI
+lever vendavo Vendavo
+lever balbix Balbix
+lever gushwork Gushwork
+lever dozee Dozee
+lever dlocal dLocal
+
+greenhouse fluxon Fluxon
+greenhouse singlestore SingleStore
+greenhouse etec energytec.ai
+greenhouse coherehealth Cohere Health
+greenhouse prodigal Prodigal
+greenhouse karat Karat
+greenhouse miqdigital MiQ Digital
+greenhouse commvault Commvault
+greenhouse mesh Mesh
+greenhouse mitsogoinc Mitsogo
+greenhouse devrev DevRev
+greenhouse purestorage Pure Storage
+greenhouse anthropic Anthropic
+greenhouse twinhealth Twin Health
+greenhouse arcesiumllc Arcesium
+greenhouse enterpret Enterpret
+
+ashby ciroos Ciroos
+ashby hen-technologies HEN Technologies
+ashby kaigentic kAIgentic
+ashby bidgely-inc Bidgely
+ashby playpowerlabs PlayPower Labs
+ashby airwallex Airwallex
+ashby nubank Nubank
+ashby pear-vc Pear VC portfolio
+ashby supa Supa Health
+ashby kiloforge Kiloforge
+ashby pravah Pravah
+ashby Clera Clera
+ashby coram-ai Coram AI
+ashby coderabbit CodeRabbit
+ashby harvey Harvey
+ashby surveymonkey SurveyMonkey
+ashby Wisdom-AI Wisdom AI
+ashby lyric Lyric
+ashby gen-digital Gen Digital
+ashby freehand Freehand
+ashby liveramp-inc LiveRamp
+ashby hyde Hyde
+
+smartrecruiters Sutherland Sutherland
+smartrecruiters WNSGlobalServices144 WNS Global Services
+smartrecruiters Ramboll3 Ramboll
+smartrecruiters Endava Endava
+smartrecruiters Colliers1 Colliers
+smartrecruiters AspireSystems1 Aspire Systems
+smartrecruiters CRUX1 CRUX
+smartrecruiters LouisDreyfusCompany Louis Dreyfus Company
+
+workable youtrip YouTrip
+workable digitals Digitals AI
+workable landytech Landytech
+workable tokamak-energy Tokamak Energy
+workable elevation-capital-3 Elevation Capital
+workable deltaexchange Delta Exchange
+workable a2mac1 A2MAC1
+workable supportyourapp SupportYourApp
+workable antarcticaglobal Antarctica Global
+workable navig8 Navig8
+workable fe-fundinfo FE fundinfo
+workable vapgroup VAP Group
+workable blast BLAST

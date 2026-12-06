@@ -1,0 +1,198 @@
+# Pinpoint
+
+Startup jobs on a map. Filter by when a job was posted, the experience it
+asks for, role and city, save jobs, and share any filtered view as a link.
+
+```
+job-map/
+  backend/     Node API: fetches job boards, works out city, role and experience
+  frontend/    Vite app: map, filters and job list
+  scripts/     dev.mjs runs both together
+```
+
+## Run it
+
+Needs Node.js 20 or newer.
+
+```bash
+npm run setup     # installs the frontend's packages (the backend has none)
+npm run dev       # backend on :4000, frontend on :5173
+```
+
+Open http://localhost:5173 for the landing page; the job map is at
+http://localhost:5173/map/. The first start fetches jobs, which takes a minute
+or two. The backend fetches again every 6 hours; "Fetch latest jobs" in the
+page fetches on demand.
+
+### One server, for hosting
+
+```bash
+npm run build     # builds the frontend into frontend/dist
+npm start         # backend serves the API and the built site on :4000
+```
+
+## Put it online
+
+### GitHub Pages (free, no server)
+
+`.github/workflows/pages.yml` fetches the jobs every 6 hours, builds the site
+with the job list beside it, and publishes it. Nothing runs between updates,
+so it costs nothing.
+
+1. Create a **public** repository on GitHub (Pages is free for public ones) and push this folder to it.
+2. In the repository: **Settings > Pages > Source: GitHub Actions**.
+3. Open **Actions > Publish site > Run workflow** for the first build (about 5 minutes).
+
+The site is then at `https://<your-user>.github.io/<repository>/`. It updates
+itself every 6 hours; the "Fetch latest jobs" button is hidden there.
+
+### Render (one server, fetch on demand)
+
+`render.yaml` runs the backend, which serves the API and the site. In Render:
+**New > Blueprint**, pick the repository. On the free plan the server sleeps
+when unused and takes a minute to wake.
+
+### Frontend and backend on different hosts
+
+Build the frontend with the backend's address, and allow the frontend's origin
+on the backend:
+
+```bash
+VITE_API_URL=https://api.example.com npm run build     # frontend
+CORS_ORIGIN=https://jobs.example.com npm start          # backend
+```
+
+## Backend
+
+| Route               | What it does                                                    |
+| ------------------- | --------------------------------------------------------------- |
+| `GET /api/jobs`     | All jobs, companies, cities and roles. Gzipped, with an ETag.   |
+| `GET /api/summary`  | A few KB for the landing page: totals, top cities and companies, Bengaluru's pins. |
+| `GET /api/health`   | When the jobs were fetched and whether a fetch is running.      |
+| `POST /api/refresh` | Fetch the job boards now. Within 10 minutes of the last fetch it returns the current data instead. |
+
+Settings, as environment variables:
+
+| Variable                   | Default               | Meaning                                            |
+| -------------------------- | --------------------- | -------------------------------------------------- |
+| `PORT`                     | `4000`                |                                                    |
+| `REFRESH_HOURS`            | `6`                   | How often jobs are fetched                         |
+| `REFRESH_COOLDOWN_MINUTES` | `10`                  | Minimum gap between manual fetches                 |
+| `REFRESH_TOKEN`            | none                  | If set, `POST /api/refresh` needs header `x-refresh-token` |
+| `CORS_ORIGIN`              | `*`                   | Site allowed to call the API                       |
+| `FRONTEND_DIST`            | `../frontend/dist`    | Built site to serve, if the folder exists          |
+
+Set `REFRESH_TOKEN` on a public server, so strangers can't trigger fetches.
+
+`npm run fetch` fetches once without starting the server.
+
+### Where jobs come from
+
+| System          | API                                                             | Posted date       |
+| --------------- | --------------------------------------------------------------- | ----------------- |
+| Greenhouse      | `boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true`  | `first_published` |
+| Lever           | `api.lever.co/v0/postings/{board}?mode=json`                    | `createdAt`       |
+| Ashby           | `api.ashbyhq.com/posting-api/job-board/{board}`                 | `publishedAt`     |
+| SmartRecruiters | `api.smartrecruiters.com/v1/companies/{board}/postings`         | `releasedDate`    |
+| Workable        | `apply.workable.com/api/v1/widget/accounts/{board}?details=true` | `published_on`    |
+| Recruitee       | `{board}.recruitee.com/api/offers/`                             | `published_at`    |
+| Breezy          | `{board}.breezy.hr/json`                                        | `published_date`  |
+
+The posted date is when a job was first published, so "Today" means new today.
+
+Not supported: **Workday** and **Darwinbox** refuse automated requests (HTTP
+429 and 403), and **Zoho Recruit** has no public jobs feed. Companies hiring
+only through those can't be added.
+
+### Find more companies
+
+Two lists feed `npm --prefix backend run discover`:
+
+- `backend/boards.txt`: exact boards, one per line as `system board-name Company`.
+  The best source is a web search limited to one system's job pages for an
+  Indian city, e.g. `site:jobs.lever.co Bengaluru`; the board name is the part
+  of each result's address after the domain.
+- `backend/candidates.txt`: company names. Board names are guessed from each
+  name on Greenhouse, Lever, Ashby and SmartRecruiters. (Workable rate-limits
+  callers that ask for boards that don't exist, so it is only used with exact
+  names.)
+
+A board is added only when it has jobs in an Indian city. A guessed name can
+still belong to a different company with jobs in India (the "stage" board is
+KKR, not the Stage app), so check new names in the printed list. Then run
+`npm run fetch`.
+
+### Real office pins
+
+After each fetch, every company and city with jobs is looked up once on
+OpenStreetMap (Nominatim), one lookup a second, following its usage policy.
+A result is used only when OpenStreetMap lists it as an office or building
+whose name contains the company's name, within 40 km of the city. Results are
+kept in `backend/offices.json`; misses are retried after 60 days.
+
+On the map, solid pins are offices; pins with a dashed edge are placed in the
+city area because the office isn't on OpenStreetMap. Exact coordinates in
+`companies.json` (below) always win. Set `OFFICE_LOOKUPS=0` to skip lookups.
+
+### How each job is classified (`backend/src/classify/`)
+
+- **Experience** (`experience.mjs`): read from the description ("3+ years",
+  "2–5 years of experience"), counting a number only when "experience" or a
+  similar word is nearby. "3+ years" is treated as 3–6. When the description
+  gives no years, the title gives an estimate (intern 0–1, senior 4–8, staff or
+  lead 7–12, director 10+, otherwise 2–5), and the page marks it "(est.)".
+  About two thirds of jobs state their years.
+- **Role** (`roles.mjs`): about 45 families in 10 groups (for example
+  Engineering > Backend, Mobile, DevOps; Sales > Field sales, Deal desk), by
+  keywords in the title, then the department. Links can name a family
+  (`role=eng_backend`) or a whole group (`role=engineering`).
+- **Work mode** (`workMode.mjs`): on-site, hybrid or remote. The job board's
+  own field comes first (Lever, Ashby, Workable, SmartRecruiters), then the
+  location and title ("Hybrid - New York"), then plain statements in the
+  description ("this is a hybrid role"). Otherwise it is "Not stated".
+- **City** (`cities.mjs`): location names matched to cities, including aliases
+  such as Bangalore and Gurgaon. Jobs naming only a country are listed without
+  a pin.
+
+### Add a company
+
+Find its board name in its careers address, such as
+`job-boards.greenhouse.io/razorpaysoftwareprivatelimited`,
+`jobs.lever.co/meesho` or `jobs.ashbyhq.com/sarvam`, and add it to
+`backend/companies.json`:
+
+```json
+{ "name": "Meesho", "ats": "lever", "board": "meesho" }
+```
+
+To pin a company at an office yourself (this wins over OpenStreetMap):
+
+```json
+{ "name": "Razorpay", "ats": "greenhouse", "board": "razorpaysoftwareprivatelimited",
+  "offices": { "bengaluru": [12.9352, 77.6245] } }
+```
+
+## Frontend (`frontend/src/`)
+
+- `index.html` + `landing.js`, `landing.css`: the landing page at `/`
+- `map/index.html` + `main.js`: the job map at `/map/` (filters, list, saved jobs, drawer, phone tabs)
+- `tokens.css`: colours, type and base rules shared by both pages; `pins.js`: pin placement shared by both maps
+- `filters.js`: date ranges, experience bands, filtering, sorting and the link format
+- `map.js`: Leaflet map, pins and clusters
+- `format.js`, `api.js`, `saved.js`, `styles.css`
+
+Saved jobs are kept in the browser only.
+
+### Shareable links
+
+`/map/?range=7d&exp=3-5&role=engineering,data&city=bengaluru&sort=experience`
+(older links that put these on `/` are forwarded to the map)
+
+- `range`: `today`, `24h`, `7d`, `30d` (default) or `any`
+- `exp`: `0-1`, `1-3`, `3-5`, `5-8` or `8+`
+- `mode`: `onsite`, `hybrid`, `remote` or `unknown`, comma-separated
+- `role`: family ids or group ids, comma-separated
+- `sort`: `newest` (default), `experience` or `company`
+- `saved=1` shows saved jobs only; `q=` searches titles and companies
+
+Map tiles: Esri World Light Gray. Map library: Leaflet with marker clustering.

@@ -1,0 +1,333 @@
+# Companies to look for with `npm run discover`. One per line:
+#   Name
+#   Name | extra-board-name, another-board-name
+# The tool tries board names made from the name on every supported job board
+# system and adds a company only when its board has jobs in an Indian city.
+
+# Commerce and delivery
+Swiggy
+Zomato
+Eternal
+Zepto | zeptonow
+Blinkit
+Flipkart
+Myntra
+Nykaa
+Lenskart
+Urban Company | urbancompany, urbanclap
+FirstCry
+Purplle
+Pepperfry
+Licious
+FreshToHome
+Country Delight
+BigBasket
+Dunzo
+boAt | boat-lifestyle, imaginemarketing
+Mamaearth | honasa, honasaconsumer
+Sugar Cosmetics
+Bewakoof
+Udaan
+Jumbotail
+DealShare
+ElasticRun
+Shiprocket
+Delhivery
+Shadowfax
+Porter
+BlackBuck
+Ninjacart
+DeHaat
+Zetwerk
+OfBusiness
+Moglix
+Infra.Market | inframarket
+Bizongo
+Vegrow
+Snapdeal
+Meesho
+Mensa Brands
+GlobalBees
+Rebel Foods
+Curefoods
+Swiggy Instamart
+
+# Payments, lending and investing
+PhonePe
+Razorpay
+Cashfree | cashfreepayments
+Juspay
+BharatPe
+Pine Labs | pinelabs
+Paytm
+CRED
+Groww
+Zerodha
+Upstox
+Dhan
+INDmoney | indmoney
+Smallcase
+Jupiter | jupitermoney, jupiter-money
+Fi | fimoney, epifi
+Slice | sliceit, slicepay
+OneCard | fpl, fpltechnologies
+Jar | jarapp, changejar
+Navi | navitechnologies
+KreditBee
+Moneyview | moneyviewapp
+Lendingkart
+M2P | m2pfintech
+Open | openfinancial, bankopen
+Khatabook
+OkCredit
+Vyapar | vyaparapp
+Instamojo
+Setu
+Perfios
+Signzy
+IDfy
+HyperVerge
+Acko
+Digit Insurance | godigit
+PolicyBazaar
+Ditto | joinditto
+Plum | plumhq, plumbenefits
+Onsurity
+Loop Health | loophealth
+Uni Cards | uni, unicards
+Stable Money | stablemoney
+Scapia
+Kotak811
+Mswipe
+PayU | payuindia
+Easebuzz
+Decentro
+Credgenics
+CoinDCX
+CoinSwitch | coinswitchkuber
+Mudrex
+Polygon | polygontechnology
+ZebPay
+Rupeek
+Kissht
+Fibe | earlysalary
+Avail Finance
+Spinny
+Cars24
+CarDekho | girnarsoft
+Park+ | parkplus
+Ather Energy | atherenergy
+Ola | olacabs
+Ola Electric | olaelectric
+Krutrim | olakrutrim
+Rapido
+Yulu
+Bounce
+Zoomcar
+Euler Motors
+Exponent Energy
+Log9 Materials | log9
+Ultraviolette
+Simple Energy
+
+# Health
+Practo
+PharmEasy
+Tata 1mg | 1mg, tata1mg
+Cult.fit | curefit, cultfit
+HealthifyMe | healthify
+Innovaccer
+Qure.ai | qureai
+Eka Care | ekacare
+Pristyn Care | pristyncare
+Even Healthcare | evenhealthcare
+Truemeds
+Medikabazaar
+Redcliffe Labs | redcliffelabs
+Sukino
+Tricog
+Niramai
+
+# Education
+BYJU'S | byjus
+Unacademy
+Vedantu
+upGrad
+Eruditus | emeritus
+Scaler | scalerschool, interviewbit
+Simplilearn
+Physics Wallah | physicswallah, pw
+Classplus
+Testbook
+Cuemath
+LEAD School | leadschool
+Teachmint
+Masai School | masaischool
+Great Learning | greatlearning
+Leverage Edu | leverageedu
+Seekho
+Toddle | toddleapp
+Newton School | newtonschool
+Codingal
+
+# Software, SaaS and AI
+Freshworks
+Zoho
+Chargebee
+Postman
+BrowserStack
+Hasura
+Druva
+Icertis
+Darwinbox
+Leena AI | leenaai
+Yellow.ai | yellowai, yellowmessenger
+Haptik
+Gupshup
+Exotel
+Ozonetel
+MoEngage
+CleverTap
+WebEngage
+Netcore | netcorecloud
+LeadSquared
+Whatfix
+Mindtickle
+Capillary | capillarytech
+Sprinklr
+Uniphore
+Observe.AI | observeai
+Atlan
+Rocketlane
+SpotDraft
+Zluri
+Hevo Data | hevodata
+Amagi
+InMobi
+Glance
+Dailyhunt | versein, verse
+ShareChat | mohalla, mohallatech
+Pocket FM
+Kuku FM | kukufm
+Pratilipi
+Sarvam AI | sarvam
+Gnani | gnaniai
+CoRover
+Fractal | fractalanalytics
+Tiger Analytics | tigeranalytics
+LatentView | latentviewanalytics
+Quantiphi
+Sigmoid | sigmoidanalytics
+Tredence
+Mad Street Den | madstreetden, vue-ai
+Wingify | vwo
+Kapture CX | kapturecx
+Zenoti
+Freshdesk
+Highradius
+Kissflow
+Facilio
+Superops | superopsai
+Nanonets
+Locus | locussh
+Mobile Premier League | mpl, mplgaming
+Hiver | hiverhq
+Signeasy
+Zoko
+Plivo
+Gojek
+Rippling
+Atlassian
+Uber
+Intuit
+Visa
+ServiceNow
+Rubrik
+Nutanix
+Confluent
+Snowflake
+Cohesity
+Harness
+Couchbase
+Sumo Logic | sumologic
+New Relic | newrelic
+Grab
+Agoda
+Booking
+Canva
+Wise | transferwise
+Coupang
+Delivery Hero | deliveryhero
+Toast
+Twilio
+Okta
+Zscaler
+Palo Alto Networks | paloaltonetworks
+CrowdStrike
+Salesforce
+Adobe
+Walmart Global Tech | walmart
+Target
+Lowe's | lowes
+PayPal
+Mastercard
+American Express | americanexpress
+Goldman Sachs | goldmansachs
+JPMorgan | jpmorganchase
+Bosch
+Siemens
+Philips
+Shell
+Unilever
+Nestle
+
+# Media, gaming and consumer apps
+Dream11 | dreamsports
+Games24x7
+WinZO | winzogames
+Nazara
+Zupee
+Rooter
+Loco
+Gameskraft
+Junglee Games | jungleegames
+Eloelo
+Josh | joshapp
+Moj
+Inshorts
+Koo
+Stage | stageott, stage-ott
+
+# Real estate, travel and services
+NoBroker
+Housing.com | housing
+Square Yards | squareyards
+MagicBricks
+Stanza Living | stanzaliving
+Zolo
+OYO | oyorooms
+MakeMyTrip
+Ixigo
+EaseMyTrip
+Cleartrip
+RedBus
+Livspace
+HomeLane
+Apna | apnatime, apnaco
+Vahan
+Awign
+Pagarbook
+Teamlease
+Quess
+
+# Deep tech and space
+Agnikul
+Skyroot | skyrootaerospace
+Pixxel
+Dhruva Space | dhruvaspace
+ideaForge | ideaforge
+Tonbo Imaging | tonbo
+Bellatrix Aerospace | bellatrix
+Ati Motors | atimotors
+CynLr
+Mindgrove

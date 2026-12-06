@@ -1,0 +1,16 @@
+# Optional: run the full server (API + site) on Render instead of GitHub Pages.
+# In Render: New > Blueprint, pick this repository. Set REFRESH_TOKEN in the
+# dashboard if you want to keep strangers from triggering fetches.
+services:
+  - type: web
+    name: pinpoint
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend ci && npm --prefix frontend run build
+    startCommand: npm --prefix backend start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: REFRESH_HOURS
+        value: "6"

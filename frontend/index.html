@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jobs on a map. See who's hiring near you, how fresh each opening is and the experience it asks for, then apply on the company's own page."
+    />
+    <title>Pinpoint: jobs on a map</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+    />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="./" aria-label="Pinpoint home">
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5c-4 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3-6.9-7-6.9Z" />
+            <circle cx="12" cy="9.5" r="2.6" />
+          </svg>
+          Pinpoint
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#cities">Cities</a>
+          <a href="#companies">Companies</a>
+          <a href="#sources">Where jobs come from</a>
+        </nav>
+        <a class="cta small" href="map/">Open the map</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>Jobs near you, pinned&nbsp;to the&nbsp;map.</h1>
+            <p class="lede">
+              See which companies are hiring near you, how fresh each opening is and the experience it asks for.
+              Then apply on the company's own page.
+            </p>
+
+            <form class="search" id="search" role="search" action="map/">
+              <label class="field grow">
+                <span class="visually-hidden">Job title or company</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
+                <input name="q" type="search" placeholder="Job title or company" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span class="visually-hidden">City</span>
+                <select name="city" id="city">
+                  <option value="">All cities</option>
+                </select>
+              </label>
+              <button class="cta" type="submit">Find jobs</button>
+            </form>
+
+            <p class="try">
+              <span>Try</span>
+              <a href="map/?range=24h">Posted in the last 24 hours</a>
+              <a href="map/?exp=0-1&amp;range=any">Freshers and interns</a>
+              <a href="map/?mode=remote">Remote</a>
+              <a href="map/?city=bengaluru&amp;mode=hybrid">Hybrid in Bengaluru</a>
+            </p>
+
+            <p class="live" id="live">Counting today's openings…</p>
+          </div>
+
+          <figure class="hero-map">
+            <div id="hero-map" aria-label="Map of companies hiring in Bengaluru"></div>
+            <figcaption>
+              <span id="hero-caption">Bengaluru</span>
+              <span class="key">
+                <span><i class="dot f0"></i>Posted today</span>
+                <span><i class="dot f1"></i>This week</span>
+                <span><i class="dot f2"></i>This month</span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <h2>Filter the way you actually search</h2>
+          <p class="section-lede">Every filter shows how many jobs it leaves, so you never land on an empty page.</p>
+          <div class="specimens">
+            <a class="specimen" href="map/?range=7d">
+              <h3>When it was posted</h3>
+              <span class="seg"><b>Today</b><b>24 hours</b><b class="on">7 days</b><b>Month</b></span>
+              <p>Dates come from the job board, so "today" means new today.</p>
+            </a>
+            <a class="specimen" href="map/?exp=3-5">
+              <h3>Experience it asks for</h3>
+              <span class="rows"><b>Fresher, 0–1 years</b><b>1–3 years</b><b class="on">3–5 years</b><b>5–8 years</b><b>8+ years</b></span>
+              <p>Read from the job description; estimates from the title are marked.</p>
+            </a>
+            <a class="specimen" href="map/?role=engineering">
+              <h3>Role</h3>
+              <span class="chips"><b class="on">Backend</b><b>Data science</b><b>Product</b><b>Design</b><b>Field sales</b><b>Recruiting</b><b class="more">+40 more</b></span>
+              <p>About 45 role families in 10 groups, from DevOps to deal desk.</p>
+            </a>
+            <a class="specimen" href="map/?mode=hybrid">
+              <h3>Where you work</h3>
+              <span class="seg"><b>On-site</b><b class="on">Hybrid</b><b>Remote</b></span>
+              <p>From the job board where it says, otherwise from the posting's own words.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="cities">
+        <div class="wrap two-col">
+          <div>
+            <h2>Where the jobs are</h2>
+            <p class="section-lede">Open roles by city, with how many were posted in the last 7 days.</p>
+          </div>
+          <ol class="city-list" id="city-list"></ol>
+        </div>
+      </section>
+
+      <section class="band" id="companies">
+        <div class="wrap">
+          <h2>Companies hiring in India</h2>
+          <p class="section-lede" id="companies-lede">The companies with the most open roles in Indian cities right now.</p>
+          <ol class="company-grid" id="company-grid"></ol>
+          <a class="cta ghost" href="map/">See every company on the map</a>
+        </div>
+      </section>
+
+      <section class="band sources" id="sources">
+        <div class="wrap two-col">
+          <div>
+            <h2>Where the jobs come from</h2>
+            <p class="section-lede">
+              Pinpoint reads companies' own job boards on Greenhouse, Lever, Ashby, SmartRecruiters, Workable,
+              Recruitee and Breezy. Every job links to the company's page, so you apply directly.
+            </p>
+          </div>
+          <dl class="facts">
+            <div><dt>Updated every 6 hours</dt><dd id="updated">Each company's board is read again, and closed roles drop off.</dd></div>
+            <div><dt>Nothing to sign up for</dt><dd>No account, no resume upload. Saved jobs stay in your browser.</dd></div>
+            <div><dt>Honest about estimates</dt><dd>Experience guessed from a title is marked "est.", and a pin placed in a city area rather than at an office has a dashed edge.</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>Pinpoint. Jobs from company career pages.</span>
+        <a href="map/">Open the map</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing.js"></script>
+  </body>
+</html>
