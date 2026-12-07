@@ -6,12 +6,12 @@
 //   GET  /api/health    when the data was fetched and whether a fetch is running
 //   POST /api/refresh   fetch the job boards now
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-import { extname, join, normalize, sep } from "node:path";
+import { dirname, extname, join, normalize, sep } from "node:path";
 import { config } from "./config.mjs";
-import { refreshJobs, placeOffices } from "./refresh.mjs";
+import { refreshJobs, placeOffices, buildSummary } from "./refresh.mjs";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -72,11 +72,31 @@ function placeOfficesInBackground() {
     .finally(() => (placing = null));
 }
 
-async function dataAgeHours() {
+/** How old the jobs are, from when they were fetched (not when the file was written). */
+function dataAgeHours() {
+  const fetched = Date.parse(cache?.generatedAt ?? "");
+  return Number.isFinite(fetched) ? (Date.now() - fetched) / 3_600_000 : Infinity;
+}
+
+/**
+ * A fresh server (no saved jobs) loads a recent copy from SEED_URL, so the
+ * site shows jobs at once; the background fetch then replaces it. A seed that
+ * fails to load is skipped, and the site waits for the fetch as before.
+ */
+async function loadSeed() {
+  if (cache || !config.seedUrl) return;
   try {
-    return (Date.now() - (await stat(config.dataFile)).mtimeMs) / 3_600_000;
-  } catch {
-    return Infinity;
+    const response = await fetch(config.seedUrl, { signal: AbortSignal.timeout(60_000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const seed = await response.json();
+    if (!Array.isArray(seed.jobs) || !seed.jobs.length || !seed.generatedAt) throw new Error("no jobs in it");
+    await mkdir(dirname(config.dataFile), { recursive: true });
+    await writeFile(config.dataFile, JSON.stringify(seed));
+    await writeFile(config.summaryFile, JSON.stringify(buildSummary(seed)));
+    await loadCache();
+    console.log(`Started from a saved copy: ${seed.jobs.length} jobs fetched ${seed.generatedAt}`);
+  } catch (error) {
+    console.warn(`No starting copy from ${config.seedUrl} (${error.message}); waiting for the first fetch.`);
   }
 }
 
@@ -229,7 +249,8 @@ await loadCache();
 server.listen(config.port, async () => {
   console.log(`API running at http://localhost:${config.port}/api/jobs`);
   if (existsSync(config.frontendDist)) console.log(`Site running at http://localhost:${config.port}`);
-  if ((await dataAgeHours()) > config.refreshHours) {
+  await loadSeed();
+  if (dataAgeHours() > config.refreshHours) {
     console.log("Job data is missing or old, fetching now…");
     refresh().catch((e) => console.error("Fetch failed:", e));
   }

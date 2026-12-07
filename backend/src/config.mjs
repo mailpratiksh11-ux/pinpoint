@@ -45,6 +45,12 @@ export const config = {
   officesFile: process.env.OFFICES_FILE ?? join(backendRoot, "offices.json"),
   /** Set to 0 to skip office lookups, e.g. when offline. */
   officeLookups: Number(process.env.OFFICE_LOOKUPS ?? 400),
+  /**
+   * Where a fresh server with no saved jobs gets a starting copy, so pages
+   * show jobs at once while the first fetch runs. The GitHub Pages copy is
+   * rebuilt hourly. Set SEED_URL to "" to start empty instead.
+   */
+  seedUrl: process.env.SEED_URL ?? "https://mailpratiksh11-ux.github.io/pinpoint/jobs.json",
   /** The built frontend. When the folder exists the backend serves it too. */
   frontendDist: process.env.FRONTEND_DIST ?? join(backendRoot, "..", "frontend", "dist"),
   /**

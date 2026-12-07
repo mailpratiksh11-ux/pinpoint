@@ -5,7 +5,7 @@ import { adSlot, fillAds, showCookieNotice } from "./ads.js";
 
 initTheme();
 showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
-import { canRefresh, fetchJobs, requestRefresh } from "./api.js";
+import { canRefresh, fetchJobs, fetchVersion, requestRefresh } from "./api.js";
 import { createMap } from "./map.js";
 import { saved, toggleSaved } from "./saved.js";
 import {
@@ -489,20 +489,43 @@ async function load() {
 $("refresh").hidden = !canRefresh;
 bindEvents();
 showLoading();
-// Just after an update the server is still fetching jobs: say so and try
-// again every 10 seconds, rather than leaving the page on "Loading".
+// The server nearly always has jobs to show. If it has none yet (a fresh
+// start), keep the loading placeholders and quietly try again.
 function start() {
-  load().catch((error) => {
-    if (error.retry) {
-      $("stats").textContent = "Getting the latest jobs…";
-      $("results-title").textContent = "Getting the latest jobs";
-      $("jobs").innerHTML = `<li class="empty"><p>Pinpoint was just updated and is reading every company's job board again. This takes about a minute; the page will fill in by itself.</p></li>`;
-      setTimeout(start, 10_000);
-      return;
+  load()
+    .then(watchForUpdates)
+    .catch((error) => {
+      if (error.retry) {
+        setTimeout(start, 5_000);
+        return;
+      }
+      $("stats").textContent = "";
+      $("results-title").textContent = "Jobs could not be loaded";
+      $("jobs").innerHTML = `<li class="empty"><p>${escapeHtml(error.message)}</p><button type="button" class="button ghost" onclick="location.reload()">Try again</button></li>`;
+    });
+}
+
+// When the server finishes a newer fetch, load it in place, keeping the
+// person's filters, search and position. Checked every 2 minutes, and when
+// the tab comes back into view.
+const UPDATE_CHECK_MS = 120_000;
+let watching = false;
+function watchForUpdates() {
+  if (watching) return;
+  watching = true;
+  const check = async () => {
+    if (document.hidden || !data) return;
+    try {
+      const latest = await fetchVersion();
+      if (latest && latest !== data.generatedAt) await load();
+    } catch {
+      // Offline or the server is busy: try again next time.
     }
-    $("stats").textContent = "";
-    $("results-title").textContent = "Jobs could not be loaded";
-    $("jobs").innerHTML = `<li class="empty"><p>${escapeHtml(error.message)}</p><button type="button" class="button ghost" onclick="location.reload()">Try again</button></li>`;
+  };
+  setInterval(check, UPDATE_CHECK_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) check();
   });
 }
+
 start();

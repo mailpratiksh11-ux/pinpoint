@@ -42,6 +42,14 @@ export async function fetchJobs() {
   return response.json();
 }
 
+/** When the jobs on offer now were fetched (ISO time), to tell if the page's copy is out of date. */
+export async function fetchVersion() {
+  const url = STATIC ? `${import.meta.env.BASE_URL}summary.json` : `${API}/api/health`;
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) return null;
+  return (await response.json()).generatedAt ?? null;
+}
+
 /** Totals, top cities and companies, and one city's pins, for the landing page. */
 export async function fetchSummary() {
   const url = STATIC ? `${import.meta.env.BASE_URL}summary.json` : `${API}/api/summary`;

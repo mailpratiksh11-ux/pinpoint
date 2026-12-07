@@ -164,23 +164,22 @@ $("search").addEventListener("submit", (e) => {
 
 // ---------- Start ----------
 
-// Just after an update the server is still fetching jobs: say so and retry.
+// The server nearly always has jobs. If it has none yet (a fresh start), keep
+// the "Counting…" line and quietly try again.
 function start() {
   fetchSummary()
     .then((s) => {
-      document.querySelector(".hero-map").hidden = false;
       fillHero(s);
       fillCities(s);
       fillCompanies(s);
       $("updated").textContent = `Last read ${ago(Date.parse(s.generatedAt))}. Each company's board is read again, and closed roles drop off.`;
     })
     .catch((error) => {
-      document.querySelector(".hero-map").hidden = true;
       if (error.retry) {
-        $("live").textContent = "Getting the latest jobs. The numbers appear here in about a minute.";
-        setTimeout(start, 10_000);
+        setTimeout(start, 5_000);
         return;
       }
+      document.querySelector(".hero-map").hidden = true;
       $("live").textContent = "Live numbers couldn't load right now. The map still has every job.";
     });
 }
