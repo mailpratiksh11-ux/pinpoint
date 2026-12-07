@@ -5,7 +5,7 @@ const backendRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 export const config = {
   port: Number(process.env.PORT ?? 4000),
-  refreshHours: Number(process.env.REFRESH_HOURS ?? 6),
+  refreshHours: Number(process.env.REFRESH_HOURS ?? 1),
   /** A manual refresh within this many minutes of the last one returns the current data. */
   refreshCooldownMinutes: Number(process.env.REFRESH_COOLDOWN_MINUTES ?? 10),
   /** When set, POST /api/refresh needs the header `x-refresh-token: <value>`. */

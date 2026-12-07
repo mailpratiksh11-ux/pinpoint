@@ -21,7 +21,7 @@ npm run dev       # backend on :4000, frontend on :5173
 
 Open http://localhost:5173 for the landing page; the job map is at
 http://localhost:5173/map/. The first start fetches jobs, which takes a minute
-or two. The backend fetches again every 6 hours; "Fetch latest jobs" in the
+or two. The backend fetches again every hour; "Fetch latest jobs" in the
 page fetches on demand.
 
 ### One server, for hosting
@@ -35,7 +35,7 @@ npm start         # backend serves the API and the built site on :4000
 
 ### GitHub Pages (free, no server)
 
-`.github/workflows/pages.yml` fetches the jobs every 6 hours, builds the site
+`.github/workflows/pages.yml` fetches the jobs every hour, builds the site
 with the job list beside it, and publishes it. Nothing runs between updates,
 so it costs nothing.
 
@@ -44,7 +44,7 @@ so it costs nothing.
 3. Open **Actions > Publish site > Run workflow** for the first build (about 5 minutes).
 
 The site is then at `https://<your-user>.github.io/<repository>/`. It updates
-itself every 6 hours; the "Fetch latest jobs" button is hidden there.
+itself every hour; the "Fetch latest jobs" button is hidden there.
 
 ### Render (one server, fetch on demand)
 
@@ -76,7 +76,7 @@ Settings, as environment variables:
 | Variable                   | Default               | Meaning                                            |
 | -------------------------- | --------------------- | -------------------------------------------------- |
 | `PORT`                     | `4000`                |                                                    |
-| `REFRESH_HOURS`            | `6`                   | How often jobs are fetched                         |
+| `REFRESH_HOURS`            | `1`                   | How often jobs are fetched                         |
 | `REFRESH_COOLDOWN_MINUTES` | `10`                  | Minimum gap between manual fetches                 |
 | `REFRESH_TOKEN`            | none                  | If set, `POST /api/refresh` needs header `x-refresh-token` |
 | `CORS_ORIGIN`              | `*`                   | Site allowed to call the API                       |

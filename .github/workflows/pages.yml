@@ -1,4 +1,4 @@
-# Publishes the site on GitHub Pages and refreshes the jobs every 6 hours.
+# Publishes the site on GitHub Pages and refreshes the jobs every hour.
 # No server: GitHub fetches the job boards, builds the page with the jobs
 # beside it, and publishes both.
 #
@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:

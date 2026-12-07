@@ -13,4 +13,4 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: REFRESH_HOURS
-        value: "6"
+        value: "1"
