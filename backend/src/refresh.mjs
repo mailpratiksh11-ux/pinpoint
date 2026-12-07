@@ -21,6 +21,16 @@ const ONE_AT_A_TIME_MS = { workable: 3_000, workday: 15_000 };
 
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** A posting's address without tracking parameters, to spot the same job twice. */
+function jobKey(url) {
+  try {
+    const u = new URL(url);
+    return `${u.hostname.replace(/^www\./, "").toLowerCase()}${u.pathname.replace(/\/$/, "")}`;
+  } catch {
+    return String(url).toLowerCase();
+  }
+}
+
 async function mapLimit(items, limit, fn) {
   let next = 0;
   const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
@@ -35,6 +45,7 @@ export async function refreshJobs({ log = () => {} } = {}) {
   const jobs = [];
   const errors = [];
   const seen = new Set();
+  const seenUrls = new Set();
   const linkedinIds = new Set();
 
   // A company found through LinkedIn is grouped by its name; a known company
@@ -57,6 +68,10 @@ export async function refreshJobs({ log = () => {} } = {}) {
       if (linkedinIds.has(linkedinId)) return;
       linkedinIds.add(linkedinId);
     }
+    // The same posting can also arrive from two boards with different ids.
+    const key = jobKey(job.url);
+    if (seenUrls.has(key)) return;
+    seenUrls.add(key);
     // LinkedIn jobs name their own company; job boards name it once per board.
     const name = (job.company ?? boardCompany.name).trim().replace(/\s+/g, " ");
     const slug = registerCompany(name, job.company ? undefined : boardCompany);
@@ -189,7 +204,8 @@ export async function refreshJobs({ log = () => {} } = {}) {
   }
   if (jobfound?.pages > 0) {
     try {
-      const raw = await readJobfound({ ...jobfound.filters, pages: jobfound.pages }, { log });
+      const { pages, filters, countries } = jobfound;
+      const raw = await readJobfound({ countries, ...filters, pages }, { log });
       for (const job of raw) addJob(job, { name: "Jobfound" });
       log(`  Jobfound: ${raw.length} jobs`);
     } catch (error) {

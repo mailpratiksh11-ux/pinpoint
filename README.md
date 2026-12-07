@@ -146,15 +146,15 @@ in `companies.json` keeps its pin.
 ### Jobfound
 
 `backend/jobfound.json` reads [Jobfound](https://jobfound.org), an aggregator,
-from its public JSON list at `jobfound.org/api/jobs`, 100 jobs a page. By
-default it takes Jobfound's India jobs (12 pages); remove `location` from
-`filters` and raise `pages` to include everything (about 50 pages).
+from its public JSON list at `jobfound.org/api/jobs`, 100 jobs a page. Jobfound
+lists about 5000 jobs; the config keeps the ones whose `country` is India. To
+include every country, remove `countries`; to read fewer pages, lower `pages`.
 
 - `JOBFOUND=0` skips Jobfound.
 - `JOBFOUND_PAUSE_MS` (default `1000`) is the gap between pages.
-- A Jobfound job whose apply link is a LinkedIn posting already on the map from
-  LinkedIn's own search is skipped, so the same job does not appear twice.
-- Jobfound gives only the country for many listings (location "India"), so
+- A Jobfound job already on the map (same LinkedIn posting, or the same apply
+  URL from another board) is skipped, so it does not appear twice.
+- Jobfound gives only the country for some listings (location "India"), so
   those jobs are listed without a map pin.
 
 Not supported: **Workday** and **Darwinbox** refuse automated requests (HTTP

@@ -17,10 +17,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Jobs from Jobfound: `pages` pages of 100, optionally narrowed with the
- * site's filters (`location`, `source`, `postedWithin`, …). A failed page
- * keeps the pages already read.
+ * site's filters (`source`, `postedWithin`, …) and by `countries`. A failed
+ * page keeps the pages already read.
  */
-export async function readJobfound({ pages = 12, ...filters } = {}, { log = () => {} } = {}) {
+export async function readJobfound({ pages = 12, countries, ...filters } = {}, { log = () => {} } = {}) {
+  const wanted = countries?.length ? new Set(countries) : null;
   const seen = new Set();
   const jobs = [];
   for (let page = 1; page <= Math.min(pages, MAX_PAGES); page++) {
@@ -41,6 +42,7 @@ export async function readJobfound({ pages = 12, ...filters } = {}, { log = () =
     const list = data.jobs ?? [];
     for (const j of list) {
       if (!j.title || !j.companyName || seen.has(j.$id)) continue;
+      if (wanted && !wanted.has(j.country)) continue;
       seen.add(j.$id);
       jobs.push({
         id: `jf-${j.$id}`,
