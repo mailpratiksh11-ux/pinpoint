@@ -489,8 +489,20 @@ async function load() {
 $("refresh").hidden = !canRefresh;
 bindEvents();
 showLoading();
-load().catch((error) => {
-  $("stats").textContent = "";
-  $("results-title").textContent = "Jobs could not be loaded";
-  $("jobs").innerHTML = `<li class="empty"><p>${escapeHtml(error.message)}</p><button type="button" class="button ghost" onclick="location.reload()">Try again</button></li>`;
-});
+// Just after an update the server is still fetching jobs: say so and try
+// again every 10 seconds, rather than leaving the page on "Loading".
+function start() {
+  load().catch((error) => {
+    if (error.retry) {
+      $("stats").textContent = "Getting the latest jobs…";
+      $("results-title").textContent = "Getting the latest jobs";
+      $("jobs").innerHTML = `<li class="empty"><p>Pinpoint was just updated and is reading every company's job board again. This takes about a minute; the page will fill in by itself.</p></li>`;
+      setTimeout(start, 10_000);
+      return;
+    }
+    $("stats").textContent = "";
+    $("results-title").textContent = "Jobs could not be loaded";
+    $("jobs").innerHTML = `<li class="empty"><p>${escapeHtml(error.message)}</p><button type="button" class="button ghost" onclick="location.reload()">Try again</button></li>`;
+  });
+}
+start();

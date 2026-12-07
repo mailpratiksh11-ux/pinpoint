@@ -9,12 +9,21 @@ const API = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 /** Only a backend can fetch new jobs on request. */
 export const canRefresh = !STATIC;
 
+/**
+ * An Error from a failed response. `retry` is true when the server says it is
+ * still fetching jobs (just after an update), so the page should wait and try again.
+ */
 async function readError(response) {
+  let message = `HTTP ${response.status}`;
+  let retry = false;
   try {
-    return (await response.json()).error ?? `HTTP ${response.status}`;
+    const body = await response.json();
+    message = body.error ?? message;
+    retry = body.retry === true;
   } catch {
-    return `HTTP ${response.status}`;
+    // Not JSON: keep the status.
   }
+  return Object.assign(new Error(message), { retry });
 }
 
 export async function fetchJobs() {
@@ -29,7 +38,7 @@ export async function fetchJobs() {
         : "The jobs server isn't reachable. Start the backend, then reload this page.",
     );
   }
-  if (!response.ok) throw new Error(await readError(response));
+  if (!response.ok) throw await readError(response);
   return response.json();
 }
 
@@ -37,12 +46,12 @@ export async function fetchJobs() {
 export async function fetchSummary() {
   const url = STATIC ? `${import.meta.env.BASE_URL}summary.json` : `${API}/api/summary`;
   const response = await fetch(url, { cache: "no-cache" });
-  if (!response.ok) throw new Error(await readError(response));
+  if (!response.ok) throw await readError(response);
   return response.json();
 }
 
 export async function requestRefresh() {
   const response = await fetch(`${API}/api/refresh`, { method: "POST" });
-  if (!response.ok) throw new Error(await readError(response));
+  if (!response.ok) throw await readError(response);
   return response.json();
 }

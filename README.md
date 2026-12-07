@@ -84,6 +84,17 @@ Settings, as environment variables:
 
 Set `REFRESH_TOKEN` on a public server, so strangers can't trigger fetches.
 
+### Keep data across redeploys (Dokploy, Docker)
+
+A new container starts with no jobs, so the first visits after a redeploy wait
+about a minute while every board is read again; the pages say so and fill in
+by themselves. To skip that wait, keep the data folder on a volume:
+
+- Dokploy: app > **Advanced > Volumes > Add Volume**, type **Volume mount**,
+  name `pinpoint-data`, mount path `/app/backend/data`.
+- Environment: `OFFICES_FILE=/app/backend/data/offices.json`, so office
+  lookups survive too. It starts from the copy in the code the first time.
+
 ### Ads (Google AdSense)
 
 Off by default: with no AdSense settings there is no ad script, no ad slot and

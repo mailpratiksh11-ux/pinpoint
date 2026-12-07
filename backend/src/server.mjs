@@ -158,8 +158,13 @@ const server = createServer(async (req, res) => {
   }
 
   if (pathname === "/api/jobs" && (req.method === "GET" || req.method === "HEAD")) {
-    if (!cache) await refresh().catch(() => {});
-    if (!cache) return sendJson(res, 503, { error: "Jobs are not fetched yet. Try again in a minute." });
+    // No data yet (a fresh start): begin fetching and answer at once, so the
+    // page can say so and retry, instead of one request hanging for minutes.
+    if (!cache) {
+      refresh().catch(() => {});
+      res.setHeader("retry-after", "10");
+      return sendJson(res, 503, { error: "Getting the latest jobs. This takes about a minute after an update.", retry: true });
+    }
     if (req.headers["if-none-match"] === cache.etag) return send(res, 304, undefined, { etag: cache.etag });
     const gzip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
     return send(res, 200, req.method === "HEAD" ? undefined : gzip ? cache.gzip : cache.body, {
@@ -176,7 +181,9 @@ const server = createServer(async (req, res) => {
       const body = await readFile(config.summaryFile);
       return send(res, 200, body, { "content-type": TYPES[".json"], "cache-control": "no-cache" });
     } catch {
-      return sendJson(res, 503, { error: "The summary isn't ready yet. Try again in a minute." });
+      if (!cache) refresh().catch(() => {});
+      res.setHeader("retry-after", "10");
+      return sendJson(res, 503, { error: "Getting the latest jobs. This takes about a minute after an update.", retry: true });
     }
   }
 

@@ -18,12 +18,19 @@ const MAX_KM = 40;
 const OFFICE_CATEGORIES = new Set(["office", "building", "commercial"]);
 const STOP_WORDS = new Set(["the", "and", "of", "india", "technologies", "technology", "labs", "ai", "inc", "pvt", "ltd", "limited", "private"]);
 
+// Offices found so far ship with the code. When OFFICES_FILE points somewhere
+// else (a folder kept across redeploys), that file starts from this copy.
+const BUNDLED_OFFICES = new URL("../offices.json", import.meta.url);
+
 export async function loadOffices() {
-  try {
-    return JSON.parse(await readFile(config.officesFile, "utf8"));
-  } catch {
-    return {};
+  for (const source of [config.officesFile, BUNDLED_OFFICES]) {
+    try {
+      return JSON.parse(await readFile(source, "utf8"));
+    } catch {
+      // Not there yet: try the next source.
+    }
   }
+  return {};
 }
 
 async function saveOffices(offices) {
