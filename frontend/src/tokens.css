@@ -4,20 +4,28 @@
 */
 :root {
   color-scheme: light;
-  --paper: #f4f6fa;
+  --paper: #f6f7fa;
   --surface: #ffffff;
-  --ink: #18202e;
-  --ink-soft: #566074;
-  --ink-faint: #8a93a5;
-  --line: #dce2ec;
-  --tint: #eef0fd;
-  --cluster: #18202e; /* map cluster bubble */
-  --fresh-0: #3446e0; /* posted today */
-  --fresh-1: #6f7ef0; /* this week */
-  --fresh-2: #aeb7f4; /* this month */
-  --fresh-3: #b9bfc9; /* older */
-  --radius: 10px;
-  --topbar: 64px;
+  --hover: #f4f5f8;
+  --ink: #14181f;
+  --ink-soft: #5b6472;
+  --ink-faint: #8d95a3;
+  --line: #e6e8ee;
+  --line-strong: #d3d7e0;
+  --tint: #eef0ff;
+  --chip: #f1f3f7;
+  --chip-ink: #4d5665;
+  --mode-bg: #e9f4ef;
+  --mode-ink: #1f5a4c;
+  --cluster: #14181f; /* map cluster bubble */
+  --fresh-0: #3d4ee8; /* posted today */
+  --fresh-1: #7a86ee; /* this week */
+  --fresh-2: #b3bbf3; /* this month */
+  --fresh-3: #b8bec8; /* older */
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
+  --shadow-md: 0 8px 28px rgba(20, 24, 31, 0.1);
+  --topbar: 60px;
   font-family: "Schibsted Grotesk", system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.45;
@@ -29,18 +37,26 @@
    data-theme="dark" before the page paints only if the person chose dark. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0d131f;
-  --surface: #161f30;
-  --ink: #e8edf5;
-  --ink-soft: #9ba7bb;
-  --ink-faint: #6a7589;
-  --line: #273349;
-  --tint: #1e2742;
-  --cluster: #2c3752;
+  --paper: #0b0f16;
+  --surface: #121722;
+  --hover: #171d2a;
+  --ink: #f0f3f8;
+  --ink-soft: #9aa3b2;
+  --ink-faint: #6c7583;
+  --line: #222a38;
+  --line-strong: #323c4d;
+  --tint: #1c2340;
+  --chip: #1a2230;
+  --chip-ink: #aab3c2;
+  --mode-bg: #153029;
+  --mode-ink: #8fd3c0;
+  --cluster: #2b3447;
   --fresh-0: #6b7bf2;
   --fresh-1: #8b96f0;
   --fresh-2: #4e5cc0;
   --fresh-3: #515b70;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 32px rgba(0, 0, 0, 0.4);
 }
 
 * { box-sizing: border-box; }
@@ -61,27 +77,28 @@ svg { flex: none; }
    dark mode (click for light). Shared by the landing nav and the map topbar. */
 .theme-toggle {
   display: inline-grid; place-items: center;
-  width: 38px; height: 38px; flex: none;
-  border: 1px solid var(--line); border-radius: 8px;
+  width: 36px; height: 36px; flex: none;
+  border: 1px solid var(--line); border-radius: 10px;
   background: var(--surface); color: var(--ink-soft);
+  transition: color 120ms, border-color 120ms, background 120ms;
 }
-.theme-toggle:hover { color: var(--ink); border-color: var(--ink-faint); }
-.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle:hover { color: var(--ink); border-color: var(--line-strong); background: var(--hover); }
+.theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle .i-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
 /* Company initials badge, shared by both pages: darker tint at night. */
 :root[data-theme="dark"] .avatar {
-  background: hsl(var(--hue, 230) 30% 24%);
-  color: hsl(var(--hue, 230) 55% 80%);
+  background: hsl(var(--hue, 230) 24% 20%);
+  color: hsl(var(--hue, 230) 45% 78%);
 }
 
 /* ---------- Ads and cookie notice (only present when AdSense is on) ---------- */
 .ad-slot {
   display: grid; gap: 6px;
   padding: 12px;
-  border: 1px dashed var(--line); border-radius: var(--radius);
+  border: 1px dashed var(--line-strong); border-radius: var(--radius);
   background: var(--surface);
 }
 .ad-label { font-size: 12px; color: var(--ink-faint); }
@@ -94,7 +111,7 @@ svg { flex: none; }
   padding: 12px 14px;
   background: var(--surface); color: var(--ink);
   border: 1px solid var(--line); border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(13, 19, 31, 0.18);
+  box-shadow: var(--shadow-md);
   font-size: 14px;
 }
 .cookie-notice p { margin: 0; flex: 1; color: var(--ink-soft); }

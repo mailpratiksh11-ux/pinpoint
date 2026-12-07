@@ -255,13 +255,14 @@ Saved jobs are kept in the browser only.
 
 ### Shareable links
 
-`/map/?range=7d&exp=3-5&role=engineering,data&city=bengaluru&sort=experience`
+`/map/?range=7d&exp=3-5&role=engineering,data&city=bengaluru,pune&sort=experience`
 (older links that put these on `/` are forwarded to the map)
 
 - `range`: `today`, `24h`, `7d`, `30d` (default) or `any`
 - `exp`: `0-1`, `1-3`, `3-5`, `5-8` or `8+`
 - `mode`: `onsite`, `hybrid`, `remote` or `unknown`, comma-separated
 - `role`: family ids or group ids, comma-separated
+- `city`: city ids (`bengaluru`, `pune`, …) or `remote`, comma-separated for several
 - `sort`: `newest` (default), `experience` or `company`
 - `saved=1` shows saved jobs only; `q=` searches titles and companies
 

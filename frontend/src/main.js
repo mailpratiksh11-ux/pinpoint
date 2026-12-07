@@ -35,6 +35,7 @@ const companies = {}; // slug -> { name, offices }, filled from answers
 let listed = []; // jobs currently in the list, in order
 let listedById = new Map();
 let total = 0;
+let cityQuery = "";
 
 const remember = (more) => Object.assign(companies, more ?? {});
 
@@ -83,6 +84,7 @@ function renderFilters(counts) {
     { multi: true },
   );
   renderRoleGroups(counts.roles);
+  renderCityOptions();
   $("saved-count").textContent = saved.size ? `(${count(saved.size)})` : "";
   $("saved-only").checked = state.savedOnly;
 }
@@ -140,27 +142,34 @@ function toggleRole(id) {
 
 const WORK_MODE_LABELS = Object.fromEntries(WORK_MODES.map((m) => [m.id, m.label]));
 
+/** A searchable checklist, so several cities can be shown at once. */
 function renderCityOptions() {
-  const groups = new Map();
-  for (const c of [...meta.cities].sort((a, b) => b.jobs - a.jobs)) {
-    if (!groups.has(c.country)) groups.set(c.country, []);
-    groups.get(c.country).push(c);
+  const q = cityQuery.trim().toLowerCase();
+  // India first, then cities with the most jobs; "Search cities" narrows the list.
+  const cities = [...meta.cities]
+    .filter((c) => !q || c.name.toLowerCase().includes(q) || c.country.toLowerCase().includes(q))
+    .sort(
+      (a, b) =>
+        (b.country === "India") - (a.country === "India") ||
+        b.jobs - a.jobs ||
+        a.name.localeCompare(b.name),
+    );
+
+  const options = [];
+  if (!q || "remote".includes(q)) {
+    options.push({ id: "remote", label: "Remote", count: meta.remote, selected: state.cities.has("remote") });
   }
-  // India first, then countries by how many jobs they have.
-  const countries = [...groups.keys()].sort((a, b) => (a === "India" ? -1 : b === "India" ? 1 : 0));
-  $("city").innerHTML =
-    `<option value="all">All cities</option>` +
-    (meta.remote ? `<option value="remote">Remote (${count(meta.remote)})</option>` : "") +
-    countries
-      .map(
-        (country) =>
-          `<optgroup label="${escapeHtml(country)}">${groups
-            .get(country)
-            .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${count(c.jobs)})</option>`)
-            .join("")}</optgroup>`,
-      )
-      .join("");
-  $("city").value = state.city;
+  for (const c of cities) {
+    options.push({ id: c.id, label: c.name, count: c.jobs, selected: state.cities.has(c.id) });
+  }
+  if (!options.length) {
+    $("cities").innerHTML = `<p class="hint">No city matches “${escapeHtml(cityQuery.trim())}”.</p>`;
+    return;
+  }
+  // Keep the list where the person left it when a tick re-renders it.
+  const top = $("cities").scrollTop;
+  renderOptions($("cities"), options, { multi: true });
+  $("cities").scrollTop = top;
 }
 
 // ---------- Active filters ----------
@@ -180,7 +189,9 @@ function activeFilters() {
     }
   }
   for (const r of state.roles) if (!covered.has(r)) list.push({ key: `role:${r}`, label: rolesById.get(r)?.name ?? r });
-  if (state.city !== "all") list.push({ key: "city", label: state.city === "remote" ? "Remote" : citiesById.get(state.city)?.name });
+  for (const c of state.cities) {
+    list.push({ key: `city:${c}`, label: c === "remote" ? "Remote" : (citiesById.get(c)?.name ?? c) });
+  }
   if (state.savedOnly) list.push({ key: "saved", label: "Saved jobs" });
   if (state.q) list.push({ key: "q", label: `“${state.q}”` });
   return list;
@@ -192,7 +203,7 @@ function clearFilter(key) {
   else if (key.startsWith("role:")) state.roles.delete(key.slice(5));
   else if (key.startsWith("group:")) for (const r of meta.roles) if (r.group === key.slice(6)) state.roles.delete(r.id);
   else if (key.startsWith("mode:")) state.modes.delete(key.slice(5));
-  else if (key === "city") state.city = "all";
+  else if (key.startsWith("city:")) state.cities.delete(key.slice(5));
   else if (key === "saved") state.savedOnly = false;
   else if (key === "q") state.q = "";
 }
@@ -255,7 +266,17 @@ function jobCard(job) {
 /** Show a page of jobs: replacing the list, or appending for "Show more". */
 function renderList(jobs, { append = false } = {}) {
   const range = RANGES.find((r) => r.id === state.range);
-  $("results-title").textContent = `${count(total)} ${total === 1 ? "job" : "jobs"} ${range.title}`.trim();
+  // Name the chosen city (or how many) in the heading, so the view says where it is.
+  const place =
+    state.cities.size === 1
+      ? state.cities.has("remote")
+        ? "Remote"
+        : citiesById.get([...state.cities][0])?.name
+      : state.cities.size > 1
+        ? `${state.cities.size} cities`
+        : null;
+  const heading = `${count(total)} ${total === 1 ? "job" : "jobs"}${place ? ` in ${escapeHtml(place)}` : ""}`;
+  $("results-title").innerHTML = `<span class="results-count">${heading}</span>${range.title ? `<span class="results-when">${range.title}</span>` : ""}`;
 
   if (!append) {
     listed = [];
@@ -346,10 +367,12 @@ function update(change) {
 }
 
 function syncInputs() {
-  $("city").value = state.city;
   $("sort").value = state.sort;
   if ($("search").value !== state.q) $("search").value = state.q;
 }
+
+/** The city centres of the selected cities, for zooming the map. */
+const chosenCities = () => [...state.cities].map((id) => citiesById.get(id)).filter(Boolean);
 
 // ---------- Layout: filters drawer and mobile tabs ----------
 
@@ -395,9 +418,16 @@ function bindEvents() {
     const id = b.dataset.id;
     update(() => (state.modes.has(id) ? state.modes.delete(id) : state.modes.add(id)));
   });
-  $("city").addEventListener("change", (e) => {
-    update(() => (state.city = e.target.value));
-    map.flyToCity(citiesById.get(state.city));
+  $("cities").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-id]");
+    if (!b) return;
+    const id = b.dataset.id;
+    update(() => (state.cities.has(id) ? state.cities.delete(id) : state.cities.add(id)));
+    map.fitCities(chosenCities());
+  });
+  $("city-search").addEventListener("input", (e) => {
+    cityQuery = e.target.value;
+    renderCityOptions();
   });
   $("saved-only").addEventListener("change", (e) => update(() => (state.savedOnly = e.target.checked)));
   $("sort").addEventListener("change", (e) => update(() => (state.sort = e.target.value)));
@@ -408,7 +438,11 @@ function bindEvents() {
     timer = setTimeout(() => update(() => (state.q = e.target.value.trim())), 200);
   });
 
-  const clearAll = () => update(() => resetFilters(state));
+  const clearAll = () => {
+    cityQuery = "";
+    $("city-search").value = "";
+    update(() => resetFilters(state));
+  };
   $("clear").addEventListener("click", clearAll);
   $("active").addEventListener("click", (e) => {
     const b = e.target.closest("[data-clear]");
@@ -426,7 +460,7 @@ function bindEvents() {
     if (!job) return;
     if (e.target.closest("[data-locate]")) {
       setView("map");
-      map.locate(job, state.city);
+      map.locate(job, state.cities);
     } else if (e.target.closest("[data-save]")) {
       toggleSaved(job.id);
       if (state.savedOnly) render();
@@ -439,7 +473,7 @@ function bindEvents() {
 
   $("jobs").addEventListener("mouseover", (e) => {
     const card = e.target.closest(".job");
-    map.highlight(card ? listedById.get(card.dataset.id) : null, state.city);
+    map.highlight(card ? listedById.get(card.dataset.id) : null, state.cities);
   });
   $("jobs").addEventListener("mouseleave", () => map.highlight(null));
 
@@ -457,18 +491,19 @@ function bindEvents() {
   // new jobs by itself when it finishes, so nobody waits on the button.
   $("refresh").addEventListener("click", async () => {
     const button = $("refresh");
+    const label = $("refresh-label");
     button.disabled = true;
     try {
       const result = await requestRefresh();
-      button.textContent = result.skipped ? "Already up to date" : "Updating in the background…";
+      label.textContent = result.skipped ? "Already up to date" : "Updating in the background…";
       if (!result.skipped) checkOftenForAWhile();
     } catch (error) {
-      button.textContent = "Couldn't start an update";
+      label.textContent = "Couldn't start an update";
       button.title = error.message;
     } finally {
       setTimeout(() => {
         button.disabled = false;
-        button.textContent = "Fetch latest jobs";
+        label.textContent = "Fetch latest jobs";
       }, 5000);
     }
   });
@@ -488,15 +523,18 @@ async function load() {
   meta = await getMeta();
   citiesById = new Map(meta.cities.map((c) => [c.id, c]));
   rolesById = new Map(meta.roles.map((r) => [r.id, r]));
+  const initial = firstLoad;
   if (firstLoad) {
     readUrl(state, meta);
-    map.setCity(citiesById.get(state.city));
     firstLoad = false;
   }
   renderCityOptions();
   syncInputs();
   renderStats();
   await render();
+  // Fit after the first answer and layout, so a shared link frames its cities
+  // even when the map pane was still being sized.
+  if (initial) requestAnimationFrame(() => map.fitCities(chosenCities()));
 }
 
 // When the server finishes a newer fetch, load it in place, keeping the

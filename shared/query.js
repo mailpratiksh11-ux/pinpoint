@@ -90,7 +90,7 @@ export function normalizeQuery(q = {}) {
     exp: EXPERIENCE.some((b) => b.id === q.exp) ? q.exp : "any",
     roles: list(q.roles),
     modes: list(q.modes).filter((m) => WORK_MODES.some((x) => x.id === m)),
-    city: q.city ? String(q.city) : "all",
+    cities: list(q.cities ?? q.city).filter((c) => c !== "all"),
     q: String(q.q ?? "").trim().toLowerCase().slice(0, 100),
     saved: q.saved == null ? null : list(q.saved).slice(0, 500),
     company: q.company ? String(q.company) : null,
@@ -111,7 +111,7 @@ export function queryToParams(q) {
   if (q.exp && q.exp !== "any") p.set("exp", q.exp);
   if (q.roles?.length) p.set("roles", [...q.roles].join(","));
   if (q.modes?.length) p.set("modes", [...q.modes].join(","));
-  if (q.city && q.city !== "all") p.set("city", q.city);
+  if (q.cities?.length) p.set("city", [...q.cities].join(","));
   if (q.q) p.set("q", q.q);
   if (q.saved) p.set("saved", [...q.saved].join(","));
   if (q.company) p.set("company", q.company);
@@ -146,6 +146,11 @@ export function runQuery(data, query) {
   const roles = new Set(q.roles);
   const modes = new Set(q.modes);
   const saved = q.saved ? new Set(q.saved) : null;
+  // A city filter can name several cities, and "remote" matches remote jobs
+  // wherever they are based.
+  const cities = new Set(q.cities.filter((c) => c !== "remote"));
+  const wantsRemote = q.cities.includes("remote");
+  const cityFilter = q.cities.length > 0;
   const counts = {
     range: Object.fromEntries(RANGES.map((r) => [r.id, 0])),
     exp: Object.fromEntries(EXPERIENCE.map((b) => [b.id, 0])),
@@ -163,8 +168,12 @@ export function runQuery(data, query) {
   const jobs = data.jobs;
   for (let i = 0; i < jobs.length; i++) {
     const job = jobs[i];
-    // Filters without counts must pass outright.
-    if (q.city === "remote" ? !job.remote : q.city !== "all" && !job.cities.includes(q.city)) continue;
+    // Filters without counts must pass outright. A remote job matches a
+    // remote filter even when it is based in another city.
+    if (cityFilter) {
+      const inCity = job.cities.some((c) => cities.has(c));
+      if (!inCity && !(wantsRemote && job.remote)) continue;
+    }
     if (saved && !saved.has(job.id)) continue;
     if (q.q && !text[i].includes(q.q)) continue;
     if (q.company && job.company !== q.company) continue;
@@ -207,7 +216,8 @@ export function runQuery(data, query) {
     for (const i of matches) {
       const job = jobs[i];
       for (const city of job.cities) {
-        if (q.city !== "all" && q.city !== "remote" && city !== q.city) continue;
+        // Keep pins for the chosen cities; remote jobs may sit outside them.
+        if (cityFilter && !cities.has(city) && !(wantsRemote && job.remote)) continue;
         const key = `${job.company}|${city}`;
         const pin = groups.get(key);
         if (pin) {

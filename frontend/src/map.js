@@ -116,30 +116,38 @@ export function createMap(element, { onCompany, loadPin }) {
     cluster.addLayers(layer);
   }
 
-  const markerFor = (job, cityFilter) =>
-    markers.get(`${job.company}|${job.cities.includes(cityFilter) ? cityFilter : job.cities[0]}`);
+  const markerFor = (job, cityIds = []) => {
+    const chosen = [...cityIds].find((id) => job.cities.includes(id)) ?? job.cities[0];
+    return markers.get(`${job.company}|${chosen}`);
+  };
 
   /** Zoom to a job's pin and open it. */
-  function locate(job, cityFilter) {
-    const marker = markerFor(job, cityFilter);
+  function locate(job, cityIds) {
+    const marker = markerFor(job, cityIds);
     if (marker) cluster.zoomToShowLayer(marker, () => marker.openPopup());
   }
 
   /** Mark the pin (or the group holding it) for the job under the pointer. */
   let hot = null;
-  function highlight(job, cityFilter) {
+  function highlight(job, cityIds) {
     hot?.classList.remove("is-hot");
     hot = null;
     if (!job) return;
-    const marker = markerFor(job, cityFilter);
+    const marker = markerFor(job, cityIds);
     const shown = marker && cluster.getVisibleParent(marker);
     hot = shown?.getElement()?.firstElementChild ?? null;
     hot?.classList.add("is-hot");
   }
 
-  function flyToCity(city) {
-    if (city) map.flyTo([city.lat, city.lng], 11, { duration: 0.8 });
+  /** Frame the chosen cities: one city zooms in, several fit together. */
+  function fitCities(cities) {
+    const list = cities.filter(Boolean);
+    if (!list.length) return;
+    // The pane may have been hidden or resized since the map was created.
+    map.invalidateSize();
+    if (list.length === 1) map.flyTo([list[0].lat, list[0].lng], 11, { duration: 0.8 });
+    else map.flyToBounds(L.latLngBounds(list.map((c) => [c.lat, c.lng])), { padding: [48, 48], maxZoom: 10, duration: 0.8 });
   }
 
-  return { render, locate, highlight, flyToCity, setCity: (c) => c && map.setView([c.lat, c.lng], 11), resize: () => map.invalidateSize() };
+  return { render, locate, highlight, fitCities, resize: () => map.invalidateSize() };
 }

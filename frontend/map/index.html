@@ -32,7 +32,10 @@
       </label>
       <p class="stats" id="stats">Loading jobs…</p>
       <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme"></button>
-      <button class="button ghost" id="refresh" type="button">Fetch latest jobs</button>
+      <button class="button ghost" id="refresh" type="button">
+        <svg class="refresh-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.7-4.2" /><path d="M16 3.4v4.2h-4.2" /></svg>
+        <span id="refresh-label">Fetch latest jobs</span>
+      </button>
     </header>
 
     <nav class="tabs" aria-label="Show">
@@ -72,8 +75,9 @@
         </section>
 
         <section class="facet">
-          <h3><label for="city">City</label></h3>
-          <select id="city"></select>
+          <h3 id="city-label">City</h3>
+          <input class="city-search" id="city-search" type="search" placeholder="Search cities" autocomplete="off" aria-labelledby="city-label" />
+          <div class="options city-options" id="cities" role="group" aria-labelledby="city-label"></div>
         </section>
 
         <section class="facet">

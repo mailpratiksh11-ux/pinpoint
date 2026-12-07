@@ -186,9 +186,14 @@ h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; font-wei
 
 /* ---------- Narrower screens ---------- */
 
-@media (max-width: 980px) {
+@media (max-width: 1060px) {
   .hero-grid, .two-col { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .specimens, .company-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-inner { justify-content: space-between; }
 }
 
 @media (max-width: 640px) {
