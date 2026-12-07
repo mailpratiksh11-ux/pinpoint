@@ -95,6 +95,25 @@ function resolveInside(folder, pathname) {
   return file === folder || file.startsWith(folder + sep) ? file : null;
 }
 
+// ---------- Ads ----------
+//
+// Added on the server, into the HTML itself, so Google's site check sees the
+// account tag and script without running JavaScript. The page reads
+// window.PINPOINT_ADS to place its labelled ad slots.
+
+function withAds(html) {
+  const { client, slots } = config.ads;
+  const tags = [
+    `<meta name="google-adsense-account" content="${client}" />`,
+    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`,
+    `<script>window.PINPOINT_ADS=${JSON.stringify({ client, slots })};</script>`,
+  ].join("\n    ");
+  return html.replace("</head>", `    ${tags}\n  </head>`);
+}
+
+/** ads.txt lists who may sell ads on this site; AdSense looks for it at the root. */
+const adsTxt = () => `google.com, ${config.ads.client.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`;
+
 async function serveFrontend(req, res, pathname) {
   const dist = config.frontendDist;
   let file = resolveInside(dist, pathname === "/" ? "index.html" : pathname.slice(1));
@@ -108,7 +127,8 @@ async function serveFrontend(req, res, pathname) {
     return send(res, 404, "Not found");
   }
   try {
-    const body = await readFile(file);
+    let body = await readFile(file);
+    if (extname(file) === ".html" && config.ads) body = Buffer.from(withAds(body.toString("utf8")));
     const hashed = pathname.startsWith("/assets/");
     send(res, 200, req.method === "HEAD" ? undefined : body, {
       "content-type": TYPES[extname(file)] ?? "application/octet-stream",
@@ -186,6 +206,11 @@ const server = createServer(async (req, res) => {
   }
 
   if (pathname.startsWith("/api/")) return sendJson(res, 404, { error: "No such API route." });
+
+  if (pathname === "/ads.txt") {
+    if (!config.ads) return send(res, 404, "Not found");
+    return send(res, 200, req.method === "HEAD" ? undefined : adsTxt(), { "content-type": "text/plain; charset=utf-8" });
+  }
 
   if ((req.method === "GET" || req.method === "HEAD") && existsSync(config.frontendDist)) {
     return serveFrontend(req, res, pathname);

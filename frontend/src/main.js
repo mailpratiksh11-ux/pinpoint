@@ -1,8 +1,10 @@
 import "./tokens.css";
 import "./styles.css";
 import { initTheme } from "./theme.js";
+import { adSlot, fillAds, showCookieNotice } from "./ads.js";
 
 initTheme();
+showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
 import { canRefresh, fetchJobs, requestRefresh } from "./api.js";
 import { createMap } from "./map.js";
 import { saved, toggleSaved } from "./saved.js";
@@ -293,7 +295,14 @@ function renderList(jobs) {
     const hint = state.savedOnly && !saved.size ? "You haven't saved any jobs yet. Use the bookmark on a job to save it." : "No jobs match these filters. Try a longer date range, another experience level or fewer roles.";
     $("jobs").innerHTML = `<li class="empty"><p>${hint}</p>${activeFilters().length ? `<button type="button" class="button ghost" data-clear-all>Clear all filters</button>` : ""}</li>`;
   } else {
-    $("jobs").innerHTML = page.map(jobCard).join("");
+    // Labelled ads after the 10th and 30th job, when AdSense is set up.
+    const rows = page.map(jobCard);
+    if (adSlot("list")) {
+      for (const at of [30, 10]) if (rows.length > at) rows.splice(at, 0, `<li class="job-ad" data-ad></li>`);
+    }
+    $("jobs").innerHTML = rows.join("");
+    for (const holder of $("jobs").querySelectorAll("li[data-ad]")) holder.append(adSlot("list"));
+    fillAds($("jobs"));
   }
   const left = sorted.length - state.shown;
   $("more").hidden = left <= 0;

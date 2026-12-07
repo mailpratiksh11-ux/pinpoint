@@ -11,6 +11,18 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:01:35.402Z"
  },
+ "a2mac1|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:34.073Z"
+ },
+ "a2mac1|munich": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:35.758Z"
+ },
+ "a2mac1|tokyo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:37.427Z"
+ },
  "acceldata|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T17:29:46.518Z"
@@ -489,6 +501,90 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:57:25.350Z"
  },
+ "antarctica-global|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:40.831Z"
+ },
+ "anthropic|austin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:45.000Z"
+ },
+ "anthropic|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:55.742Z"
+ },
+ "anthropic|boston": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:50.251Z"
+ },
+ "anthropic|chicago": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:46.754Z"
+ },
+ "anthropic|dublin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:43.070Z"
+ },
+ "anthropic|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:40.327Z"
+ },
+ "anthropic|madrid": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:05.679Z"
+ },
+ "anthropic|milan": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:04.316Z"
+ },
+ "anthropic|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:53.682Z"
+ },
+ "anthropic|munich": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:59.880Z"
+ },
+ "anthropic|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:38.584Z"
+ },
+ "anthropic|paris": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:02.936Z"
+ },
+ "anthropic|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:35.515Z"
+ },
+ "anthropic|seattle": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:37.237Z"
+ },
+ "anthropic|seoul": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:58.515Z"
+ },
+ "anthropic|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:41.714Z"
+ },
+ "anthropic|sydney": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:52.153Z"
+ },
+ "anthropic|tokyo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:57.101Z"
+ },
+ "anthropic|washingtondc": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:48.456Z"
+ },
+ "anthropic|zurich": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:01.577Z"
+ },
  "arcesium|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:05:49.027Z"
@@ -634,6 +730,18 @@
  "axelera-ai|zurich": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:16.309Z"
+ },
+ "blast|berlin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:49.217Z"
+ },
+ "blast|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:47.320Z"
+ },
+ "blast|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:51.114Z"
  },
  "brex|newyork": {
   "miss": true,
@@ -815,6 +923,14 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:59:30.633Z"
  },
+ "ciroos|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:46.722Z"
+ },
+ "ciroos|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:48.587Z"
+ },
  "clickup|boston": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:26.399Z"
@@ -948,6 +1064,38 @@
  "cloudsek|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:58:31.035Z"
+ },
+ "coderabbit|austin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:22.448Z"
+ },
+ "coderabbit|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:18.040Z"
+ },
+ "coderabbit|boston": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:19.762Z"
+ },
+ "coderabbit|chicago": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:24.150Z"
+ },
+ "coderabbit|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:25.867Z"
+ },
+ "coderabbit|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:21.101Z"
+ },
+ "coderabbit|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:16.341Z"
+ },
+ "coderabbit|tokyo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:27.558Z"
  },
  "cohere-health|hyderabad": {
   "miss": true,
@@ -1123,13 +1271,33 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:09:31.498Z"
  },
+ "coram-ai|atlanta": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:03.881Z"
+ },
  "coram-ai|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:09:50.683Z"
  },
+ "coram-ai|chicago": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:09.219Z"
+ },
+ "coram-ai|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:05.351Z"
+ },
  "coram-ai|mountainview": {
   "miss": true,
   "checkedAt": "2026-12-07T13:09:52.615Z"
+ },
+ "coram-ai|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:02.447Z"
+ },
+ "coram-ai|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:07.308Z"
  },
  "coupa|bengaluru": {
   "miss": true,
@@ -1212,6 +1380,26 @@
  "cred|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-06T10:50:51.182Z"
+ },
+ "crewai|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:10.581Z"
+ },
+ "crewai|berlin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:07.045Z"
+ },
+ "crewai|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:05.699Z"
+ },
+ "crewai|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:12.383Z"
+ },
+ "crewai|saopaulo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:08.736Z"
  },
  "crux|chennai": {
   "miss": true,
@@ -1541,6 +1729,14 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:04:30.066Z"
  },
+ "delta-exchange|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:42.393Z"
+ },
+ "devrev|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:37.610Z"
+ },
  "diagrid|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T11:01:41.957Z"
@@ -1556,6 +1752,10 @@
  "diagrid|sanfrancisco": {
   "miss": true,
   "checkedAt": "2026-12-06T11:01:37.014Z"
+ },
+ "digitals-ai|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:38.913Z"
  },
  "discord|lisbon": {
   "miss": true,
@@ -1715,6 +1915,26 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:47:04.128Z"
  },
+ "elevation-capital|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:18.568Z"
+ },
+ "elevation-capital|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:22.201Z"
+ },
+ "elevation-capital|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:24.125Z"
+ },
+ "elevation-capital|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:20.463Z"
+ },
+ "elevation-capital|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:17.163Z"
+ },
  "emergent-labs|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:57:31.489Z"
@@ -1776,6 +1996,10 @@
  "endpoint-clinical|sanfrancisco": {
   "miss": true,
   "checkedAt": "2026-12-06T10:59:26.021Z"
+ },
+ "energytec-ai|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:14.939Z"
  },
  "enterpret|bengaluru": {
   "miss": true,
@@ -1993,6 +2217,22 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:51:09.481Z"
  },
+ "fe-fundinfo|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:59.462Z"
+ },
+ "fe-fundinfo|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:53.288Z"
+ },
+ "fe-fundinfo|paris": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:57.216Z"
+ },
+ "fe-fundinfo|zurich": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:55.146Z"
+ },
  "figma|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:49:31.881Z"
@@ -2036,6 +2276,14 @@
  "figma|tokyo": {
   "miss": true,
   "checkedAt": "2026-12-06T10:49:37.812Z"
+ },
+ "freehand|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:35.651Z"
+ },
+ "freehand|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:33.482Z"
  },
  "freshworks|bengaluru": {
   "lat": 12.92122,
@@ -2112,6 +2360,10 @@
  "gen-digital|kualalumpur": {
   "miss": true,
   "checkedAt": "2026-12-07T13:07:42.465Z"
+ },
+ "gen-digital|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:21.126Z"
  },
  "gen-digital|mountainview": {
   "miss": true,
@@ -2221,6 +2473,14 @@
   "miss": true,
   "checkedAt": "2026-12-07T12:58:48.551Z"
  },
+ "gushwork|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:20.460Z"
+ },
+ "gushwork|manila": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:22.154Z"
+ },
  "hackerrank|bengaluru": {
   "lat": 12.93183,
   "lng": 77.61317,
@@ -2263,6 +2523,94 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:58:17.758Z"
  },
+ "harvey|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:35.615Z"
+ },
+ "harvey|boston": {
+  "lat": 42.38009,
+  "lng": -71.07215,
+  "label": "The Harvey",
+  "checkedAt": "2026-12-07T16:42:39.504Z"
+ },
+ "harvey|chicago": {
+  "lat": 41.71082,
+  "lng": -87.59092,
+  "label": "Olive-Harvey College Transportation, Distribution and Logistics Center",
+  "checkedAt": "2026-12-07T16:42:33.709Z"
+ },
+ "harvey|dublin": {
+  "lat": 53.39864,
+  "lng": -6.32399,
+  "label": "Harvey Norman",
+  "checkedAt": "2026-12-07T16:42:46.297Z"
+ },
+ "harvey|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:22.872Z"
+ },
+ "harvey|madrid": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:57.320Z"
+ },
+ "harvey|milan": {
+  "lat": 45.48932,
+  "lng": 9.21128,
+  "label": "Harvey Milk Milano",
+  "checkedAt": "2026-12-07T16:42:58.805Z"
+ },
+ "harvey|munich": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:30.638Z"
+ },
+ "harvey|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:24.735Z"
+ },
+ "harvey|paris": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:55.543Z"
+ },
+ "harvey|sanfrancisco": {
+  "lat": 37.82177,
+  "lng": -122.36915,
+  "label": "Harvey Milk Memorial Administration Building, Job Corps Center",
+  "checkedAt": "2026-12-07T16:42:26.735Z"
+ },
+ "harvey|saopaulo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:00.982Z"
+ },
+ "harvey|seoul": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:48.183Z"
+ },
+ "harvey|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:37.534Z"
+ },
+ "harvey|stockholm": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:52.010Z"
+ },
+ "harvey|sydney": {
+  "lat": -33.72389,
+  "lng": 151.02034,
+  "label": "Harvey (HA)",
+  "checkedAt": "2026-12-07T16:42:32.229Z"
+ },
+ "harvey|tokyo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:53.839Z"
+ },
+ "harvey|toronto": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:28.729Z"
+ },
+ "harvey|washingtondc": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:50.041Z"
+ },
  "hevo-data|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T15:16:07.198Z"
@@ -2286,6 +2634,18 @@
  "highradius|london": {
   "miss": true,
   "checkedAt": "2026-12-06T10:41:57.704Z"
+ },
+ "hyde|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:32.130Z"
+ },
+ "hyde|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:28.491Z"
+ },
+ "hyde|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:30.019Z"
  },
  "inmobi|bengaluru": {
   "lat": 12.93518,
@@ -2340,6 +2700,14 @@
  "instawork|sanfrancisco": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:32.979Z"
+ },
+ "intellectsoft|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:14.092Z"
+ },
+ "intellectsoft|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:15.430Z"
  },
  "interpath-advisory|dublin": {
   "miss": true,
@@ -2437,6 +2805,22 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:09:49.285Z"
  },
+ "karat|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:21.720Z"
+ },
+ "karat|mexicocity": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:23.436Z"
+ },
+ "karat|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:18.448Z"
+ },
+ "karat|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:19.824Z"
+ },
  "karya|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:56:41.333Z"
@@ -2448,6 +2832,10 @@
  "karya|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-06T10:56:44.632Z"
+ },
+ "kenko-ai|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:29.027Z"
  },
  "kkr|boston": {
   "miss": true,
@@ -2597,6 +2985,30 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:54:19.611Z"
  },
+ "liveramp|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:16.820Z"
+ },
+ "liveramp|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:11.100Z"
+ },
+ "liveramp|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:12.780Z"
+ },
+ "liveramp|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:15.472Z"
+ },
+ "liveramp|saopaulo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:18.686Z"
+ },
+ "liveramp|seattle": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:14.136Z"
+ },
  "lokal|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T17:29:12.869Z"
@@ -2699,6 +3111,26 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:06:36.435Z"
  },
+ "maker-lab|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:01.008Z"
+ },
+ "maker-lab|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:02.422Z"
+ },
+ "maker-lab|kualalumpur": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:03.874Z"
+ },
+ "maker-lab|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:59.253Z"
+ },
+ "maker-lab|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:57.327Z"
+ },
  "meesho|ahmedabad": {
   "miss": true,
   "checkedAt": "2026-12-06T10:51:01.204Z"
@@ -2744,6 +3176,32 @@
  "mindtickle|pune": {
   "miss": true,
   "checkedAt": "2026-12-07T13:00:32.616Z"
+ },
+ "miq-digital|bengaluru": {
+  "lat": 12.96545,
+  "lng": 77.59635,
+  "label": "MiQ Digital",
+  "checkedAt": "2026-12-07T16:44:42.226Z"
+ },
+ "miq-digital|losangeles": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:40.839Z"
+ },
+ "miq-digital|manila": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:37.621Z"
+ },
+ "miq-digital|mexicocity": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:39.067Z"
+ },
+ "miq-digital|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:45.369Z"
+ },
+ "miq-digital|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:43.613Z"
  },
  "mitsogo|atlanta": {
   "miss": true,
@@ -2948,6 +3406,14 @@
  "mongodb|zurich": {
   "miss": true,
   "checkedAt": "2026-12-06T10:42:52.993Z"
+ },
+ "navig8|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:44.072Z"
+ },
+ "navig8|tokyo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:45.404Z"
  },
  "netgear|bengaluru": {
   "miss": true,
@@ -3577,6 +4043,46 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:53:19.119Z"
  },
+ "pear-vc-portfolio|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:44.808Z"
+ },
+ "pear-vc-portfolio|boston": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:53.902Z"
+ },
+ "pear-vc-portfolio|chicago": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:48.559Z"
+ },
+ "pear-vc-portfolio|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:50.133Z"
+ },
+ "pear-vc-portfolio|losangeles": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:46.665Z"
+ },
+ "pear-vc-portfolio|mountainview": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:55.867Z"
+ },
+ "pear-vc-portfolio|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:43.266Z"
+ },
+ "pear-vc-portfolio|paloalto": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:39.533Z"
+ },
+ "pear-vc-portfolio|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:41.398Z"
+ },
+ "pear-vc-portfolio|seattle": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:52.030Z"
+ },
  "perplexity|austin": {
   "miss": true,
   "checkedAt": "2026-12-06T10:51:39.108Z"
@@ -3737,6 +4243,86 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:51:04.493Z"
  },
+ "portcast|atlanta": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:12.187Z"
+ },
+ "portcast|austin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:14.933Z"
+ },
+ "portcast|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:52.077Z"
+ },
+ "portcast|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:56.933Z"
+ },
+ "portcast|chicago": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:10.446Z"
+ },
+ "portcast|delhi": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:50.079Z"
+ },
+ "portcast|houston": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:16.625Z"
+ },
+ "portcast|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:59.010Z"
+ },
+ "portcast|jakarta": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:04.628Z"
+ },
+ "portcast|kolkata": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:01.063Z"
+ },
+ "portcast|kualalumpur": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:06.017Z"
+ },
+ "portcast|manila": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:55.143Z"
+ },
+ "portcast|mexicocity": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:07.417Z"
+ },
+ "portcast|miami": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:13.544Z"
+ },
+ "portcast|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:02.903Z"
+ },
+ "portcast|saopaulo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:08.777Z"
+ },
+ "portcast|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:53.782Z"
+ },
+ "pravah|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:30.134Z"
+ },
+ "pravah|delhi": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:33.814Z"
+ },
+ "pravah|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:31.856Z"
+ },
  "prodigal|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:07:38.742Z"
@@ -3744,6 +4330,22 @@
  "prodigal|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-07T13:07:37.010Z"
+ },
+ "protolabs|amsterdam": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:36.202Z"
+ },
+ "protolabs|chicago": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:30.748Z"
+ },
+ "protolabs|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:32.622Z"
+ },
+ "protolabs|newyork": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:34.327Z"
  },
  "pure-storage|amsterdam": {
   "miss": true,
@@ -3798,6 +4400,10 @@
  "pure-storage|melbourne": {
   "miss": true,
   "checkedAt": "2026-12-07T13:03:52.163Z"
+ },
+ "pure-storage|milan": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:17.872Z"
  },
  "pure-storage|munich": {
   "miss": true,
@@ -4038,6 +4644,10 @@
  "ramboll|warsaw": {
   "miss": true,
   "checkedAt": "2026-12-07T13:08:49.144Z"
+ },
+ "ramboll|zurich": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:19.229Z"
  },
  "ramp|boston": {
   "miss": true,
@@ -4372,6 +4982,30 @@
  "sigmoid|newyork": {
   "miss": true,
   "checkedAt": "2026-12-06T10:56:16.097Z"
+ },
+ "singlestore|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:10.053Z"
+ },
+ "singlestore|lisbon": {
+  "lat": 38.72322,
+  "lng": -9.15053,
+  "label": "SingleStore",
+  "checkedAt": "2026-12-07T16:44:11.773Z"
+ },
+ "singlestore|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:07.116Z"
+ },
+ "singlestore|sanfrancisco": {
+  "lat": 37.77895,
+  "lng": -122.39761,
+  "label": "SingleStore",
+  "checkedAt": "2026-12-07T16:44:08.502Z"
+ },
+ "singlestore|seattle": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:44:13.588Z"
  },
  "smart-working-solutions|ahmedabad": {
   "miss": true,
@@ -4759,6 +5393,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:59:39.378Z"
  },
+ "sumo-logic|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:14.724Z"
+ },
  "sumo-logic|melbourne": {
   "miss": true,
   "checkedAt": "2026-12-06T10:59:36.052Z"
@@ -4775,6 +5413,14 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:59:42.400Z"
  },
+ "supa-health|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:25.006Z"
+ },
+ "supa-health|sanfrancisco": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:45:26.786Z"
+ },
  "supabase|london": {
   "miss": true,
   "checkedAt": "2026-12-06T10:52:05.278Z"
@@ -4786,6 +5432,82 @@
  "supabase|sanfrancisco": {
   "miss": true,
   "checkedAt": "2026-12-06T10:52:01.928Z"
+ },
+ "supportyourapp|barcelona": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:04.603Z"
+ },
+ "supportyourapp|belgrade": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:25.511Z"
+ },
+ "supportyourapp|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:28.592Z"
+ },
+ "supportyourapp|dubai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:24.179Z"
+ },
+ "supportyourapp|dublin": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:21.469Z"
+ },
+ "supportyourapp|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:27.205Z"
+ },
+ "supportyourapp|jakarta": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:12.897Z"
+ },
+ "supportyourapp|kualalumpur": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:09.980Z"
+ },
+ "supportyourapp|lisbon": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:29.984Z"
+ },
+ "supportyourapp|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:18.037Z"
+ },
+ "supportyourapp|manila": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:01.356Z"
+ },
+ "supportyourapp|mexicocity": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:16.260Z"
+ },
+ "supportyourapp|paris": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:03.242Z"
+ },
+ "supportyourapp|saopaulo": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:08.130Z"
+ },
+ "supportyourapp|seoul": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:19.752Z"
+ },
+ "supportyourapp|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:11.391Z"
+ },
+ "supportyourapp|toronto": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:22.824Z"
+ },
+ "supportyourapp|vancouver": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:14.375Z"
+ },
+ "supportyourapp|warsaw": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:47:06.413Z"
  },
  "surveymonkey|bengaluru": {
   "miss": true,
@@ -5251,6 +5973,22 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:01:03.537Z"
  },
+ "vendavo|atlanta": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:25.776Z"
+ },
+ "vendavo|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:27.234Z"
+ },
+ "vendavo|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:24.041Z"
+ },
+ "vendavo|london": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:43:28.606Z"
+ },
  "vml-enterprise-solutions|amsterdam": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:52.883Z"
@@ -5430,6 +6168,10 @@
  "weekday|delhi": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:15.118Z"
+ },
+ "weekday|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:42:16.455Z"
  },
  "weekday|hyderabad": {
   "miss": true,
@@ -5630,6 +6372,26 @@
  "xsolla|tokyo": {
   "miss": true,
   "checkedAt": "2026-12-06T17:29:21.842Z"
+ },
+ "youtrip|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:27.404Z"
+ },
+ "youtrip|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:30.847Z"
+ },
+ "youtrip|manila": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:32.699Z"
+ },
+ "youtrip|singapore": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:25.525Z"
+ },
+ "youtrip|sydney": {
+  "miss": true,
+  "checkedAt": "2026-12-07T16:46:29.122Z"
  },
  "zenoti|hyderabad": {
   "miss": true,

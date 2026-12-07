@@ -3,6 +3,21 @@ import { fileURLToPath } from "node:url";
 
 const backendRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+/** AdSense settings, or null when not configured or malformed (then no ads run). */
+function adsConfig(env) {
+  const client = (env.ADSENSE_CLIENT ?? "").trim();
+  if (!client) return null;
+  if (!/^ca-pub-\d{16}$/.test(client)) {
+    console.warn(`ADSENSE_CLIENT "${client}" is not "ca-pub-" followed by 16 digits; ads stay off.`);
+    return null;
+  }
+  const slot = (name) => {
+    const value = (env[name] ?? "").trim();
+    return /^\d{6,12}$/.test(value) ? value : null;
+  };
+  return { client, slots: { landing: slot("ADSENSE_SLOT_LANDING"), list: slot("ADSENSE_SLOT_LIST") } };
+}
+
 export const config = {
   port: Number(process.env.PORT ?? 4000),
   refreshHours: Number(process.env.REFRESH_HOURS ?? 1),
@@ -22,4 +37,10 @@ export const config = {
   officeLookups: Number(process.env.OFFICE_LOOKUPS ?? 400),
   /** The built frontend. When the folder exists the backend serves it too. */
   frontendDist: process.env.FRONTEND_DIST ?? join(backendRoot, "..", "frontend", "dist"),
+  /**
+   * Google AdSense. Unset (the default) means no ads, no ad script and no
+   * cookie notice. ADSENSE_CLIENT is the publisher id, "ca-pub-" + 16 digits;
+   * the slot ids come from ad units created in AdSense.
+   */
+  ads: adsConfig(process.env),
 };

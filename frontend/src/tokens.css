@@ -76,3 +76,32 @@ svg { flex: none; }
   background: hsl(var(--hue, 230) 30% 24%);
   color: hsl(var(--hue, 230) 55% 80%);
 }
+
+/* ---------- Ads and cookie notice (only present when AdSense is on) ---------- */
+.ad-slot {
+  display: grid; gap: 6px;
+  padding: 12px;
+  border: 1px dashed var(--line); border-radius: var(--radius);
+  background: var(--surface);
+}
+.ad-label { font-size: 12px; color: var(--ink-faint); }
+.ad-slot ins { min-height: 90px; }
+
+.cookie-notice {
+  position: fixed; z-index: 2000; left: 16px; right: 16px; bottom: 16px;
+  max-width: 560px; margin-inline: auto;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(13, 19, 31, 0.18);
+  font-size: 14px;
+}
+.cookie-notice p { margin: 0; flex: 1; color: var(--ink-soft); }
+.cookie-notice a { color: var(--fresh-0); font-weight: 600; }
+.cookie-notice button {
+  flex: none; height: 36px; padding: 0 16px;
+  border: 0; border-radius: 8px;
+  background: var(--fresh-0); color: #fff; font-weight: 700;
+}
+:root[data-theme="dark"] .cookie-notice button { color: #0d131f; }

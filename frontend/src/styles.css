@@ -417,3 +417,9 @@ select {
 :root[data-theme="dark"] .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
 :root[data-theme="dark"] .pin { border-color: #0d131f; }
 :root[data-theme="dark"] .legend .ring.approx { border-color: var(--ink-soft); }
+
+/* An ad inside the job list (only when AdSense is on), and the panel footer link. */
+.job-ad { list-style: none; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.panel-foot { margin: 18px 4px 0; font-size: 13px; }
+.panel-foot a { color: var(--ink-faint); }
+.panel-foot a:hover { color: var(--ink); }

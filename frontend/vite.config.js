@@ -17,9 +17,9 @@ export default defineConfig({
   build: {
     outDir: "dist",
     chunkSizeWarningLimit: 800,
-    // Two pages: the landing page at / and the job map at /map/.
+    // Pages: the landing page at /, the job map at /map/ and the privacy policy at /privacy/.
     rollupOptions: {
-      input: { landing: page("./index.html"), map: page("./map/index.html") },
+      input: { landing: page("./index.html"), map: page("./map/index.html"), privacy: page("./privacy/index.html") },
     },
   },
 });

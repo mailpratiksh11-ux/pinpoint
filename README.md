@@ -84,6 +84,25 @@ Settings, as environment variables:
 
 Set `REFRESH_TOKEN` on a public server, so strangers can't trigger fetches.
 
+### Ads (Google AdSense)
+
+Off by default: with no AdSense settings there is no ad script, no ad slot and
+no cookie notice. To turn ads on, set these on the backend (in Dokploy:
+Environment) and redeploy:
+
+| Variable               | Example                    | Meaning                                  |
+| ---------------------- | -------------------------- | ---------------------------------------- |
+| `ADSENSE_CLIENT`       | `ca-pub-1234567890123456`  | Your AdSense publisher id                |
+| `ADSENSE_SLOT_LANDING` | `1234567890`               | Ad unit below the landing page's hero    |
+| `ADSENSE_SLOT_LIST`    | `1234567890`               | Ad unit after the 10th and 30th job      |
+
+With `ADSENSE_CLIENT` alone, the server adds AdSense's site-verification tag
+and script to every page and serves `/ads.txt`, which is what Google's review
+needs. Ad slots appear once their slot ids are set; each is labelled
+"Advertisement". A cookie notice links to `/privacy/`. For visitors in the EEA
+and UK, turn on AdSense > Privacy & messaging, Google's own consent message.
+Ads run only on the server version, not the GitHub Pages copy.
+
 `npm run fetch` fetches once without starting the server.
 
 ### Where jobs come from

@@ -7,8 +7,19 @@ import { ago, companyHue, freshness, initials } from "./format.js";
 import { pinPosition } from "./pins.js";
 import { addBasemap } from "./basemap.js";
 import { initTheme } from "./theme.js";
+import { adSlot, fillAds, showCookieNotice } from "./ads.js";
 
 initTheme();
+
+// One labelled ad below the hero, when AdSense is set up on the server.
+const landingAd = adSlot("landing");
+if (landingAd) {
+  const holder = document.getElementById("ad-landing");
+  holder.append(landingAd);
+  holder.hidden = false;
+  fillAds(holder);
+}
+showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
 
 const MAP = `${import.meta.env.BASE_URL}map/`;
 const $ = (id) => document.getElementById(id);
