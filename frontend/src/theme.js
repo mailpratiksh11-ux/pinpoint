@@ -3,8 +3,11 @@
 // tells the maps when the theme changes.
 const KEY = "pinpoint:theme";
 
-/** Run before paint, inlined into each page's <head>, so there is no flash. */
-export const inlineThemeScript = `(function(){try{var t=localStorage.getItem('${KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();`;
+/**
+ * Run before paint, inlined into each page's <head>, so there is no flash.
+ * Light is the default for everyone; dark only after the person picks it.
+ */
+export const inlineThemeScript = `(function(){try{var t=localStorage.getItem('${KEY}');if(t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export const currentTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 

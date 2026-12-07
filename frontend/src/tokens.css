@@ -25,8 +25,8 @@
   background: var(--paper);
 }
 
-/* The same idea at night. An inline <head> script sets data-theme from the
-   saved choice or the system setting before the page paints. */
+/* The same idea at night. Light is the default; an inline <head> script sets
+   data-theme="dark" before the page paints only if the person chose dark. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #0d131f;
