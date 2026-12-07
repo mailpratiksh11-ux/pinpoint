@@ -119,6 +119,44 @@ Ads run only on the server version, not the GitHub Pages copy.
 
 The posted date is when a job was first published, so "Today" means new today.
 
+### LinkedIn
+
+LinkedIn has no public jobs API. `backend/linkedin.json` lists searches
+(`keywords`, `location`, `pages`); `backend/src/sources/linkedin.mjs` reads the
+same logged-out search pages a browser sees. That is not an official API and
+breaks LinkedIn's terms, so it is best effort: LinkedIn may rate-limit or block
+the address, in which case the last successful result for that search is reused
+from `backend/data/linkedin-cache.json` (up to a week old).
+
+Edit `backend/linkedin.json` to choose what to search for, for example:
+
+```json
+{ "keywords": "software engineer", "location": "Bengaluru, Karnataka, India", "pages": 2 }
+```
+
+- `LINKEDIN=0` skips LinkedIn entirely.
+- `LINKEDIN_PAUSE_MS` (default `10000`) is the gap between requests.
+- `LINKEDIN_DETAILS` (default `0`, max 40) fetches that many job descriptions,
+  to read the years of experience; without a description, experience is
+  estimated from the title and marked "(est.)".
+
+LinkedIn jobs are grouped under their hiring company, so a company that is also
+in `companies.json` keeps its pin.
+
+### Jobfound
+
+`backend/jobfound.json` reads [Jobfound](https://jobfound.org), an aggregator,
+from its public JSON list at `jobfound.org/api/jobs`, 100 jobs a page. By
+default it takes Jobfound's India jobs (12 pages); remove `location` from
+`filters` and raise `pages` to include everything (about 50 pages).
+
+- `JOBFOUND=0` skips Jobfound.
+- `JOBFOUND_PAUSE_MS` (default `1000`) is the gap between pages.
+- A Jobfound job whose apply link is a LinkedIn posting already on the map from
+  LinkedIn's own search is skipped, so the same job does not appear twice.
+- Jobfound gives only the country for many listings (location "India"), so
+  those jobs are listed without a map pin.
+
 Not supported: **Workday** and **Darwinbox** refuse automated requests (HTTP
 429 and 403), and **Zoho Recruit** has no public jobs feed. Companies hiring
 only through those can't be added.

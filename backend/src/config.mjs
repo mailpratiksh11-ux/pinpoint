@@ -27,7 +27,17 @@ export const config = {
   refreshToken: process.env.REFRESH_TOKEN || null,
   /** Origin allowed to call the API from a browser; "*" allows any. */
   corsOrigin: process.env.CORS_ORIGIN ?? "*",
-  companiesFile: join(backendRoot, "companies.json"),
+  companiesFile: process.env.COMPANIES_FILE ?? join(backendRoot, "companies.json"),
+  /** LinkedIn job searches; set LINKEDIN=0 to skip LinkedIn entirely. */
+  linkedinFile: process.env.LINKEDIN_FILE ?? join(backendRoot, "linkedin.json"),
+  linkedinEnabled: Number(process.env.LINKEDIN ?? 1) > 0,
+  /** How many LinkedIn jobs get a description fetched (one request each). */
+  linkedinDetails: Number(process.env.LINKEDIN_DETAILS ?? 0),
+  /** Last successful result per search, reused when LinkedIn rate-limits a refresh. */
+  linkedinCacheFile: process.env.LINKEDIN_CACHE_FILE ?? join(backendRoot, "data", "linkedin-cache.json"),
+  /** Jobfound job list; set JOBFOUND=0 to skip it. */
+  jobfoundFile: process.env.JOBFOUND_FILE ?? join(backendRoot, "jobfound.json"),
+  jobfoundEnabled: Number(process.env.JOBFOUND ?? 1) > 0,
   dataFile: process.env.DATA_FILE ?? join(backendRoot, "data", "jobs.json"),
   /** Small totals for the landing page, written beside the jobs file. */
   summaryFile: process.env.SUMMARY_FILE ?? join(backendRoot, "data", "summary.json"),

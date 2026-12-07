@@ -41,6 +41,14 @@ jobs:
           key: offices-${{ github.run_id }}
           restore-keys: offices-
 
+      # LinkedIn's last successful result per search: LinkedIn rate-limits
+      # readily, so a blocked refresh reuses these instead of losing the jobs.
+      - uses: actions/cache@v4
+        with:
+          path: backend/data/linkedin-cache.json
+          key: linkedin-${{ github.run_id }}
+          restore-keys: linkedin-
+
       - name: Fetch jobs and look up new offices
         run: npm --prefix backend run fetch
         env:

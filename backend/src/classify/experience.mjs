@@ -76,6 +76,13 @@ const LEVELS = [
 export function classifyExperience(title, description, level) {
   const stated = experienceFromText(description);
   if (stated) return { expMin: stated.min, expMax: stated.max, expOpen: stated.open, expFrom: "description" };
+  // Some aggregators give the range itself, as years ("2-4", "5+").
+  const range = String(level ?? "").trim().match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*\+?$/);
+  if (range) {
+    const min = Number(range[1]);
+    const max = range[2] ? Number(range[2]) : min === 0 ? 1 : min + OPEN_SPAN;
+    return { expMin: min, expMax: max, expOpen: !range[2] && min > 0, expFrom: "level" };
+  }
   const byLevel = level && LEVELS.find(([pattern]) => pattern.test(String(level).replace(/_/g, " ")));
   if (byLevel) return { expMin: byLevel[1], expMax: byLevel[2], expOpen: false, expFrom: "level" };
   const guess = experienceFromTitle(title);

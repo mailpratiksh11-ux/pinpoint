@@ -1,0 +1,7 @@
+{
+  "_comment": "Jobs from Jobfound (jobfound.org), read from its public list at /api/jobs. pages is pages of 100; filters is sent with each page (location=India keeps Jobfound's India jobs; remove it for all ~5000). Set JOBFOUND=0 to skip Jobfound.",
+  "pages": 12,
+  "filters": {
+    "location": "India"
+  }
+}

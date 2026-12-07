@@ -3,6 +3,8 @@ import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { dirname } from "node:path";
 import { config } from "./config.mjs";
 import { SOURCES } from "./sources/index.mjs";
+import { searchLinkedIn, readDescription, GAP_MS as LINKEDIN_GAP_MS, MAX_DETAILS as LINKEDIN_MAX_DETAILS } from "./sources/linkedin.mjs";
+import { readJobfound } from "./sources/jobfound.mjs";
 import { CITIES, matchCities, isRemote } from "./classify/cities.mjs";
 import { classifyRole, roleCatalog } from "./classify/roles.mjs";
 import { classifyExperience } from "./classify/experience.mjs";
@@ -32,9 +34,55 @@ export async function refreshJobs({ log = () => {} } = {}) {
   const companies = {};
   const jobs = [];
   const errors = [];
+  const seen = new Set();
+  const linkedinIds = new Set();
+
+  // A company found through LinkedIn is grouped by its name; a known company
+  // with the same name keeps its pin from companies.json.
+  const knownByName = new Map(list.map((company) => [company.name.trim().toLowerCase(), company]));
+  const registerCompany = (name, fallback) => {
+    const known = knownByName.get(name.toLowerCase());
+    const shown = (known?.name ?? name).trim();
+    const slug = slugify(shown);
+    companies[slug] ??= { name: shown, offices: manualOffices((known ?? fallback)?.offices) };
+    return slug;
+  };
+
+  const addJob = (job, boardCompany) => {
+    if (!job.title || !job.url) return;
+    // The same LinkedIn posting can arrive twice: from LinkedIn's own search
+    // and from an aggregator that links to it. Keep the first.
+    const linkedinId = job.url.match(/linkedin\.com\/jobs\/view\/[^?#]*?(\d+)(?:[?#]|$)/)?.[1];
+    if (linkedinId) {
+      if (linkedinIds.has(linkedinId)) return;
+      linkedinIds.add(linkedinId);
+    }
+    // LinkedIn jobs name their own company; job boards name it once per board.
+    const name = (job.company ?? boardCompany.name).trim().replace(/\s+/g, " ");
+    const slug = registerCompany(name, job.company ? undefined : boardCompany);
+    const id = `${slug}:${job.id}`;
+    if (seen.has(id)) return;
+    seen.add(id);
+    const posted = Date.parse(job.postedAt);
+    const locations = job.locations.filter(Boolean);
+    // Offices are only extra hints; the location shown is the job's own.
+    const shownLocation = [...new Set(locations.slice(0, 3))].join("; ");
+    jobs.push({
+      id,
+      company: slug,
+      title: job.title.trim(),
+      url: job.url,
+      postedAt: Number.isFinite(posted) ? new Date(posted).toISOString() : null,
+      location: shownLocation,
+      cities: matchCities(locations),
+      remote: isRemote(locations),
+      role: classifyRole(job.title, job.department),
+      workMode: classifyWorkMode({ stated: job.workMode, locations, title: job.title, description: job.description }),
+      ...classifyExperience(job.title, job.description, job.level),
+    });
+  };
 
   const readBoard = async (company) => {
-    const slug = slugify(company.name);
     const read = SOURCES[company.ats];
     if (!read) {
       errors.push({ company: company.name, error: `Unknown ats "${company.ats}"` });
@@ -42,27 +90,8 @@ export async function refreshJobs({ log = () => {} } = {}) {
     }
     try {
       const raw = await read(company.board);
-      companies[slug] = { name: company.name, offices: manualOffices(company.offices) };
-      for (const job of raw) {
-        if (!job.title || !job.url) continue;
-        const posted = Date.parse(job.postedAt);
-        const locations = job.locations.filter(Boolean);
-        // Offices are only extra hints; the location shown is the job's own.
-        const shownLocation = [...new Set(locations.slice(0, 3))].join("; ");
-        jobs.push({
-          id: `${slug}:${job.id}`,
-          company: slug,
-          title: job.title.trim(),
-          url: job.url,
-          postedAt: Number.isFinite(posted) ? new Date(posted).toISOString() : null,
-          location: shownLocation,
-          cities: matchCities(locations),
-          remote: isRemote(locations),
-          role: classifyRole(job.title, job.department),
-          workMode: classifyWorkMode({ stated: job.workMode, locations, title: job.title, description: job.description }),
-          ...classifyExperience(job.title, job.description, job.level),
-        });
-      }
+      registerCompany(company.name, company);
+      for (const job of raw) addJob(job, company);
       log(`  ${company.name}: ${raw.length} jobs`);
     } catch (error) {
       errors.push({ company: company.name, error: String(error.message ?? error) });
@@ -85,6 +114,89 @@ export async function refreshJobs({ log = () => {} } = {}) {
     }
   });
   await Promise.all([mapLimit(parallel, CONCURRENCY, readBoard), ...queues]);
+
+  // LinkedIn is read after the boards, one search at a time, because the same
+  // address asking too often gets HTTP 429. The searches are in linkedin.json.
+  let searches = [];
+  if (config.linkedinEnabled) {
+    try {
+      const file = JSON.parse(await readFile(config.linkedinFile, "utf8"));
+      searches = (file.searches ?? []).filter((s) => s?.keywords && s?.location);
+    } catch {
+      searches = []; // no linkedin.json: LinkedIn is simply not used
+    }
+  }
+  const linkedinJobs = [];
+  const linkedinSeen = new Set();
+  let cache = {};
+  try {
+    cache = JSON.parse(await readFile(config.linkedinCacheFile, "utf8"));
+  } catch {
+    cache = {}; // no cache yet
+  }
+  let cacheChanged = false;
+  for (const [i, search] of searches.entries()) {
+    if (i) await new Promise((r) => setTimeout(r, LINKEDIN_GAP_MS));
+    const key = `${search.keywords}|${search.location}`;
+    let raw = [];
+    try {
+      raw = await searchLinkedIn(search, { log });
+    } catch (error) {
+      errors.push({ company: `LinkedIn (${search.keywords})`, error: String(error.message ?? error) });
+      log(`  LinkedIn "${search.keywords}": failed (${error.message ?? error})`);
+    }
+    // LinkedIn rate-limits readily: a search that returns nothing falls back
+    // to its last success, up to a week old, so the map keeps the jobs.
+    const cached = cache[key];
+    if (!raw.length && cached?.jobs?.length && Date.now() - Date.parse(cached.fetchedAt) < 7 * 86_400_000) {
+      raw = cached.jobs;
+      log(`  LinkedIn "${search.keywords}": using ${raw.length} cached jobs`);
+    } else if (raw.length) {
+      cache[key] = { fetchedAt: new Date().toISOString(), jobs: raw };
+      cacheChanged = true;
+    }
+    const fresh = raw.filter((job) => !linkedinSeen.has(job.id));
+    for (const job of fresh) linkedinSeen.add(job.id);
+    linkedinJobs.push(...fresh);
+    if (raw.length) log(`  LinkedIn "${search.keywords}" in ${search.location}: ${fresh.length} jobs`);
+  }
+  if (cacheChanged) {
+    await mkdir(dirname(config.linkedinCacheFile), { recursive: true });
+    await writeAtomic(config.linkedinCacheFile, JSON.stringify(cache));
+  }
+
+  // Descriptions are one request each, so only the first few get one; the
+  // rest keep the experience estimated from the title.
+  const details = Math.min(config.linkedinDetails, LINKEDIN_MAX_DETAILS);
+  for (const job of linkedinJobs.slice(0, details)) {
+    await new Promise((r) => setTimeout(r, LINKEDIN_GAP_MS));
+    try {
+      job.description = await readDescription(job.id);
+    } catch (error) {
+      if (/HTTP (429|403)/.test(error.message)) break;
+    }
+  }
+  for (const job of linkedinJobs) addJob(job, { name: "LinkedIn" });
+
+  // Jobfound (jobfound.org): its own list, narrowed by backend/jobfound.json.
+  let jobfound = null;
+  if (config.jobfoundEnabled) {
+    try {
+      jobfound = JSON.parse(await readFile(config.jobfoundFile, "utf8"));
+    } catch {
+      jobfound = null; // no jobfound.json: Jobfound is simply not used
+    }
+  }
+  if (jobfound?.pages > 0) {
+    try {
+      const raw = await readJobfound({ ...jobfound.filters, pages: jobfound.pages }, { log });
+      for (const job of raw) addJob(job, { name: "Jobfound" });
+      log(`  Jobfound: ${raw.length} jobs`);
+    } catch (error) {
+      errors.push({ company: "Jobfound", error: String(error.message ?? error) });
+      log(`  Jobfound: failed (${error.message ?? error})`);
+    }
+  }
 
   const usedCities = new Set(jobs.flatMap((j) => j.cities));
   const output = {

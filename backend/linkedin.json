@@ -1,0 +1,23 @@
+{
+  "_comment": "LinkedIn job searches, read from LinkedIn's public (logged-out) job pages. keywords and location are what you would type into LinkedIn's job search; pages is how many result pages to read (10 jobs each), max 5. geoId is optional. Set LINKEDIN=0 to skip LinkedIn. LinkedIn has no public API, so a search that gets rate-limited reuses its last successful result from data/linkedin-cache.json.",
+  "searches": [
+    {
+      "keywords": "software engineer",
+      "location": "India",
+      "geoId": 102713980,
+      "pages": 2
+    },
+    {
+      "keywords": "product manager",
+      "location": "India",
+      "geoId": 102713980,
+      "pages": 2
+    },
+    {
+      "keywords": "data scientist",
+      "location": "India",
+      "geoId": 102713980,
+      "pages": 1
+    }
+  ]
+}
