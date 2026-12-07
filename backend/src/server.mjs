@@ -12,6 +12,7 @@ import { gzipSync } from "node:zlib";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import { config } from "./config.mjs";
 import { refreshJobs, placeOffices, buildSummary } from "./refresh.mjs";
+import { runQuery, buildMeta, paramsToQuery } from "../../shared/query.js";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -26,20 +27,24 @@ const TYPES = {
 
 // ---------- Job data, kept in memory ----------
 
-let cache = null; // { body, gzip, etag, generatedAt, jobs }
+let cache = null; // { body, gzip, etag, generatedAt, jobs, data, meta }
 let refreshing = null;
 let lastRefreshAt = 0;
 
 async function loadCache() {
   try {
     const body = await readFile(config.dataFile);
-    const meta = JSON.parse(body.toString("utf8"));
+    const data = JSON.parse(body.toString("utf8"));
+    const meta = JSON.stringify(buildMeta(data));
     cache = {
       body,
       gzip: gzipSync(body),
-      etag: `"${Date.parse(meta.generatedAt).toString(36)}-${body.length.toString(36)}"`,
-      generatedAt: meta.generatedAt,
-      jobs: meta.jobs.length,
+      etag: `"${Date.parse(data.generatedAt).toString(36)}-${body.length.toString(36)}"`,
+      generatedAt: data.generatedAt,
+      jobs: data.jobs.length,
+      // Kept parsed in memory, so /api/search answers in milliseconds.
+      data,
+      meta: { body: meta, gzip: gzipSync(meta) },
     };
   } catch {
     cache = null;
@@ -109,6 +114,24 @@ function send(res, status, body, headers = {}) {
 
 const sendJson = (res, status, value) =>
   send(res, status, JSON.stringify(value), { "content-type": TYPES[".json"], "cache-control": "no-store" });
+
+/** A JSON answer, gzipped when the browser accepts it (search answers shrink about 5x). */
+function sendCompressed(req, res, text) {
+  const gzip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? "") && text.length > 1024;
+  send(res, 200, req.method === "HEAD" ? undefined : gzip ? gzipSync(text) : text, {
+    "content-type": TYPES[".json"],
+    "cache-control": "no-store",
+    vary: "accept-encoding",
+    ...(gzip ? { "content-encoding": "gzip" } : {}),
+  });
+}
+
+/** No jobs at all yet (a fresh start without a starting copy): start fetching, ask to retry. */
+function notReady(res) {
+  refresh().catch(() => {});
+  res.setHeader("retry-after", "5");
+  return sendJson(res, 503, { error: "Jobs are still loading.", retry: true });
+}
 
 function resolveInside(folder, pathname) {
   const file = normalize(join(folder, pathname));
@@ -224,12 +247,33 @@ const server = createServer(async (req, res) => {
     if (cache && sinceLast < config.refreshCooldownMinutes && !refreshing) {
       return sendJson(res, 200, { skipped: true, generatedAt: cache.generatedAt, jobs: cache.jobs });
     }
-    try {
-      const result = await refresh();
-      return sendJson(res, 200, { generatedAt: result.generatedAt, jobs: result.jobs, failed: result.errors.length });
-    } catch (error) {
-      return sendJson(res, 500, { error: String(error.message ?? error) });
-    }
+    // A full fetch takes minutes, so it runs in the background and this
+    // answers at once; open pages pick up the new jobs when it finishes.
+    const already = Boolean(refreshing);
+    refresh().catch((e) => console.error("Fetch failed:", e));
+    return sendJson(res, 202, { started: !already, running: true, generatedAt: cache?.generatedAt ?? null });
+  }
+
+  // Search: one screen of results, the filter counts and the map pins,
+  // computed in memory from the jobs above. See shared/query.js.
+  if (pathname === "/api/search" && (req.method === "GET" || req.method === "HEAD")) {
+    if (!cache) return notReady(res);
+    const result = runQuery(cache.data, paramsToQuery(url.searchParams));
+    return sendCompressed(req, res, JSON.stringify(result));
+  }
+
+  // Facts that change only with the data: totals, cities, roles. Fetched once per update.
+  if (pathname === "/api/meta" && (req.method === "GET" || req.method === "HEAD")) {
+    if (!cache) return notReady(res);
+    const gzip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
+    if (req.headers["if-none-match"] === cache.etag) return send(res, 304, undefined, { etag: cache.etag });
+    return send(res, 200, req.method === "HEAD" ? undefined : gzip ? cache.meta.gzip : cache.meta.body, {
+      "content-type": TYPES[".json"],
+      "cache-control": "no-cache",
+      etag: cache.etag,
+      vary: "accept-encoding",
+      ...(gzip ? { "content-encoding": "gzip" } : {}),
+    });
   }
 
   if (pathname.startsWith("/api/")) return sendJson(res, 404, { error: "No such API route." });

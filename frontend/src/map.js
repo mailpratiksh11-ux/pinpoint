@@ -9,14 +9,7 @@ import { addBasemap } from "./basemap.js";
 window.L = L;
 await import("leaflet.markercluster");
 
-const POPUP_LIMIT = 25;
-
-/**
- * Where a company's pin goes in a city. An exact office from companies.json
- * wins; otherwise the pin sits a fixed distance from the city centre per
- * company, so it stays put while filters change.
- */
-const officeFor = (data, companyId, cityId) => normalizeOffice(data.companies[companyId]?.offices?.[cityId]);
+export const POPUP_LIMIT = 25;
 
 function pinIcon(count, fresh, exact) {
   const size = Math.round(20 + Math.min(18, Math.log2(count + 1) * 4.5));
@@ -27,17 +20,14 @@ function pinIcon(count, fresh, exact) {
   });
 }
 
-function placeNote(data, companyId, city) {
-  const office = officeFor(data, companyId, city.id);
+function placeNote(office, city) {
   if (!office) return `${escapeHtml(city.name)}. The pin marks the city area; the exact office isn't known.`;
   if (office.source === "manual") return `${escapeHtml(city.name)} office.`;
   return `${escapeHtml(city.name)} office${office.label ? `, ${escapeHtml(office.label)}` : ""}, from OpenStreetMap.`;
 }
 
-function popupHtml(data, companyId, city, jobs) {
-  const company = data.companies[companyId]?.name ?? companyId;
-  const sorted = [...jobs].sort((a, b) => (postedMs(b) || 0) - (postedMs(a) || 0));
-  const rows = sorted.slice(0, POPUP_LIMIT).map((j) => {
+function popupHtml(company, office, city, total, jobs) {
+  const rows = (jobs ?? []).map((j) => {
     const exp = experienceLabel(j);
     return `<li>
       <a href="${escapeHtml(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(j.title)}</a>
@@ -46,13 +36,17 @@ function popupHtml(data, companyId, city, jobs) {
   });
   return `<div class="popup">
     <h3>${escapeHtml(company)}</h3>
-    <p class="where">${jobs.length} matching ${jobs.length === 1 ? "role" : "roles"}. ${placeNote(data, companyId, city)}</p>
-    <ul>${rows.join("")}</ul>
-    ${sorted.length > POPUP_LIMIT ? `<button type="button" class="link" data-company="${escapeHtml(company)}">See all ${sorted.length} in the list</button>` : ""}
+    <p class="where">${total} matching ${total === 1 ? "role" : "roles"}. ${placeNote(office, city)}</p>
+    ${jobs ? `<ul>${rows.join("")}</ul>` : `<p class="where">Loading roles…</p>`}
+    ${total > POPUP_LIMIT && jobs ? `<button type="button" class="link" data-company="${escapeHtml(company)}">See all ${total} in the list</button>` : ""}
   </div>`;
 }
 
-export function createMap(element, { onCompany }) {
+/**
+ * The job map. `loadPin(companyId, cityId)` fetches the roles behind one pin
+ * when its popup opens: { total, jobs }.
+ */
+export function createMap(element, { onCompany, loadPin }) {
   const map = L.map(element, { zoomControl: true, worldCopyJump: true }).setView([20.6, 78.9], 5);
 
   addBasemap(map);
@@ -85,34 +79,37 @@ export function createMap(element, { onCompany }) {
     onCompany(button.dataset.company);
   });
 
-  function render(data, jobs, cityFilter) {
-    const groups = new Map();
-    for (const job of jobs) {
-      for (const cityId of job.cities) {
-        if (cityFilter !== "all" && cityFilter !== "remote" && cityId !== cityFilter) continue;
-        const key = `${job.company}|${cityId}`;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(job);
-      }
-    }
-
-    const citiesById = new Map(data.cities.map((c) => [c.id, c]));
+  /**
+   * Draw the pins from a search answer: [{ company, city, count, newest }],
+   * with `companies` for names and offices and `citiesById` for positions.
+   */
+  function render(pins, companies, citiesById) {
     markers.clear();
     const layer = [];
-    for (const [key, groupJobs] of groups) {
-      const [companyId, cityId] = key.split("|");
-      const city = citiesById.get(cityId);
+    for (const pin of pins ?? []) {
+      const city = citiesById.get(pin.city);
       if (!city) continue;
-      const fresh = freshness(Math.max(...groupJobs.map((j) => postedMs(j) || 0)));
-      const marker = L.marker(pinPosition(companyId, city, data.companies[companyId]?.offices?.[cityId]), {
-        icon: pinIcon(groupJobs.length, fresh, Boolean(officeFor(data, companyId, cityId))),
-        title: `${data.companies[companyId]?.name ?? companyId}, ${groupJobs.length} roles`,
+      const company = companies[pin.company]?.name ?? pin.company;
+      const office = normalizeOffice(companies[pin.company]?.offices?.[pin.city]);
+      const fresh = freshness(pin.newest);
+      const marker = L.marker(pinPosition(pin.company, city, office), {
+        icon: pinIcon(pin.count, fresh, Boolean(office)),
+        title: `${company}, ${pin.count} roles`,
         riseOnHover: true,
       });
-      marker.jobCount = groupJobs.length;
+      marker.jobCount = pin.count;
       marker.fresh = fresh;
-      marker.bindPopup(() => popupHtml(data, companyId, city, groupJobs), { maxWidth: 380 });
-      markers.set(key, marker);
+      // The popup shows at once with the count, then fills in its roles.
+      marker.bindPopup(popupHtml(company, office, city, pin.count, null), { maxWidth: 380 });
+      marker.on("popupopen", async () => {
+        try {
+          const { total, jobs } = await loadPin(pin.company, pin.city);
+          marker.setPopupContent(popupHtml(company, office, city, total, jobs));
+        } catch {
+          marker.setPopupContent(popupHtml(company, office, city, pin.count, []));
+        }
+      });
+      markers.set(`${pin.company}|${pin.city}`, marker);
       layer.push(marker);
     }
     cluster.clearLayers();

@@ -423,3 +423,6 @@ select {
 .panel-foot { margin: 18px 4px 0; font-size: 13px; }
 .panel-foot a { color: var(--ink-faint); }
 .panel-foot a:hover { color: var(--ink); }
+
+/* While a new search answer is on its way, the current list dims slightly. */
+.results.is-updating .jobs { opacity: 0.55; transition: opacity 120ms ease-out; }

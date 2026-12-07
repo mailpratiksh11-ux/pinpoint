@@ -66,7 +66,9 @@ CORS_ORIGIN=https://jobs.example.com npm start          # backend
 
 | Route               | What it does                                                    |
 | ------------------- | --------------------------------------------------------------- |
-| `GET /api/jobs`     | All jobs, companies, cities and roles. Gzipped, with an ETag.   |
+| `GET /api/search`  | One screen of results for the given filters: total, a page of jobs, filter counts and (with `pins=1`) map pins. Tens of KB, computed in memory in milliseconds. Used by the map page. |
+| `GET /api/meta`    | Totals, cities with job counts and the role list; changes only when jobs are updated. |
+| `GET /api/jobs`     | All jobs at once (about 1.3 MB gzipped). Used by the GitHub Pages copy, which has no server. |
 | `GET /api/summary`  | A few KB for the landing page: totals, top cities and companies, Bengaluru's pins. |
 | `GET /api/health`   | When the jobs were fetched and whether a fetch is running.      |
 | `POST /api/refresh` | Fetch the job boards now. Within 10 minutes of the last fetch it returns the current data instead. |

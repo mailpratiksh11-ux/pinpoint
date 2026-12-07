@@ -2,43 +2,41 @@ import "./tokens.css";
 import "./styles.css";
 import { initTheme } from "./theme.js";
 import { adSlot, fillAds, showCookieNotice } from "./ads.js";
-
-initTheme();
-showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
-import { canRefresh, fetchJobs, fetchVersion, requestRefresh } from "./api.js";
-import { createMap } from "./map.js";
+import { canRefresh, fetchVersion, getMeta, requestRefresh, search } from "./api.js";
+import { POPUP_LIMIT, createMap } from "./map.js";
 import { saved, toggleSaved } from "./saved.js";
-import {
-  ago,
-  companyHue,
-  escapeHtml,
-  experienceLabel,
-  freshness,
-  initials,
-  postedMs,
-  safeUrl,
-} from "./format.js";
+import { ago, companyHue, escapeHtml, experienceLabel, freshness, initials, postedMs, safeUrl } from "./format.js";
 import {
   DEFAULT_RANGE,
   EXPERIENCE,
+  PAGE_SIZE,
   RANGES,
   WORK_MODES,
-  workModeOf,
   createState,
-  filterJobs,
-  matchesExperience,
   readUrl,
   resetFilters,
-  sortJobs,
+  toQuery,
   writeUrl,
 } from "./filters.js";
 
-const PAGE = 50;
+initTheme();
+showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
+
 const $ = (id) => document.getElementById(id);
+const count = (n) => Number(n).toLocaleString();
 const state = createState();
-let data = null;
+
+// What the page knows. `meta` changes only when the jobs are updated; the
+// rest comes from each search answer.
+let meta = null;
 let citiesById = new Map();
 let rolesById = new Map();
+const companies = {}; // slug -> { name, offices }, filled from answers
+let listed = []; // jobs currently in the list, in order
+let listedById = new Map();
+let total = 0;
+
+const remember = (more) => Object.assign(companies, more ?? {});
 
 const map = createMap($("map"), {
   onCompany(name) {
@@ -46,9 +44,13 @@ const map = createMap($("map"), {
     update(() => (state.q = name));
     setView("list");
   },
+  // A pin's popup asks for that company's roles in that city, under the current filters.
+  async loadPin(company, city) {
+    const answer = await search({ ...toQuery(state, saved), company, pinCity: city, offset: 0, limit: POPUP_LIMIT });
+    remember(answer.companies);
+    return { total: answer.total, jobs: answer.jobs };
+  },
 });
-
-const count = (n) => n.toLocaleString();
 
 // ---------- Filters column ----------
 
@@ -66,46 +68,21 @@ function renderOptions(container, options, { multi = false } = {}) {
     .join("");
 }
 
-function renderFilters() {
-  const byRange = filterJobs(data, state, saved, "range");
+function renderFilters(counts) {
   renderOptions(
     $("range"),
-    RANGES.map((r) => {
-      const since = r.since();
-      return {
-        id: r.id,
-        label: r.label,
-        selected: state.range === r.id,
-        count: r.id === "any" ? byRange.length : byRange.filter((j) => postedMs(j) >= since).length,
-      };
-    }),
+    RANGES.map((r) => ({ id: r.id, label: r.label, selected: state.range === r.id, count: counts.range[r.id] ?? 0 })),
   );
-
-  const byExp = filterJobs(data, state, saved, "exp");
   renderOptions(
     $("experience"),
-    EXPERIENCE.map((b) => ({
-      id: b.id,
-      label: b.label,
-      selected: state.exp === b.id,
-      count: byExp.filter((j) => matchesExperience(j, b.id)).length,
-    })),
+    EXPERIENCE.map((b) => ({ id: b.id, label: b.label, selected: state.exp === b.id, count: counts.exp[b.id] ?? 0 })),
   );
-
-  const byMode = filterJobs(data, state, saved, "modes");
   renderOptions(
     $("modes"),
-    WORK_MODES.map((m) => ({
-      id: m.id,
-      label: m.label,
-      selected: state.modes.has(m.id),
-      count: byMode.filter((j) => workModeOf(j) === m.id).length,
-    })),
+    WORK_MODES.map((m) => ({ id: m.id, label: m.label, selected: state.modes.has(m.id), count: counts.modes[m.id] ?? 0 })),
     { multi: true },
   );
-
-  renderRoleGroups(filterJobs(data, state, saved, "roles"));
-
+  renderRoleGroups(counts.roles);
   $("saved-count").textContent = saved.size ? `(${count(saved.size)})` : "";
   $("saved-only").checked = state.savedOnly;
 }
@@ -114,28 +91,25 @@ function renderFilters() {
 const openGroups = new Set();
 
 /** Role families under collapsible group headings, each group with an "All" option. */
-function renderRoleGroups(pool) {
-  const counts = new Map();
-  for (const j of pool) counts.set(j.role, (counts.get(j.role) ?? 0) + 1);
-  const groups = data.roleGroups ?? [{ id: "all", name: "Roles" }];
+function renderRoleGroups(roleCounts) {
+  const groups = meta.roleGroups?.length ? meta.roleGroups : [{ id: "all", name: "Roles" }];
   $("roles").innerHTML = groups
     .map((g) => {
-      const families = data.roles.filter((r) => (r.group ?? "all") === g.id);
+      const families = meta.roles.filter((r) => (r.group ?? "all") === g.id);
       if (!families.length) return "";
-      const total = families.reduce((n, f) => n + (counts.get(f.id) ?? 0), 0);
+      const n = (id) => roleCounts[id] ?? 0;
+      const groupTotal = families.reduce((sum, f) => sum + n(f.id), 0);
       const chosen = families.filter((f) => state.roles.has(f.id)).length;
       const all = chosen === families.length;
       const open = openGroups.has(g.id) || chosen > 0;
       const rows = [
-        families.length > 1
-          ? { id: `group:${g.id}`, label: `All ${g.name.toLowerCase()}`, selected: all, count: total }
-          : null,
-        ...families.map((f) => ({ id: f.id, label: f.name, selected: state.roles.has(f.id), count: counts.get(f.id) ?? 0 })),
+        families.length > 1 ? { id: `group:${g.id}`, label: `All ${g.name.toLowerCase()}`, selected: all, count: groupTotal } : null,
+        ...families.map((f) => ({ id: f.id, label: f.name, selected: state.roles.has(f.id), count: n(f.id) })),
       ].filter(Boolean);
       return `<details class="role-group" data-group="${escapeHtml(g.id)}" ${open ? "open" : ""}>
         <summary>
           <span class="label">${escapeHtml(g.name)}${chosen ? ` <span class="badge">${chosen}</span>` : ""}</span>
-          <span class="count">${count(total)}</span>
+          <span class="count">${count(groupTotal)}</span>
         </summary>
         <div class="options">${rows
           .map(
@@ -154,7 +128,7 @@ function renderRoleGroups(pool) {
 
 function toggleRole(id) {
   if (id.startsWith("group:")) {
-    const families = data.roles.filter((r) => r.group === id.slice(6)).map((r) => r.id);
+    const families = meta.roles.filter((r) => r.group === id.slice(6)).map((r) => r.id);
     const all = families.every((f) => state.roles.has(f));
     for (const f of families) all ? state.roles.delete(f) : state.roles.add(f);
   } else if (state.roles.has(id)) {
@@ -167,14 +141,8 @@ function toggleRole(id) {
 const WORK_MODE_LABELS = Object.fromEntries(WORK_MODES.map((m) => [m.id, m.label]));
 
 function renderCityOptions() {
-  const totals = new Map();
-  let remote = 0;
-  for (const j of data.jobs) {
-    for (const c of j.cities) totals.set(c, (totals.get(c) ?? 0) + 1);
-    if (j.remote) remote++;
-  }
   const groups = new Map();
-  for (const c of [...data.cities].sort((a, b) => (totals.get(b.id) ?? 0) - (totals.get(a.id) ?? 0))) {
+  for (const c of [...meta.cities].sort((a, b) => b.jobs - a.jobs)) {
     if (!groups.has(c.country)) groups.set(c.country, []);
     groups.get(c.country).push(c);
   }
@@ -182,13 +150,13 @@ function renderCityOptions() {
   const countries = [...groups.keys()].sort((a, b) => (a === "India" ? -1 : b === "India" ? 1 : 0));
   $("city").innerHTML =
     `<option value="all">All cities</option>` +
-    (remote ? `<option value="remote">Remote (${count(remote)})</option>` : "") +
+    (meta.remote ? `<option value="remote">Remote (${count(meta.remote)})</option>` : "") +
     countries
       .map(
         (country) =>
           `<optgroup label="${escapeHtml(country)}">${groups
             .get(country)
-            .map((c) => `<option value="${c.id}">${escapeHtml(c.name)} (${count(totals.get(c.id) ?? 0)})</option>`)
+            .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${count(c.jobs)})</option>`)
             .join("")}</optgroup>`,
       )
       .join("");
@@ -204,8 +172,8 @@ function activeFilters() {
   for (const m of state.modes) list.push({ key: `mode:${m}`, label: WORK_MODE_LABELS[m] });
   // A fully chosen group shows as one tag ("Engineering"), not one per family.
   const covered = new Set();
-  for (const g of data.roleGroups ?? []) {
-    const families = data.roles.filter((r) => r.group === g.id).map((r) => r.id);
+  for (const g of meta.roleGroups ?? []) {
+    const families = meta.roles.filter((r) => r.group === g.id).map((r) => r.id);
     if (families.length > 1 && families.every((f) => state.roles.has(f))) {
       list.push({ key: `group:${g.id}`, label: g.name });
       for (const f of families) covered.add(f);
@@ -222,7 +190,7 @@ function clearFilter(key) {
   if (key === "range") state.range = DEFAULT_RANGE;
   else if (key === "exp") state.exp = "any";
   else if (key.startsWith("role:")) state.roles.delete(key.slice(5));
-  else if (key.startsWith("group:")) for (const r of data.roles) if (r.group === key.slice(6)) state.roles.delete(r.id);
+  else if (key.startsWith("group:")) for (const r of meta.roles) if (r.group === key.slice(6)) state.roles.delete(r.id);
   else if (key.startsWith("mode:")) state.modes.delete(key.slice(5));
   else if (key === "city") state.city = "all";
   else if (key === "saved") state.savedOnly = false;
@@ -238,7 +206,6 @@ function renderActive() {
     )
     .join("");
   $("active").hidden = list.length === 0;
-  // The date range is always set, so it isn't counted unless changed.
   $("clear").hidden = list.length === 0;
   $("filter-count").hidden = list.length === 0;
   $("filter-count").textContent = list.length;
@@ -253,7 +220,7 @@ function jobLocation(job) {
 }
 
 function jobCard(job) {
-  const company = data.companies[job.company]?.name ?? job.company;
+  const company = companies[job.company]?.name ?? job.company;
   const ms = postedMs(job);
   const fresh = freshness(ms);
   const exp = experienceLabel(job);
@@ -267,7 +234,7 @@ function jobCard(job) {
       <div class="job-tags">
         ${fresh === 0 ? `<span class="chip new">New today</span>` : ""}
         ${exp ? `<span class="chip${exp.estimated ? " estimated" : ""}" title="${exp.title}">${escapeHtml(exp.text)}${exp.estimated ? " (est.)" : ""}</span>` : ""}
-        ${job.workMode ? `<span class="chip mode">${escapeHtml(WORK_MODE_LABELS[job.workMode])}</span>` : ""}
+        ${job.workMode ? `<span class="chip mode">${escapeHtml(WORK_MODE_LABELS[job.workMode] ?? job.workMode)}</span>` : ""}
         <span class="chip quiet">${escapeHtml(rolesById.get(job.role)?.name ?? "Other")}</span>
       </div>
     </div>
@@ -285,52 +252,94 @@ function jobCard(job) {
   </li>`;
 }
 
-function renderList(jobs) {
+/** Show a page of jobs: replacing the list, or appending for "Show more". */
+function renderList(jobs, { append = false } = {}) {
   const range = RANGES.find((r) => r.id === state.range);
-  $("results-title").textContent = `${count(jobs.length)} ${jobs.length === 1 ? "job" : "jobs"} ${range.title}`.trim();
+  $("results-title").textContent = `${count(total)} ${total === 1 ? "job" : "jobs"} ${range.title}`.trim();
 
-  const sorted = sortJobs(jobs, state.sort, data);
-  const page = sorted.slice(0, state.shown);
-  if (!page.length) {
-    const hint = state.savedOnly && !saved.size ? "You haven't saved any jobs yet. Use the bookmark on a job to save it." : "No jobs match these filters. Try a longer date range, another experience level or fewer roles.";
+  if (!append) {
+    listed = [];
+    listedById = new Map();
+  }
+  for (const job of jobs) {
+    listed.push(job);
+    listedById.set(job.id, job);
+  }
+
+  if (!listed.length) {
+    const hint =
+      state.savedOnly && !saved.size
+        ? "You haven't saved any jobs yet. Use the bookmark on a job to save it."
+        : "No jobs match these filters. Try a longer date range, another experience level or fewer roles.";
     $("jobs").innerHTML = `<li class="empty"><p>${hint}</p>${activeFilters().length ? `<button type="button" class="button ghost" data-clear-all>Clear all filters</button>` : ""}</li>`;
   } else {
-    // Labelled ads after the 10th and 30th job, when AdSense is set up.
-    const rows = page.map(jobCard);
-    if (adSlot("list")) {
+    const rows = jobs.map(jobCard);
+    // Labelled ads after the 10th and 30th job of the first page, when AdSense is set up.
+    if (!append && adSlot("list")) {
       for (const at of [30, 10]) if (rows.length > at) rows.splice(at, 0, `<li class="job-ad" data-ad></li>`);
     }
-    $("jobs").innerHTML = rows.join("");
-    for (const holder of $("jobs").querySelectorAll("li[data-ad]")) holder.append(adSlot("list"));
+    if (append) $("jobs").insertAdjacentHTML("beforeend", rows.join(""));
+    else $("jobs").innerHTML = rows.join("");
+    for (const holder of $("jobs").querySelectorAll("li[data-ad]:empty")) holder.append(adSlot("list"));
     fillAds($("jobs"));
   }
-  const left = sorted.length - state.shown;
+  const left = total - listed.length;
   $("more").hidden = left <= 0;
-  $("more").textContent = `Show ${count(Math.min(PAGE, left))} more jobs`;
+  $("more").textContent = `Show ${count(Math.min(PAGE_SIZE, left))} more jobs`;
 }
 
 function renderStats() {
-  const companies = new Set(data.jobs.map((j) => j.company)).size;
-  const failed = data.errors?.length ?? 0;
+  const failed = meta.errors?.length ?? 0;
   $("stats").innerHTML =
-    `<strong>${count(data.jobs.length)}</strong> roles at <strong>${count(companies)}</strong> companies, ` +
-    `updated ${escapeHtml(ago(Date.parse(data.generatedAt)))}`;
-  $("stats").title = failed ? `${failed} job boards could not be read:\n${data.errors.map((e) => `${e.company}: ${e.error}`).join("\n")}` : "";
+    `<strong>${count(meta.jobs)}</strong> roles at <strong>${count(meta.companies)}</strong> companies, ` +
+    `updated ${escapeHtml(ago(Date.parse(meta.generatedAt)))}`;
+  $("stats").title = failed ? `${failed} job boards could not be read:\n${meta.errors.map((e) => `${e.company}: ${e.error}`).join("\n")}` : "";
 }
 
-// ---------- Render and update ----------
+// ---------- Search and update ----------
 
-function render() {
-  const jobs = filterJobs(data, state, saved);
-  renderFilters();
-  renderActive();
-  renderList(jobs);
-  map.render(data, jobs, state.city);
+let searchSeq = 0;
+const resultsPane = document.querySelector(".results");
+
+/** Ask for the current filters and draw the answer. Older answers that arrive late are ignored. */
+async function render() {
+  const mine = ++searchSeq;
+  resultsPane.classList.add("is-updating");
+  try {
+    const answer = await search({ ...toQuery(state, saved), offset: 0, limit: PAGE_SIZE, pins: true });
+    if (mine !== searchSeq) return;
+    remember(answer.companies);
+    total = answer.total;
+    renderFilters(answer.counts);
+    renderActive();
+    renderList(answer.jobs);
+    map.render(answer.pins, companies, citiesById);
+  } catch (error) {
+    if (mine !== searchSeq) return;
+    if (error.retry) {
+      setTimeout(render, 5_000);
+      return;
+    }
+    $("jobs").innerHTML = `<li class="empty"><p>${escapeHtml(error.message)}</p><button type="button" class="button ghost" data-retry>Try again</button></li>`;
+  } finally {
+    if (mine === searchSeq) resultsPane.classList.remove("is-updating");
+  }
+}
+
+async function showMore() {
+  $("more").disabled = true;
+  try {
+    const answer = await search({ ...toQuery(state, saved), offset: listed.length, limit: PAGE_SIZE });
+    remember(answer.companies);
+    total = answer.total;
+    renderList(answer.jobs, { append: true });
+  } finally {
+    $("more").disabled = false;
+  }
 }
 
 function update(change) {
   change();
-  state.shown = PAGE;
   writeUrl(state);
   syncInputs();
   render();
@@ -396,7 +405,7 @@ function bindEvents() {
   let timer;
   $("search").addEventListener("input", (e) => {
     clearTimeout(timer);
-    timer = setTimeout(() => update(() => (state.q = e.target.value.trim())), 150);
+    timer = setTimeout(() => update(() => (state.q = e.target.value.trim())), 200);
   });
 
   const clearAll = () => update(() => resetFilters(state));
@@ -406,16 +415,15 @@ function bindEvents() {
     if (b) update(() => clearFilter(b.dataset.clear));
   });
 
-  $("more").addEventListener("click", () => {
-    state.shown += PAGE;
-    renderList(filterJobs(data, state, saved));
-  });
+  $("more").addEventListener("click", showMore);
 
   $("jobs").addEventListener("click", (e) => {
     if (e.target.closest("[data-clear-all]")) return clearAll();
+    if (e.target.closest("[data-retry]")) return render();
     const card = e.target.closest(".job");
     if (!card) return;
-    const job = data.jobs.find((j) => j.id === card.dataset.id);
+    const job = listedById.get(card.dataset.id);
+    if (!job) return;
     if (e.target.closest("[data-locate]")) {
       setView("map");
       map.locate(job, state.city);
@@ -424,14 +432,14 @@ function bindEvents() {
       if (state.savedOnly) render();
       else {
         card.outerHTML = jobCard(job);
-        renderFilters();
+        $("saved-count").textContent = saved.size ? `(${count(saved.size)})` : "";
       }
     }
   });
 
   $("jobs").addEventListener("mouseover", (e) => {
     const card = e.target.closest(".job");
-    map.highlight(card ? data.jobs.find((j) => j.id === card.dataset.id) : null, state.city);
+    map.highlight(card ? listedById.get(card.dataset.id) : null, state.city);
   });
   $("jobs").addEventListener("mouseleave", () => map.highlight(null));
 
@@ -445,52 +453,89 @@ function bindEvents() {
 
   for (const b of document.querySelectorAll(".tabs button")) b.addEventListener("click", () => setView(b.dataset.view));
 
+  // The fetch runs on the server in the background; this page swaps in the
+  // new jobs by itself when it finishes, so nobody waits on the button.
   $("refresh").addEventListener("click", async () => {
     const button = $("refresh");
     button.disabled = true;
-    button.textContent = "Fetching jobs…";
     try {
       const result = await requestRefresh();
-      await load();
-      button.textContent = result.skipped ? "Already up to date" : "Fetch latest jobs";
+      button.textContent = result.skipped ? "Already up to date" : "Updating in the background…";
+      if (!result.skipped) checkOftenForAWhile();
     } catch (error) {
-      button.textContent = "Fetch failed, try again";
+      button.textContent = "Couldn't start an update";
       button.title = error.message;
     } finally {
-      button.disabled = false;
-      setTimeout(() => (button.textContent = "Fetch latest jobs"), 4000);
+      setTimeout(() => {
+        button.disabled = false;
+        button.textContent = "Fetch latest jobs";
+      }, 5000);
     }
   });
 }
 
-// ---------- Start ----------
+// ---------- Start, and later updates ----------
 
 function showLoading() {
-  $("jobs").innerHTML = Array.from({ length: 6 }, () => `<li class="job skeleton" aria-hidden="true"><span class="avatar"></span><div class="job-main"><span class="bar"></span><span class="bar short"></span></div></li>`).join("");
+  $("jobs").innerHTML = Array.from(
+    { length: 6 },
+    () => `<li class="job skeleton" aria-hidden="true"><span class="avatar"></span><div class="job-main"><span class="bar"></span><span class="bar short"></span></div></li>`,
+  ).join("");
 }
 
 let firstLoad = true;
 async function load() {
-  data = await fetchJobs();
-  citiesById = new Map(data.cities.map((c) => [c.id, c]));
-  rolesById = new Map(data.roles.map((r) => [r.id, r]));
-  renderCityOptions();
-  renderStats();
+  meta = await getMeta();
+  citiesById = new Map(meta.cities.map((c) => [c.id, c]));
+  rolesById = new Map(meta.roles.map((r) => [r.id, r]));
   if (firstLoad) {
-    readUrl(state, data);
-    syncInputs();
+    readUrl(state, meta);
     map.setCity(citiesById.get(state.city));
     firstLoad = false;
   }
-  render();
+  renderCityOptions();
+  syncInputs();
+  renderStats();
+  await render();
 }
 
-// A static site is refreshed on a schedule, so it has no fetch button.
-$("refresh").hidden = !canRefresh;
-bindEvents();
-showLoading();
-// The server nearly always has jobs to show. If it has none yet (a fresh
-// start), keep the loading placeholders and quietly try again.
+// When the server finishes a newer fetch, load it in place, keeping the
+// person's filters, search and position. Checked every 2 minutes, and when
+// the tab comes back into view.
+const UPDATE_CHECK_MS = 120_000;
+async function checkForUpdate() {
+  if (document.hidden || !meta) return;
+  try {
+    const latest = await fetchVersion();
+    if (latest && latest !== meta.generatedAt) await load();
+  } catch {
+    // Offline or busy: try again next time.
+  }
+}
+
+let fastChecks = null;
+/** After "Fetch latest jobs", look every 15 seconds for up to 10 minutes. */
+function checkOftenForAWhile() {
+  clearInterval(fastChecks);
+  let left = 40;
+  fastChecks = setInterval(() => {
+    if (--left <= 0) clearInterval(fastChecks);
+    checkForUpdate();
+  }, 15_000);
+}
+
+let watching = false;
+function watchForUpdates() {
+  if (watching) return;
+  watching = true;
+  setInterval(checkForUpdate, UPDATE_CHECK_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkForUpdate();
+  });
+}
+
+// The server nearly always has jobs. If it has none yet (a fresh start),
+// keep the loading placeholders and quietly try again.
 function start() {
   load()
     .then(watchForUpdates)
@@ -505,27 +550,8 @@ function start() {
     });
 }
 
-// When the server finishes a newer fetch, load it in place, keeping the
-// person's filters, search and position. Checked every 2 minutes, and when
-// the tab comes back into view.
-const UPDATE_CHECK_MS = 120_000;
-let watching = false;
-function watchForUpdates() {
-  if (watching) return;
-  watching = true;
-  const check = async () => {
-    if (document.hidden || !data) return;
-    try {
-      const latest = await fetchVersion();
-      if (latest && latest !== data.generatedAt) await load();
-    } catch {
-      // Offline or the server is busy: try again next time.
-    }
-  };
-  setInterval(check, UPDATE_CHECK_MS);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) check();
-  });
-}
-
+// A static site is refreshed on a schedule, so it has no fetch button.
+$("refresh").hidden = !canRefresh;
+bindEvents();
+showLoading();
 start();

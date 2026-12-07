@@ -10,6 +10,8 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
   server: {
     port: 5173,
+    // shared/query.js sits beside frontend/, so the dev server may read it.
+    fs: { allow: [".."] },
     proxy: {
       "/api": process.env.API_PROXY_TARGET ?? "http://localhost:4000",
     },
