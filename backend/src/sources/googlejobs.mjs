@@ -1,11 +1,10 @@
-// Indeed and Naukri, read through Google for Jobs.
+// Indeed, Naukri, Glassdoor and other boards, read through Google for Jobs.
 //
-// Neither board can be read directly: Naukri answers its search API with
-// "406 recaptcha required" and Indeed refuses server requests with 403 on
-// every path, including its retired RSS and Publisher API. Google for Jobs
-// indexes both, and SerpApi serves that index as JSON, so this reader asks
-// SerpApi for each search and keeps the postings Google attributes to Indeed
-// or Naukri.
+// Most of these refuse direct reads: Naukri answers its search API with
+// "406 recaptcha required", while Indeed, Glassdoor, Foundit and Instahyre
+// answer server requests with 403. Google for Jobs indexes all of them, and
+// SerpApi serves that index as JSON, so this reader asks SerpApi for each
+// search and keeps the postings Google attributes to the boards below.
 //
 // Each search costs one SerpApi credit, so results are cached in
 // backend/data/metasearch-cache.json and reused until they age out. The
@@ -16,7 +15,47 @@ import { dirname } from "node:path";
 const ENDPOINT = "https://serpapi.com/search.json";
 const PER_PAGE = 10; // Google for Jobs returns ten listings a page
 const GAP_MS = Number(process.env.METASEARCH_PAUSE_MS ?? 1_200);
-const DEFAULT_PUBLISHERS = ["indeed", "naukri"];
+
+/** Boards worth taking from Google. LinkedIn is left out: it has its own reader. */
+export const DEFAULT_PUBLISHERS = [
+  "indeed",
+  "naukri",
+  "glassdoor",
+  "ziprecruiter",
+  "foundit",
+  "instahyre",
+  "cutshort",
+  "timesjobs",
+  "shine",
+  "wellfound",
+  "hirist",
+  "internshala",
+  "apna",
+];
+
+/** How each board is named on the site. */
+const BOARD_NAMES = {
+  indeed: "Indeed",
+  naukri: "Naukri",
+  glassdoor: "Glassdoor",
+  ziprecruiter: "ZipRecruiter",
+  foundit: "Foundit",
+  monster: "Monster",
+  instahyre: "Instahyre",
+  cutshort: "Cutshort",
+  timesjobs: "TimesJobs",
+  shine: "Shine",
+  wellfound: "Wellfound",
+  angel: "Wellfound",
+  hirist: "Hirist",
+  internshala: "Internshala",
+  apna: "Apna",
+  linkedin: "LinkedIn",
+  simplyhired: "SimplyHired",
+  bebee: "BeBee",
+  bayt: "Bayt",
+  dice: "Dice",
+};
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -31,18 +70,29 @@ export function relativeDate(phrase, now = Date.now()) {
   return new Date(now - Number(match[1]) * unit[match[2]]).toISOString();
 }
 
-/** Which wanted board listed this posting: "indeed", "naukri" or null. */
+const hostOf = (link) => {
+  try {
+    return new URL(link).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+};
+
+const mentionsBoard = (text, token) =>
+  new RegExp(`(^|[^a-z0-9])${token.replace(/[^a-z0-9]/g, "")}([^a-z0-9]|$)`).test(text.toLowerCase());
+
+/** Which wanted board listed this posting, or null. */
 function publisherOf(job, wanted) {
-  const via = `${job.via ?? ""}`.toLowerCase();
+  const via = `${job.via ?? ""}`;
   const first = job.apply_options?.[0];
-  const primary = `${first?.title ?? ""} ${first?.link ?? ""}`.toLowerCase();
-  return wanted.find((name) => via.includes(name)) ?? wanted.find((name) => primary.includes(name)) ?? null;
+  const primary = `${first?.title ?? ""} ${hostOf(first?.link)}`;
+  return wanted.find((name) => mentionsBoard(via, name)) ?? wanted.find((name) => mentionsBoard(primary, name)) ?? null;
 }
 
 /** The apply link on the board that listed it, else the first link Google offers. */
 function applyLink(job, publisher) {
   const options = job.apply_options ?? [];
-  const onBoard = options.find((option) => `${option.link}`.toLowerCase().includes(publisher));
+  const onBoard = options.find((option) => mentionsBoard(hostOf(option.link), publisher));
   return onBoard?.link ?? options.find((option) => option.link)?.link ?? job.share_link ?? null;
 }
 
@@ -56,7 +106,7 @@ function idOf(job) {
 /**
  * Google for Jobs results → the shape refresh.mjs wants. Keeps only postings
  * published by one of `publishers`, so a company-board job Google also lists
- * is not added twice.
+ * under another board is not added twice.
  */
 export function parseGoogleJobs(data, { publishers = DEFAULT_PUBLISHERS, now = Date.now() } = {}) {
   const wanted = publishers.map((name) => name.toLowerCase());
@@ -85,7 +135,7 @@ export function parseGoogleJobs(data, { publishers = DEFAULT_PUBLISHERS, now = D
       department: null,
       workMode: remote ? "remote" : null,
       description: job.description ?? "",
-      source: publisher === "naukri" ? "Naukri" : "Indeed",
+      source: BOARD_NAMES[publisher] ?? publisher.replace(/\b\w/g, (c) => c.toUpperCase()),
     });
   }
   return jobs;
@@ -161,7 +211,7 @@ export async function readGoogleJobs(
 
   if (cacheChanged && cacheFile) await writeCache(cacheFile, cache);
   if (!jobs.length && errors === wanted.length) throw new Error("every Google for Jobs search failed");
-  log(`  Google for Jobs: ${jobs.length} Indeed/Naukri jobs (${credits} searches)`);
+  log(`  Google for Jobs: ${jobs.length} board jobs (${credits} searches)`);
   return jobs;
 }
 

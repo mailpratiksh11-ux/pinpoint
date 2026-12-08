@@ -129,7 +129,7 @@ Ads run only on the server version, not the GitHub Pages copy.
 | Workable        | `apply.workable.com/api/v1/widget/accounts/{board}?details=true` | `published_on`    |
 | Recruitee       | `{board}.recruitee.com/api/offers/`                             | `published_at`    |
 | Breezy          | `{board}.breezy.hr/json`                                        | `published_date`  |
-| Indeed, Naukri  | Google for Jobs via SerpApi (`engine=google_jobs`)              | relative text     |
+| Indeed, Naukri, Glassdoor… | Google for Jobs via SerpApi (`engine=google_jobs`)         | relative text     |
 
 The posted date is when a job was first published, so "Today" means new today.
 
@@ -175,26 +175,35 @@ Not supported: **Workday** and **Darwinbox** refuse automated requests (HTTP
 429 and 403), and **Zoho Recruit** has no public jobs feed. Companies hiring
 only through those can't be added.
 
-### Indeed and Naukri (Google for Jobs)
+### Indeed, Naukri, Glassdoor and other boards (Google for Jobs)
 
-Neither board can be read directly: Naukri answers its search API with
-`406 recaptcha required`, and Indeed answers every path with `403`, including
-its retired RSS and Publisher API. Both are indexed by Google for Jobs, so
+Most job boards refuse direct reads: Naukri answers its search API with
+`406 recaptcha required`, and Indeed, Glassdoor, Foundit and Instahyre answer
+server requests with `403`. (`api.indeed.com` no longer resolves; Indeed's
+Publisher API and RSS are gone.) Google for Jobs indexes all of them, so
 Pinpoint reads them through [SerpApi](https://serpapi.com) instead:
 
 1. Create a SerpApi account and copy the API key.
 2. Set `SERPAPI_KEY` on the backend and redeploy.
 3. Edit `backend/metasearch.json` — one `{ "q": …, "location": … }` per search.
 
-The reader keeps only postings Google attributes to Indeed or Naukri, so
-company-board jobs Google also lists are not added twice. Posted dates come
-from Google's relative text ("3 days ago"), so they are accurate to the day
-rather than the minute.
+`publishers` picks the boards to keep: Indeed, Naukri, Glassdoor,
+ZipRecruiter, Foundit (Monster India), Instahyre, Cutshort, TimesJobs, Shine,
+Wellfound, Hirist, Internshala and Apna by default. The board each job came
+from is used as its source name; remove one from `publishers` to drop it, or
+add another (LinkedIn, Monster, Dice, Bayt, BeBee, SimplyHired) if it shows up
+in Google's results for your searches. LinkedIn is left out because it has its
+own reader.
+
+The reader keeps only postings Google attributes to a listed board, so a
+company-board job Google also lists is not added twice. Posted dates come from
+Google's relative text ("3 days ago"), so they are accurate to the day rather
+than the minute.
 
 - Every search costs one SerpApi credit. Results are cached in
   `backend/data/metasearch-cache.json` and reused for `METASEARCH_TTL_HOURS`
   (default `24`), so four searches cost four credits a day.
-- `METASEARCH=0` skips these two boards, as does leaving `SERPAPI_KEY` unset.
+- `METASEARCH=0` skips these boards, as does leaving `SERPAPI_KEY` unset.
 - `METASEARCH_TTL_HOURS=0` always asks SerpApi, and `METASEARCH_PAUSE_MS`
   (default `1200`) is the gap between searches.
 

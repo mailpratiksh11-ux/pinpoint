@@ -1,9 +1,23 @@
 {
-  "_comment": "Indeed and Naukri through Google for Jobs. Each query costs one SerpApi credit; results are cached for METASEARCH_TTL_HOURS (default 24) and every run needs SERPAPI_KEY. Add one query per role or city you want covered; pages is Google pages of 10, and publishers keeps only those boards. Set METASEARCH=0 to skip it.",
+  "_comment": "Indeed, Naukri, Glassdoor and other boards, read through Google for Jobs. Each query costs one SerpApi credit; results are cached for METASEARCH_TTL_HOURS (default 24) and every run needs SERPAPI_KEY. Add one query per role or city you want covered; pages is Google pages of 10; publishers keeps only those boards (see backend/src/sources/googlejobs.mjs for the names). Set METASEARCH=0 to skip it.",
   "gl": "in",
   "hl": "en",
   "pages": 1,
-  "publishers": ["indeed", "naukri"],
+  "publishers": [
+    "indeed",
+    "naukri",
+    "glassdoor",
+    "ziprecruiter",
+    "foundit",
+    "instahyre",
+    "cutshort",
+    "timesjobs",
+    "shine",
+    "wellfound",
+    "hirist",
+    "internshala",
+    "apna"
+  ],
   "queries": [
     { "q": "software engineer", "location": "Bengaluru" },
     { "q": "software engineer", "location": "Hyderabad" },

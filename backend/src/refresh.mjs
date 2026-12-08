@@ -234,7 +234,7 @@ export async function refreshJobs({ log = () => {} } = {}) {
         });
         for (const job of raw) addJob(job, { name: job.source ?? "Google for Jobs" });
       } catch (error) {
-        errors.push({ company: "Indeed/Naukri (Google for Jobs)", error: String(error.message ?? error) });
+        errors.push({ company: "Job boards (Google for Jobs)", error: String(error.message ?? error) });
         log(`  Google for Jobs: failed (${error.message ?? error})`);
       }
     }
