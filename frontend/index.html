@@ -16,37 +16,47 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
     />
   </head>
   <body>
     <header class="nav">
       <div class="wrap nav-inner">
         <a class="brand" href="./" aria-label="Pinpoint home">
-          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.5c-4 0-7 3-7 6.9 0 5 7 12.1 7 12.1s7-7.1 7-12.1c0-3.9-3-6.9-7-6.9Z" />
-            <circle cx="12" cy="9.5" r="2.6" />
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="brand-tile" width="32" height="32" rx="8" />
+            <path class="brand-pin" d="M16 7.2c-4.2 0-7.5 3.2-7.5 7.3 0 5.1 7.5 11.8 7.5 11.8s7.5-6.7 7.5-11.8c0-4.1-3.3-7.3-7.5-7.3Z" />
+            <circle class="brand-dot" cx="16" cy="14.4" r="2.6" />
           </svg>
           Pinpoint
         </a>
         <nav class="nav-links" aria-label="Sections">
+          <a href="map/">Map</a>
           <a href="#cities">Cities</a>
           <a href="#companies">Companies</a>
-          <a href="#sources">Where jobs come from</a>
+          <a href="#sources">Sources</a>
         </nav>
-        <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme"></button>
-        <a class="cta small" href="map/">Open the map</a>
+        <div class="nav-actions">
+          <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch theme"></button>
+          <a class="nav-cta" href="map/">
+            Open the map
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" /></svg>
+          </a>
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <h1>Jobs near you, pinned&nbsp;to the&nbsp;map.</h1>
+      <section class="hero wrap">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live job map, updated hourly</p>
+
+        <div class="hero-head">
+          <h1>Jobs near you,<br />pinned to the map.</h1>
+
+          <div class="hero-side">
             <p class="lede">
-              See which companies are hiring near you, how fresh each opening is and the experience it asks for.
-              Then apply on the company's own page.
+              See who's hiring near you, how fresh each opening is and the experience it asks for.
+              Every job links to the company's own page.
             </p>
 
             <form class="search" id="search" role="search" action="map/">
@@ -55,7 +65,7 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
                 <input name="q" type="search" placeholder="Job title or company" autocomplete="off" />
               </label>
-              <label class="field">
+              <label class="field city-field">
                 <span class="visually-hidden">City</span>
                 <select name="city" id="city">
                   <option value="">All cities</option>
@@ -71,48 +81,74 @@
               <a href="map/?mode=remote">Remote</a>
               <a href="map/?city=bengaluru&amp;mode=hybrid">Hybrid in Bengaluru</a>
             </p>
-
-            <p class="live" id="live">Counting today's openings…</p>
           </div>
+        </div>
 
-          <figure class="hero-map">
-            <div id="hero-map" aria-label="Map of companies hiring in Bengaluru"></div>
-            <figcaption>
-              <span id="hero-caption">Bengaluru</span>
-              <span class="key">
-                <span><i class="dot f0"></i>Posted today</span>
-                <span><i class="dot f1"></i>This week</span>
-                <span><i class="dot f2"></i>This month</span>
-              </span>
-            </figcaption>
-          </figure>
+        <div class="stats" id="live" aria-live="polite">
+          <div class="stat"><strong>—</strong><span>open roles</span></div>
+          <div class="stat"><strong>—</strong><span>companies</span></div>
+          <div class="stat"><strong>—</strong><span>roles in India</span></div>
+          <div class="stat"><strong>—</strong><span>posted this week</span></div>
+        </div>
+      </section>
+
+      <section class="map-band wrap" aria-label="Live map">
+        <figure class="hero-map">
+          <div id="hero-map" aria-label="Map of companies hiring in Bengaluru"></div>
+          <figcaption>
+            <span id="hero-caption">Bengaluru</span>
+            <span class="key">
+              <span><i class="dot f0"></i>Today</span>
+              <span><i class="dot f1"></i>This week</span>
+              <span><i class="dot f2"></i>This month</span>
+            </span>
+          </figcaption>
+        </figure>
+        <div class="map-foot">
+          <span>Each pin is a company. Colour shows how recently it posted.</span>
+          <a href="map/">Open the full map <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       <div class="wrap ad-wrap" id="ad-landing" hidden></div>
 
-      <section class="band">
-        <div class="wrap">
-          <h2>Filter the way you actually search</h2>
-          <p class="section-lede">Every filter shows how many jobs it leaves, so you never land on an empty page.</p>
-          <div class="specimens">
-            <a class="specimen" href="map/?range=7d">
-              <h3>When it was posted</h3>
-              <span class="seg"><b>Today</b><b>24 hours</b><b class="on">7 days</b><b>Month</b></span>
+      <section class="band" id="cities">
+        <div class="wrap section-grid">
+          <div class="section-head">
+            <p class="eyebrow">01 / Cities</p>
+            <h2>Where the jobs are</h2>
+            <p class="section-lede">Open roles by city, and how many were posted in the last seven days.</p>
+          </div>
+          <ol class="city-list" id="city-list"></ol>
+        </div>
+      </section>
+
+      <section class="band" id="filters">
+        <div class="wrap section-grid">
+          <div class="section-head">
+            <p class="eyebrow">02 / Filters</p>
+            <h2>Filter by what matters</h2>
+            <p class="section-lede">Every filter shows how many jobs it leaves, so you never land on an empty page.</p>
+          </div>
+
+          <div class="facet-list">
+            <a class="facet" href="map/?range=7d">
+              <span class="facet-label">Posted</span>
+              <span class="seg"><b>Today</b><b>24h</b><b class="on">7 days</b><b>Month</b><b>Any</b></span>
               <p>Dates come from the job board, so "today" means new today.</p>
             </a>
-            <a class="specimen" href="map/?exp=3-5">
-              <h3>Experience it asks for</h3>
+            <a class="facet" href="map/?exp=3-5">
+              <span class="facet-label">Experience</span>
               <span class="rows"><b>Fresher, 0–1 years</b><b>1–3 years</b><b class="on">3–5 years</b><b>5–8 years</b><b>8+ years</b></span>
-              <p>Read from the job description; estimates from the title are marked.</p>
+              <p>Read from the description; guesses from the title are marked.</p>
             </a>
-            <a class="specimen" href="map/?role=engineering">
-              <h3>Role</h3>
-              <span class="chips"><b class="on">Backend</b><b>Data science</b><b>Product</b><b>Design</b><b>Field sales</b><b>Recruiting</b><b class="more">+40 more</b></span>
+            <a class="facet" href="map/?role=engineering">
+              <span class="facet-label">Role</span>
+              <span class="chips"><b class="on">Backend</b><b>Data science</b><b>Product</b><b>Design</b><b>Sales</b><b>+40 more</b></span>
               <p>About 45 role families in 10 groups, from DevOps to deal desk.</p>
             </a>
-            <a class="specimen" href="map/?mode=hybrid">
-              <h3>Where you work</h3>
+            <a class="facet" href="map/?mode=hybrid">
+              <span class="facet-label">Work mode</span>
               <span class="seg"><b>On-site</b><b class="on">Hybrid</b><b>Remote</b></span>
               <p>From the job board where it says, otherwise from the posting's own words.</p>
             </a>
@@ -120,38 +156,42 @@
         </div>
       </section>
 
-      <section class="band" id="cities">
-        <div class="wrap two-col">
-          <div>
-            <h2>Where the jobs are</h2>
-            <p class="section-lede">Open roles by city, with how many were posted in the last 7 days.</p>
-          </div>
-          <ol class="city-list" id="city-list"></ol>
-        </div>
-      </section>
-
       <section class="band" id="companies">
-        <div class="wrap">
-          <h2>Companies hiring in India</h2>
-          <p class="section-lede" id="companies-lede">The companies with the most open roles in Indian cities right now.</p>
+        <div class="wrap section-grid">
+          <div class="section-head">
+            <p class="eyebrow">03 / Companies</p>
+            <h2>Companies hiring in India</h2>
+            <p class="section-lede" id="companies-lede">The companies with the most open roles in Indian cities right now.</p>
+            <a class="text-link" href="map/">See every company on the map <span aria-hidden="true">→</span></a>
+          </div>
           <ol class="company-grid" id="company-grid"></ol>
-          <a class="cta ghost" href="map/">See every company on the map</a>
         </div>
       </section>
 
       <section class="band sources" id="sources">
-        <div class="wrap two-col">
-          <div>
-            <h2>Where the jobs come from</h2>
+        <div class="wrap section-grid">
+          <div class="section-head">
+            <p class="eyebrow">04 / Sources</p>
+            <h2>Read from the source</h2>
             <p class="section-lede">
-              Pinpoint reads companies' own job boards on Greenhouse, Lever, Ashby, SmartRecruiters, Workable,
-              Recruitee and Breezy. Every job links to the company's page, so you apply directly.
+              Pinpoint reads companies' own job boards on Greenhouse, Lever, Ashby, SmartRecruiters,
+              Workable, Recruitee and Breezy. Every job links back to the company, so you apply directly.
             </p>
           </div>
+
           <dl class="facts">
-            <div><dt>Updated every hour</dt><dd id="updated">Each company's board is read again, and closed roles drop off.</dd></div>
-            <div><dt>Nothing to sign up for</dt><dd>No account, no resume upload. Saved jobs stay in your browser.</dd></div>
-            <div><dt>Honest about estimates</dt><dd>Experience guessed from a title is marked "est.", and a pin placed in a city area rather than at an office has a dashed edge.</dd></div>
+            <div>
+              <dt><span class="fact-index">01</span>Updated every hour</dt>
+              <dd id="updated">Each company's board is read again, and closed roles drop off.</dd>
+            </div>
+            <div>
+              <dt><span class="fact-index">02</span>Nothing to sign up for</dt>
+              <dd>No account, no resume upload. Saved jobs stay in your browser.</dd>
+            </div>
+            <div>
+              <dt><span class="fact-index">03</span>Honest about estimates</dt>
+              <dd>Experience guessed from a title is marked "est.", and a pin placed in a city area rather than at an office has a dashed edge.</dd>
+            </div>
           </dl>
         </div>
       </section>
@@ -159,9 +199,10 @@
 
     <footer class="footer">
       <div class="wrap footer-inner">
-        <span>Pinpoint. Jobs from company career pages.</span>
+        <span class="footer-brand">Pinpoint</span>
+        <span class="footer-note">Jobs from company career pages.</span>
         <span class="footer-links">
-          <a href="privacy/">Privacy policy</a>
+          <a href="privacy/">Privacy</a>
           <a href="map/">Open the map</a>
         </span>
       </div>

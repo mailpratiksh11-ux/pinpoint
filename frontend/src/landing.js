@@ -60,7 +60,7 @@ function heroMap(city) {
   const pins = [...city.pins].sort((a, b) => (b.newest ?? "").localeCompare(a.newest ?? ""));
   pins.forEach((pin, i) => {
     const fresh = freshness(Date.parse(pin.newest));
-    const size = Math.round(10 + Math.min(14, Math.log2(pin.jobs + 1) * 3));
+    const size = Math.round(5 + Math.min(7, Math.log2(pin.jobs + 1) * 1.6));
     const icon = L.divIcon({
       className: "",
       html: `<span class="hero-pin f${fresh}" style="width:${size}px;height:${size}px;--delay:${Math.min(i * 18, 1400)}ms"></span>`,
@@ -70,6 +70,8 @@ function heroMap(city) {
       icon,
       title: `${pin.name}, ${pin.jobs} ${pin.jobs === 1 ? "role" : "roles"}`,
       zIndexOffset: (pins.length - i) * 10,
+      // The dots are shortcuts for the mouse; the caption link is the keyboard route in.
+      keyboard: false,
     })
       .on("click", () => location.assign(mapLink({ city: city.id, q: pin.name })))
       .addTo(map);
@@ -84,17 +86,16 @@ function heroMap(city) {
 // ---------- Sections ----------
 
 function fillHero(s) {
-  const live = $("live");
-  live.replaceChildren(
-    "Right now: ",
-    el("strong", { textContent: count(s.jobs) }),
-    " open roles at ",
-    el("strong", { textContent: count(s.companies) }),
-    " companies, ",
-    el("strong", { textContent: count(s.india.jobs) }),
-    " of them in India. ",
-    el("strong", { textContent: count(s.recent.week) }),
-    " were posted in the last 7 days.",
+  const stat = (value, label) =>
+    el("div", { className: "stat" }, [
+      el("strong", { textContent: count(value) }),
+      el("span", { textContent: label }),
+    ]);
+  $("live").replaceChildren(
+    stat(s.jobs, "open roles"),
+    stat(s.companies, "companies"),
+    stat(s.india.jobs, "roles in India"),
+    stat(s.recent.week, "posted this week"),
   );
 
   const select = $("city");
@@ -106,8 +107,8 @@ function fillHero(s) {
   if (hero?.lat) {
     const roles = hero.pins.reduce((n, p) => n + p.jobs, 0);
     $("hero-caption").replaceChildren(
-      el("a", { href: mapLink({ city: hero.id }), textContent: `${hero.name} now` }),
-      `: ${count(roles)} roles at ${count(hero.pins.length)} companies.`,
+      el("a", { href: mapLink({ city: hero.id }), textContent: hero.name }),
+      ` · ${count(roles)} roles at ${count(hero.pins.length)} companies`,
     );
     heroMap(hero);
   }
@@ -116,16 +117,17 @@ function fillHero(s) {
 function fillCities(s) {
   const max = Math.max(...s.topCities.map((c) => c.jobs), 1);
   $("city-list").replaceChildren(
-    ...s.topCities.map((c) =>
+    ...s.topCities.map((c, i) =>
       el("li", {}, [
         el("a", { href: mapLink({ city: c.id }), className: "city-row" }, [
+          el("span", { className: "city-rank", textContent: String(i + 1).padStart(2, "0") }),
           el("span", { className: "city-name", textContent: c.name }),
           el("span", { className: "city-bar", ariaHidden: "true" }, [
             el("span", { style: `width:${Math.max(2, (c.jobs / max) * 100)}%` }),
           ]),
           el("span", { className: "city-count" }, [
             el("strong", { textContent: count(c.jobs) }),
-            ` roles, ${count(c.week)} this week`,
+            el("span", { textContent: `${count(c.week)} this week` }),
           ]),
         ]),
       ]),
@@ -138,12 +140,18 @@ function fillCompanies(s) {
   $("company-grid").replaceChildren(
     ...s.topCompanies.map((c) =>
       el("li", {}, [
-        el("a", { href: mapLink({ q: c.name, range: "any" }), className: "company" }, [
+        el("a", {
+          href: mapLink({ q: c.name, range: "any" }),
+          className: "company",
+          title: `${c.name}: ${count(c.jobs)} open roles in India`,
+        }, [
           el("span", { className: "avatar", style: `--hue:${companyHue(c.slug)}`, ariaHidden: "true", textContent: initials(c.name) }),
-          el("span", {}, [
-            el("span", { className: "company-name", textContent: c.name }),
-            el("span", { className: "company-count", textContent: `${count(c.jobs)} roles in India` }),
+          el("span", { className: "company-name", textContent: c.name }),
+          el("span", { className: "company-count" }, [
+            count(c.jobs),
+            el("span", { className: "visually-hidden", textContent: " roles" }),
           ]),
+          el("span", { className: "company-arrow", ariaHidden: "true", textContent: "→" }),
         ]),
       ]),
     ),

@@ -19,6 +19,7 @@
   --mode-ink: #1f5a4c;
   --cluster: #14181f; /* map cluster bubble */
   --fresh-0: #3d4ee8; /* posted today */
+  --brand: #3d4ee8; /* logomark tile, fixed in both themes */
   --fresh-1: #7a86ee; /* this week */
   --fresh-2: #b3bbf3; /* this month */
   --fresh-3: #b8bec8; /* older */
@@ -52,6 +53,7 @@
   --mode-ink: #8fd3c0;
   --cluster: #2b3447;
   --fresh-0: #6b7bf2;
+  --brand: #4254f0; /* lighter than light-mode indigo so the tile holds on ink */
   --fresh-1: #8b96f0;
   --fresh-2: #4e5cc0;
   --fresh-3: #515b70;

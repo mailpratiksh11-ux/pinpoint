@@ -74,14 +74,16 @@ select {
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 20px; font-weight: 800; letter-spacing: -0.035em;
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px;
+  font-size: 19px; font-weight: 700; letter-spacing: -0.03em;
   color: var(--ink); text-decoration: none;
-  margin-right: 6px;
+  margin-right: 4px;
 }
-.brand-mark { width: 22px; height: 22px; }
-.brand-mark path { fill: var(--fresh-0); }
-.brand-mark circle { fill: var(--surface); }
+.brand-mark { width: 26px; height: 26px; }
+.brand-tile { fill: var(--brand); }
+.brand-pin { fill: #fff; }
+.brand-dot { fill: var(--brand); }
 
 .search {
   flex: 1 1 auto;
