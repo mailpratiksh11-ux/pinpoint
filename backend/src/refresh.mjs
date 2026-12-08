@@ -230,6 +230,7 @@ export async function refreshJobs({ log = () => {} } = {}) {
           key: config.serpApiKey,
           cacheFile: config.metasearchCacheFile,
           ttlHours: config.metasearchTtlHours,
+          monthlyBudget: config.metasearchMonthlyCredits,
           log,
         });
         for (const job of raw) addJob(job, { name: job.source ?? "Google for Jobs" });

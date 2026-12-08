@@ -148,7 +148,7 @@ export function parseGoogleJobs(data, { publishers = DEFAULT_PUBLISHERS, now = D
  */
 export async function readGoogleJobs(
   { queries = [], gl = "in", hl = "en", pages = 1, publishers = DEFAULT_PUBLISHERS },
-  { key, cacheFile, ttlHours = 24, log = () => {} } = {},
+  { key, cacheFile, ttlHours = 48, monthlyBudget = 200, log = () => {} } = {},
 ) {
   if (!key) throw new Error("SERPAPI_KEY is not set");
   const wanted = queries.filter((search) => search?.q);
@@ -156,25 +156,39 @@ export async function readGoogleJobs(
   const cache = cacheFile ? await readCache(cacheFile) : {};
   const now = Date.now();
   const ttlMs = Math.max(0, ttlHours) * 3_600_000;
+  // Successful searches are the only ones SerpApi bills; keep the month's
+  // count beside the cache so an hourly refresh cannot outrun the plan.
+  const month = new Date(now).toISOString().slice(0, 7);
+  const usage = cache._usage?.month === month ? cache._usage : { month, used: 0 };
+  const budget = monthlyBudget > 0 ? monthlyBudget : Infinity;
   const jobs = [];
   const seen = new Set();
-  let credits = 0;
-  let cacheChanged = false;
+  let searched = 0;
   let errors = 0;
+  let stopped = false;
 
   for (const search of wanted) {
     const cacheKey = [search.q, search.location, gl, hl].filter(Boolean).join("|");
     const cached = cache[cacheKey];
-    const fresh = cached && ttlMs && Date.now() - Date.parse(cached.fetchedAt) < ttlMs;
+    const fresh = cached?.results?.length && ttlMs && now - Date.parse(cached.fetchedAt) < ttlMs;
     let results;
-    if (fresh && cached.results?.length) {
+    if (fresh) {
       results = cached.results;
       log(`  Google for Jobs "${search.q}": ${results.length} cached results`);
+    } else if (stopped || usage.used >= budget) {
+      // Out of searches (or SerpApi refused the key): an old page beats none.
+      results = cached?.results ?? [];
+      if (results.length) log(`  Google for Jobs "${search.q}": using ${results.length} cached results`);
+      if (!stopped && usage.used >= budget) {
+        log(`  Google for Jobs: monthly budget of ${budget} searches spent, using cache until next month`);
+        stopped = true;
+      }
     } else {
       results = [];
       try {
         for (let page = 0; page < Math.min(pages, 10); page++) {
-          if (credits) await sleep(GAP_MS);
+          if (usage.used >= budget) break;
+          if (searched) await sleep(GAP_MS);
           const data = await getSerpApi({
             engine: "google_jobs",
             q: search.location ? `${search.q} in ${search.location}` : search.q,
@@ -183,7 +197,8 @@ export async function readGoogleJobs(
             start: String(page * PER_PAGE),
             api_key: key,
           });
-          credits++;
+          usage.used++; // only a successful response is billed
+          searched++;
           const list = data.jobs_results ?? [];
           results.push(...list);
           if (list.length < PER_PAGE) break;
@@ -191,6 +206,8 @@ export async function readGoogleJobs(
       } catch (error) {
         errors++;
         log(`  Google for Jobs "${search.q}": failed (${error.message ?? error})`);
+        // A bad key or an exhausted plan will fail every search: stop asking.
+        if (/HTTP (401|402|429)/.test(error.message ?? "")) stopped = true;
         if (cached?.results?.length) {
           results = cached.results;
           log(`  Google for Jobs "${search.q}": using ${results.length} cached results`);
@@ -198,7 +215,6 @@ export async function readGoogleJobs(
       }
       if (results.length) {
         cache[cacheKey] = { fetchedAt: new Date(now).toISOString(), results };
-        cacheChanged = true;
       }
     }
 
@@ -209,9 +225,11 @@ export async function readGoogleJobs(
     }
   }
 
-  if (cacheChanged && cacheFile) await writeCache(cacheFile, cache);
+  cache._usage = usage;
+  if (cacheFile) await writeCache(cacheFile, cache);
   if (!jobs.length && errors === wanted.length) throw new Error("every Google for Jobs search failed");
-  log(`  Google for Jobs: ${jobs.length} board jobs (${credits} searches)`);
+  const spent = budget === Infinity ? `${usage.used} used` : `${usage.used}/${monthlyBudget} used`;
+  log(`  Google for Jobs: ${jobs.length} board jobs (${searched} searched, ${spent} this month)`);
   return jobs;
 }
 

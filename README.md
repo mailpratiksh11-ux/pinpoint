@@ -200,15 +200,21 @@ company-board job Google also lists is not added twice. Posted dates come from
 Google's relative text ("3 days ago"), so they are accurate to the day rather
 than the minute.
 
-- Every search costs one SerpApi credit. Results are cached in
+- Every successful search costs one SerpApi credit. Results are cached in
   `backend/data/metasearch-cache.json` and reused for `METASEARCH_TTL_HOURS`
-  (default `24`), so four searches cost four credits a day.
+  (default `48`), so the four starter queries cost about 60 credits a month.
+- `METASEARCH_MONTHLY_CREDITS` (default `200`) is a hard cap on searches per
+  calendar month. Once it is spent, the reader keeps serving the cached pages
+  and makes no more calls until the month turns. SerpApi's free plan allows
+  250, so the default leaves headroom.
+- A `401` (bad key) or `429` (plan exhausted) stops the run and keeps the
+  cache, instead of retrying every query.
 - `METASEARCH=0` skips these boards, as does leaving `SERPAPI_KEY` unset.
 - `METASEARCH_TTL_HOURS=0` always asks SerpApi, and `METASEARCH_PAUSE_MS`
   (default `1200`) is the gap between searches.
 
-SerpApi's free plan covers a few hundred searches a month; four searches every
-24 hours fits inside it. Add more queries for more roles or cities.
+Cached results are free. Each SerpApi page holds ten listings, so `pages: 1`
+is usually right; raise it only for a role with more than ten fresh postings.
 
 ### Find more companies
 

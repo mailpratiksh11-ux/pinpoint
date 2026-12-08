@@ -44,7 +44,9 @@ export const config = {
   serpApiKey: process.env.SERPAPI_KEY ?? "",
   /** Successful results are reused for this long, so each search costs few credits. */
   metasearchCacheFile: process.env.METASEARCH_CACHE_FILE ?? join(backendRoot, "data", "metasearch-cache.json"),
-  metasearchTtlHours: Number(process.env.METASEARCH_TTL_HOURS ?? 24),
+  metasearchTtlHours: Number(process.env.METASEARCH_TTL_HOURS ?? 48),
+  /** Hard cap on SerpApi searches per month; the free plan allows 250. */
+  metasearchMonthlyCredits: Number(process.env.METASEARCH_MONTHLY_CREDITS ?? 200),
   dataFile: process.env.DATA_FILE ?? join(backendRoot, "data", "jobs.json"),
   /** Small totals for the landing page, written beside the jobs file. */
   summaryFile: process.env.SUMMARY_FILE ?? join(backendRoot, "data", "summary.json"),
