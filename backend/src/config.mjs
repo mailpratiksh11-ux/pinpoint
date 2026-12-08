@@ -50,7 +50,15 @@ export const config = {
   /** Foundit searches; set FOUNDIT=0 to skip Foundit, which needs no key. */
   founditFile: process.env.FOUNDIT_FILE ?? join(backendRoot, "foundit.json"),
   founditEnabled: Number(process.env.FOUNDIT ?? 1) > 0,
-  /** Indeed and Naukri through Google for Jobs; needs SERPAPI_KEY. */
+  /** Indeed searches (per city); set INDEED=0 to skip Indeed, which needs no key. */
+  indeedFile: process.env.INDEED_FILE ?? join(backendRoot, "indeed.json"),
+  indeedEnabled: Number(process.env.INDEED ?? 1) > 0,
+  /** Instahyre searches; set INSTAHYRE=0 to skip it, which needs no key. */
+  instahyreFile: process.env.INSTAHYRE_FILE ?? join(backendRoot, "instahyre.json"),
+  instahyreEnabled: Number(process.env.INSTAHYRE ?? 1) > 0,
+  /** First-seen dates for Instahyre jobs, which carry no posted date. */
+  instahyreCacheFile: process.env.INSTAHYRE_CACHE_FILE ?? join(backendRoot, "data", "instahyre-cache.json"),
+  /** Glassdoor and other boards through Google for Jobs; needs SERPAPI_KEY. */
   metasearchFile: process.env.METASEARCH_FILE ?? join(backendRoot, "metasearch.json"),
   metasearchEnabled: Number(process.env.METASEARCH ?? 1) > 0 && Boolean(process.env.SERPAPI_KEY),
   serpApiKey: process.env.SERPAPI_KEY ?? "",

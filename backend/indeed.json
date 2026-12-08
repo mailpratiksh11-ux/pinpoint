@@ -1,0 +1,27 @@
+{
+  "_comment": "Indeed jobs, read from the GraphQL feed its mobile app uses. Indeed names only the state, so searches are per city: each result is placed in the city searched. One entry per keyword and city; pages is pages of 100. Set INDEED=0 to skip Indeed, or INDEED_PAUSE_MS to change the gap between pages (default 1200). No key is needed.",
+  "pages": 2,
+  "searches": [
+    { "keyword": "software engineer", "location": "Bengaluru" },
+    { "keyword": "software engineer", "location": "Hyderabad" },
+    { "keyword": "software engineer", "location": "Pune" },
+    { "keyword": "software engineer", "location": "Mumbai" },
+    { "keyword": "software engineer", "location": "Chennai" },
+    { "keyword": "software engineer", "location": "Delhi" },
+    { "keyword": "software engineer", "location": "Noida" },
+    { "keyword": "software engineer", "location": "Gurugram" },
+    { "keyword": "software engineer", "location": "Kolkata" },
+    { "keyword": "software engineer", "location": "Ahmedabad" },
+    { "keyword": "software developer", "location": "Bengaluru" },
+    { "keyword": "software developer", "location": "Hyderabad" },
+    { "keyword": "software developer", "location": "Pune" },
+    { "keyword": "software developer", "location": "Chennai" },
+    { "keyword": "full stack developer", "location": "Bengaluru" },
+    { "keyword": "full stack developer", "location": "Hyderabad" },
+    { "keyword": "full stack developer", "location": "Pune" },
+    { "keyword": "backend developer", "location": "Bengaluru" },
+    { "keyword": "backend developer", "location": "Hyderabad" },
+    { "keyword": "frontend developer", "location": "Bengaluru" },
+    { "keyword": "frontend developer", "location": "Pune" }
+  ]
+}

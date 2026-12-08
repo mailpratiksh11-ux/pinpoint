@@ -133,7 +133,9 @@ Ads run only on the server version, not the GitHub Pages copy.
 | Hirist          | `gladiator.hirist.com/job/search` (site's header)               | `createdTime`     |
 | Naukri          | `naukri.com/jobapi/v3/search` (site's public signing key)       | `createdDate`     |
 | Foundit         | `foundit.in/middleware/jobsearch` (site's JSON)                 | `createdAt`       |
-| Indeed, Glassdoor… | Google for Jobs via SerpApi (`engine=google_jobs`)            | relative text     |
+| Indeed          | `apis.indeed.com/graphql` (mobile app feed)                     | `dateOnIndeed`    |
+| Instahyre       | `instahyre.com/api/v1/job_search` (site's JSON)                 | first seen        |
+| Glassdoor…      | Google for Jobs via SerpApi (`engine=google_jobs`)              | relative text     |
 
 The posted date is when a job was first published, so "Today" means new today.
 
@@ -231,6 +233,42 @@ needed, and no proxy.
 - Placeholder employers ("Confidential", "Not disclosed") are skipped, since
   they would all collect under one meaningless pin.
 
+### Indeed
+
+[Indeed](https://in.indeed.com) blocks its website to server requests, but the
+GraphQL feed its mobile app uses (`apis.indeed.com/graphql`) answers plain
+requests with the app's API key and `indeed-co: IN`. Each result has the title,
+employer, posted date, description and a direct apply URL. No key of your own
+is needed.
+
+The feed names only the state, not the city, so `backend/indeed.json` lists one
+search per `keyword` and city, and each result is placed in the city searched.
+
+- `INDEED=0` skips Indeed.
+- `pages` in `backend/indeed.json` is pages of 100 per search. The starter
+  searches cover software roles across ten Indian cities.
+- `INDEED_PAUSE_MS` (default `1200`) is the gap between pages.
+- `INDEED_MAX_AGE_HOURS` (default `720`, a month) keeps old postings from
+  filling the pages.
+- `INDEED_API_KEY` overrides the app key, if Indeed rotates it.
+
+### Instahyre
+
+[Instahyre](https://www.instahyre.com) lists software jobs only. Its pages are
+Cloudflare-protected, but `/api/v1/job_search` answers plain requests. It
+filters by `job_functions` (one id at a time; 10 is Backend Development, 76 is
+Other Software Development) and returns 35 jobs a page with title, employer,
+city, skills and apply URL. No key is needed.
+
+The feed has no posted date, so each job is stamped with the first time
+Pinpoint saw it, kept in `backend/data/instahyre-cache.json` (not committed).
+The first run dates everything from that run; later runs keep the original.
+
+- `INSTAHYRE=0` skips Instahyre.
+- `pages` in `backend/instahyre.json` is pages of 35 per job function.
+- `INSTAHYRE_PAUSE_MS` (default `1500`) is the gap between pages; the API
+  answers a burst with `429`, so the reader retries once after a pause.
+
 ### Jobfound
 
 `backend/jobfound.json` reads [Jobfound](https://jobfound.org), an aggregator,
@@ -249,26 +287,25 @@ Not supported: **Workday** and **Darwinbox** refuse automated requests (HTTP
 429 and 403), and **Zoho Recruit** has no public jobs feed. Companies hiring
 only through those can't be added.
 
-### Indeed, Glassdoor and other boards (Google for Jobs)
+### Glassdoor and other boards (Google for Jobs)
 
-Naukri and Foundit are read directly (see above). The rest still refuse direct
-reads: Indeed, Glassdoor and Instahyre answer server requests with `403`
-(Glassdoor's GraphQL also needs a browser-like TLS fingerprint), and
-`api.indeed.com` no longer resolves; Indeed's Publisher API and RSS are gone.
-Google for Jobs indexes all of them, so Pinpoint reads them through
+Naukri, Foundit, Indeed and Instahyre are read directly (see above).
+Glassdoor still refuses direct reads: it answers server requests with `403`,
+and its GraphQL also needs a browser-like TLS fingerprint. Google for Jobs
+indexes it, so Pinpoint reads Glassdoor through
 [SerpApi](https://serpapi.com) instead:
 
 1. Create a SerpApi account and copy the API key.
 2. Set `SERPAPI_KEY` on the backend and redeploy.
 3. Edit `backend/metasearch.json` — one `{ "q": …, "location": … }` per search.
 
-`publishers` picks the boards to keep: Indeed, Glassdoor, ZipRecruiter,
-Foundit (Monster India), Instahyre, Cutshort, TimesJobs, Shine, Wellfound,
-Hirist, Internshala and Apna by default. The board each job came from is used
-as its source name; remove one from `publishers` to drop it, or add another
-(LinkedIn, Naukri, Monster, Dice, Bayt, BeBee, SimplyHired) if it shows up in
-Google's results for your searches. LinkedIn, Naukri and Foundit are left out
-because they have their own readers.
+`publishers` picks the boards to keep: Glassdoor, ZipRecruiter, Foundit
+(Monster India), Instahyre, Cutshort, TimesJobs, Shine, Wellfound, Hirist,
+Internshala and Apna by default. The board each job came from is used as its
+source name; remove one from `publishers` to drop it, or add another
+(LinkedIn, Naukri, Indeed, Monster, Dice, Bayt, BeBee, SimplyHired) if it shows
+up in Google's results for your searches. LinkedIn, Naukri, Foundit, Indeed and
+Instahyre are left out because they have their own readers.
 
 The reader keeps only postings Google attributes to a listed board, so a
 company-board job Google also lists is not added twice. Posted dates come from

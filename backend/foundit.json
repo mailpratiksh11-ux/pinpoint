@@ -3,9 +3,14 @@
   "pages": 2,
   "searches": [
     { "query": "software engineer" },
-    { "query": "data analyst" },
-    { "query": "product manager" },
-    { "query": "digital marketing" },
-    { "query": "business development" }
+    { "query": "software developer" },
+    { "query": "full stack developer" },
+    { "query": "backend developer" },
+    { "query": "frontend developer" },
+    { "query": "java developer" },
+    { "query": "python developer" },
+    { "query": "devops engineer" },
+    { "query": "data engineer" },
+    { "query": "react developer" }
   ]
 }

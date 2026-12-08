@@ -1,9 +1,17 @@
 {
   "_comment": "Jobs from Hirist (hirist.com), read through the search API the site itself calls. One search per role; pages is pages of 100. Set HIRIST=0 to skip Hirist, or HIRIST_PAUSE_MS to change the gap between requests (default 800). No key is needed.",
-  "pages": 2,
+  "pages": 3,
   "searches": [
     { "query": "software engineer" },
-    { "query": "data scientist" },
-    { "query": "product manager" }
+    { "query": "software developer" },
+    { "query": "full stack developer" },
+    { "query": "backend developer" },
+    { "query": "frontend developer" },
+    { "query": "java developer" },
+    { "query": "python developer" },
+    { "query": "devops engineer" },
+    { "query": "data engineer" },
+    { "query": "react developer" },
+    { "query": "data scientist" }
   ]
 }

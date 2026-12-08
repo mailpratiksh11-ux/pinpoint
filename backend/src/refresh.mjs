@@ -10,6 +10,8 @@ import { readShine } from "./sources/shine.mjs";
 import { readHirist } from "./sources/hirist.mjs";
 import { readNaukri } from "./sources/naukri.mjs";
 import { readFoundit } from "./sources/foundit.mjs";
+import { readIndeed } from "./sources/indeed.mjs";
+import { readInstahyre } from "./sources/instahyre.mjs";
 import { readGoogleJobs } from "./sources/googlejobs.mjs";
 import { CITIES, matchCities, isRemote } from "./classify/cities.mjs";
 import { classifyRole, roleCatalog } from "./classify/roles.mjs";
@@ -300,6 +302,56 @@ export async function refreshJobs({ log = () => {} } = {}) {
     } catch (error) {
       errors.push({ company: "Foundit", error: String(error.message ?? error) });
       log(`  Foundit: failed (${error.message ?? error})`);
+    }
+  }
+
+  // Indeed (in.indeed.com): the GraphQL feed its mobile app uses, one search
+  // per city because the feed only names the state.
+  let indeed = null;
+  if (config.indeedEnabled) {
+    try {
+      indeed = JSON.parse(await readFile(config.indeedFile, "utf8"));
+    } catch {
+      indeed = null; // no indeed.json: Indeed is simply not used
+    }
+  }
+  if (indeed?.searches?.length) {
+    try {
+      const raw = await readIndeed(indeed, { log });
+      for (const job of raw) addJob(job, { name: "Indeed" });
+      log(`  Indeed: ${raw.length} jobs`);
+    } catch (error) {
+      errors.push({ company: "Indeed", error: String(error.message ?? error) });
+      log(`  Indeed: failed (${error.message ?? error})`);
+    }
+  }
+
+  // Instahyre (instahyre.com): its JSON search API, software roles only. The
+  // feed carries no posted date, so each job keeps the date it was first seen.
+  let instahyre = null;
+  if (config.instahyreEnabled) {
+    try {
+      instahyre = JSON.parse(await readFile(config.instahyreFile, "utf8"));
+    } catch {
+      instahyre = null; // no instahyre.json: Instahyre is simply not used
+    }
+  }
+  if (instahyre?.searches?.length) {
+    let firstSeen = {};
+    try {
+      firstSeen = JSON.parse(await readFile(config.instahyreCacheFile, "utf8"));
+    } catch {
+      firstSeen = {};
+    }
+    try {
+      const raw = await readInstahyre(instahyre, { log, firstSeen });
+      for (const job of raw) addJob(job, { name: "Instahyre" });
+      log(`  Instahyre: ${raw.length} jobs`);
+      await mkdir(dirname(config.instahyreCacheFile), { recursive: true });
+      await writeAtomic(config.instahyreCacheFile, JSON.stringify(firstSeen));
+    } catch (error) {
+      errors.push({ company: "Instahyre", error: String(error.message ?? error) });
+      log(`  Instahyre: failed (${error.message ?? error})`);
     }
   }
 

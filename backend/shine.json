@@ -3,9 +3,14 @@
   "pages": 2,
   "searches": [
     { "q": "software engineer" },
-    { "q": "data analyst" },
-    { "q": "product manager" },
-    { "q": "digital marketing" },
-    { "q": "business development" }
+    { "q": "software developer" },
+    { "q": "full stack developer" },
+    { "q": "backend developer" },
+    { "q": "frontend developer" },
+    { "q": "java developer" },
+    { "q": "python developer" },
+    { "q": "devops engineer" },
+    { "q": "data engineer" },
+    { "q": "react developer" }
   ]
 }
