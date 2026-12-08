@@ -9,6 +9,7 @@ import { readJobfound } from "./sources/jobfound.mjs";
 import { readShine } from "./sources/shine.mjs";
 import { readHirist } from "./sources/hirist.mjs";
 import { readNaukri } from "./sources/naukri.mjs";
+import { readFoundit } from "./sources/foundit.mjs";
 import { readGoogleJobs } from "./sources/googlejobs.mjs";
 import { CITIES, matchCities, isRemote } from "./classify/cities.mjs";
 import { classifyRole, roleCatalog } from "./classify/roles.mjs";
@@ -278,6 +279,27 @@ export async function refreshJobs({ log = () => {} } = {}) {
     } catch (error) {
       errors.push({ company: "Naukri", error: String(error.message ?? error) });
       log(`  Naukri: failed (${error.message ?? error})`);
+    }
+  }
+
+  // Foundit (foundit.in, formerly Monster India): the JSON middleware behind
+  // its search page, read with a same-origin Referer.
+  let foundit = null;
+  if (config.founditEnabled) {
+    try {
+      foundit = JSON.parse(await readFile(config.founditFile, "utf8"));
+    } catch {
+      foundit = null; // no foundit.json: Foundit is simply not used
+    }
+  }
+  if (foundit?.searches?.length) {
+    try {
+      const raw = await readFoundit(foundit, { log });
+      for (const job of raw) addJob(job, { name: "Foundit" });
+      log(`  Foundit: ${raw.length} jobs`);
+    } catch (error) {
+      errors.push({ company: "Foundit", error: String(error.message ?? error) });
+      log(`  Foundit: failed (${error.message ?? error})`);
     }
   }
 

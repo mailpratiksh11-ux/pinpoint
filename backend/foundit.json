@@ -1,0 +1,11 @@
+{
+  "_comment": "Jobs from Foundit (foundit.in, formerly Monster India), read through the JSON middleware its search page calls. One search per role; query is the role, location is optional, pages is pages of about 100. Set FOUNDIT=0 to skip Foundit, or FOUNDIT_PAUSE_MS to change the gap between requests (default 1200). No key is needed.",
+  "pages": 2,
+  "searches": [
+    { "query": "software engineer" },
+    { "query": "data analyst" },
+    { "query": "product manager" },
+    { "query": "digital marketing" },
+    { "query": "business development" }
+  ]
+}

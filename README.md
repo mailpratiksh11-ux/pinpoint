@@ -132,7 +132,8 @@ Ads run only on the server version, not the GitHub Pages copy.
 | Shine           | `shine.com/pages/bff/api/v2/search/simple-pure` (site's key)    | `posted_date`     |
 | Hirist          | `gladiator.hirist.com/job/search` (site's header)               | `createdTime`     |
 | Naukri          | `naukri.com/jobapi/v3/search` (site's public signing key)       | `createdDate`     |
-| Indeed, Glassdoor, Foundit… | Google for Jobs via SerpApi (`engine=google_jobs`)   | relative text     |
+| Foundit         | `foundit.in/middleware/jobsearch` (site's JSON)                 | `createdAt`       |
+| Indeed, Glassdoor… | Google for Jobs via SerpApi (`engine=google_jobs`)            | relative text     |
 
 The posted date is when a job was first published, so "Today" means new today.
 
@@ -210,6 +211,26 @@ range and a short description. No key of your own is needed.
 - `jobAge: 30` matches the map's default "Last month" view, so every job it
   reads is one the page would show.
 
+### Foundit
+
+[Foundit](https://www.foundit.in) (formerly Monster India) renders its search
+page in the browser, but the JSON it calls — `/middleware/jobsearch` — answers
+plain requests when given a same-origin `Referer`. Each result has the title,
+employer, cities, posted date, experience range and listing URL. No key is
+needed, and no proxy.
+
+`backend/foundit.json` lists one search per role; `query` is the role and
+`location` is optional. Pages are requested with `start` in steps of 100.
+
+- `FOUNDIT=0` skips Foundit.
+- `pages` in `backend/foundit.json` is pages of about 100 per search. The five
+  starter roles at two pages read about 1,000 jobs a refresh.
+- `FOUNDIT_PAUSE_MS` (default `1200`) is the gap between pages.
+- The API returns a few related cards per page, so results are de-duplicated
+  by Foundit's job id.
+- Placeholder employers ("Confidential", "Not disclosed") are skipped, since
+  they would all collect under one meaningless pin.
+
 ### Jobfound
 
 `backend/jobfound.json` reads [Jobfound](https://jobfound.org), an aggregator,
@@ -230,8 +251,8 @@ only through those can't be added.
 
 ### Indeed, Glassdoor and other boards (Google for Jobs)
 
-Naukri is read directly (see above). The rest still refuse direct reads:
-Indeed, Glassdoor, Foundit and Instahyre answer server requests with `403`
+Naukri and Foundit are read directly (see above). The rest still refuse direct
+reads: Indeed, Glassdoor and Instahyre answer server requests with `403`
 (Glassdoor's GraphQL also needs a browser-like TLS fingerprint), and
 `api.indeed.com` no longer resolves; Indeed's Publisher API and RSS are gone.
 Google for Jobs indexes all of them, so Pinpoint reads them through
@@ -246,8 +267,8 @@ Foundit (Monster India), Instahyre, Cutshort, TimesJobs, Shine, Wellfound,
 Hirist, Internshala and Apna by default. The board each job came from is used
 as its source name; remove one from `publishers` to drop it, or add another
 (LinkedIn, Naukri, Monster, Dice, Bayt, BeBee, SimplyHired) if it shows up in
-Google's results for your searches. LinkedIn and Naukri are left out because
-they have their own readers.
+Google's results for your searches. LinkedIn, Naukri and Foundit are left out
+because they have their own readers.
 
 The reader keeps only postings Google attributes to a listed board, so a
 company-board job Google also lists is not added twice. Posted dates come from

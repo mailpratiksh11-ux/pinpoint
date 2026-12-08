@@ -47,6 +47,9 @@ export const config = {
   /** Naukri searches; set NAUKRI=0 to skip Naukri, which needs no key. */
   naukriFile: process.env.NAUKRI_FILE ?? join(backendRoot, "naukri.json"),
   naukriEnabled: Number(process.env.NAUKRI ?? 1) > 0,
+  /** Foundit searches; set FOUNDIT=0 to skip Foundit, which needs no key. */
+  founditFile: process.env.FOUNDIT_FILE ?? join(backendRoot, "foundit.json"),
+  founditEnabled: Number(process.env.FOUNDIT ?? 1) > 0,
   /** Indeed and Naukri through Google for Jobs; needs SERPAPI_KEY. */
   metasearchFile: process.env.METASEARCH_FILE ?? join(backendRoot, "metasearch.json"),
   metasearchEnabled: Number(process.env.METASEARCH ?? 1) > 0 && Boolean(process.env.SERPAPI_KEY),
