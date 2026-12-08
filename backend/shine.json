@@ -1,0 +1,11 @@
+{
+  "_comment": "Jobs from Shine (shine.com), read through the search API the site itself calls. One search per role; q is the role and pages is pages of 100. Set SHINE=0 to skip Shine, or SHINE_PAUSE_MS to change the gap between requests (default 800). No key is needed.",
+  "pages": 2,
+  "searches": [
+    { "q": "software engineer" },
+    { "q": "data analyst" },
+    { "q": "product manager" },
+    { "q": "digital marketing" },
+    { "q": "business development" }
+  ]
+}

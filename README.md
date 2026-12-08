@@ -129,6 +129,8 @@ Ads run only on the server version, not the GitHub Pages copy.
 | Workable        | `apply.workable.com/api/v1/widget/accounts/{board}?details=true` | `published_on`    |
 | Recruitee       | `{board}.recruitee.com/api/offers/`                             | `published_at`    |
 | Breezy          | `{board}.breezy.hr/json`                                        | `published_date`  |
+| Shine           | `shine.com/pages/bff/api/v2/search/simple-pure` (site's key)    | `posted_date`     |
+| Hirist          | `gladiator.hirist.com/job/search` (site's header)               | `createdTime`     |
 | Indeed, Naukri, Glassdoor… | Google for Jobs via SerpApi (`engine=google_jobs`)         | relative text     |
 
 The posted date is when a job was first published, so "Today" means new today.
@@ -156,6 +158,35 @@ Edit `backend/linkedin.json` to choose what to search for, for example:
 
 LinkedIn jobs are grouped under their hiring company, so a company that is also
 in `companies.json` keeps its pin.
+
+### Shine
+
+[Shine](https://www.shine.com) (formerly Shine.com) serves its job search from
+a JSON endpoint that its own frontend calls with a public client key, and that
+endpoint answers plain requests: 100 jobs a page with title, company, the
+cities the job is open in, a posted date and an experience range.
+`backend/shine.json` lists one search per role; no account or key of your own
+is needed.
+
+- `SHINE=0` skips Shine.
+- `pages` in `backend/shine.json` is pages of 100 per search: the default two
+  pages for five roles reads about 900 jobs a refresh.
+- `SHINE_API_KEY` overrides the public key the site ships, and
+  `SHINE_PAUSE_MS` (default `800`) is the gap between pages.
+- Postings whose employer is shown only as "Confidential" are skipped, since
+  they would all collect under one meaningless pin.
+
+### Hirist
+
+[Hirist](https://www.hirist.com) lists Indian tech jobs and answers its own
+search from `gladiator.hirist.com/job/search`; a plain request with a
+`version: 2` header is enough. `backend/hirist.json` lists one search per role,
+100 jobs a page, with title, employer, cities, posted date, experience range and
+a work-from-home flag. No key is needed.
+
+- `HIRIST=0` skips Hirist.
+- `pages` in `backend/hirist.json` is pages of 100 per search.
+- `HIRIST_PAUSE_MS` (default `800`) is the gap between pages.
 
 ### Jobfound
 

@@ -1,10 +1,13 @@
 // Reads every company's job board and writes the combined jobs file.
-import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
+import { readFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
+import { writeAtomic } from "./atomic.mjs";
 import { config } from "./config.mjs";
 import { SOURCES } from "./sources/index.mjs";
 import { searchLinkedIn, readDescription, GAP_MS as LINKEDIN_GAP_MS, MAX_DETAILS as LINKEDIN_MAX_DETAILS } from "./sources/linkedin.mjs";
 import { readJobfound } from "./sources/jobfound.mjs";
+import { readShine } from "./sources/shine.mjs";
+import { readHirist } from "./sources/hirist.mjs";
 import { readGoogleJobs } from "./sources/googlejobs.mjs";
 import { CITIES, matchCities, isRemote } from "./classify/cities.mjs";
 import { classifyRole, roleCatalog } from "./classify/roles.mjs";
@@ -215,6 +218,47 @@ export async function refreshJobs({ log = () => {} } = {}) {
     }
   }
 
+  // Shine (shine.com): the search API behind its own site, read with the
+  // public key the site ships. No account or key of your own is needed.
+  let shine = null;
+  if (config.shineEnabled) {
+    try {
+      shine = JSON.parse(await readFile(config.shineFile, "utf8"));
+    } catch {
+      shine = null; // no shine.json: Shine is simply not used
+    }
+  }
+  if (shine?.searches?.length) {
+    try {
+      const raw = await readShine(shine, { log });
+      for (const job of raw) addJob(job, { name: "Shine" });
+      log(`  Shine: ${raw.length} jobs`);
+    } catch (error) {
+      errors.push({ company: "Shine", error: String(error.message ?? error) });
+      log(`  Shine: failed (${error.message ?? error})`);
+    }
+  }
+
+  // Hirist (hirist.com): the search API behind its site, Indian tech jobs.
+  let hirist = null;
+  if (config.hiristEnabled) {
+    try {
+      hirist = JSON.parse(await readFile(config.hiristFile, "utf8"));
+    } catch {
+      hirist = null; // no hirist.json: Hirist is simply not used
+    }
+  }
+  if (hirist?.searches?.length) {
+    try {
+      const raw = await readHirist(hirist, { log });
+      for (const job of raw) addJob(job, { name: "Hirist" });
+      log(`  Hirist: ${raw.length} jobs`);
+    } catch (error) {
+      errors.push({ company: "Hirist", error: String(error.message ?? error) });
+      log(`  Hirist: failed (${error.message ?? error})`);
+    }
+  }
+
   // Indeed and Naukri: both refuse direct reads, so they arrive through Google
   // for Jobs when SERPAPI_KEY is set.
   if (config.metasearchEnabled) {
@@ -257,12 +301,6 @@ export async function refreshJobs({ log = () => {} } = {}) {
 }
 
 // Write a temporary file and rename it, so a reader never sees half a file.
-async function writeAtomic(file, text) {
-  const temporary = `${file}.tmp`;
-  await writeFile(temporary, text);
-  await rename(temporary, file);
-}
-
 async function writeOutput(output) {
   await mkdir(dirname(config.dataFile), { recursive: true });
   await writeAtomic(config.dataFile, JSON.stringify(output));

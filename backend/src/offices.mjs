@@ -6,7 +6,8 @@
 // only when OpenStreetMap files it as an office or building whose name matches
 // the company, within 40 km of the city. Anything else stays a miss, and the
 // map places that pin in the city area instead. Misses are retried after 60 days.
-import { readFile, writeFile, rename } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { writeAtomic } from "./atomic.mjs";
 import { config } from "./config.mjs";
 
 const ENDPOINT = "https://nominatim.openstreetmap.org/search";
@@ -35,9 +36,7 @@ export async function loadOffices() {
 
 async function saveOffices(offices) {
   const sorted = Object.fromEntries(Object.entries(offices).sort(([a], [b]) => a.localeCompare(b)));
-  const temporary = `${config.officesFile}.tmp`;
-  await writeFile(temporary, `${JSON.stringify(sorted, null, 1)}\n`);
-  await rename(temporary, config.officesFile);
+  await writeAtomic(config.officesFile, `${JSON.stringify(sorted, null, 1)}\n`);
 }
 
 function km(lat1, lng1, lat2, lng2) {

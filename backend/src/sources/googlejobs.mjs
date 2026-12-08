@@ -9,8 +9,9 @@
 // Each search costs one SerpApi credit, so results are cached in
 // backend/data/metasearch-cache.json and reused until they age out. The
 // reader only runs when SERPAPI_KEY is set.
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { writeAtomic } from "../atomic.mjs";
 
 const ENDPOINT = "https://serpapi.com/search.json";
 const PER_PAGE = 10; // Google for Jobs returns ten listings a page
@@ -257,6 +258,5 @@ async function readCache(file) {
 
 async function writeCache(file, cache) {
   await mkdir(dirname(file), { recursive: true });
-  await writeFile(`${file}.tmp`, JSON.stringify(cache));
-  await rename(`${file}.tmp`, file);
+  await writeAtomic(file, JSON.stringify(cache));
 }
