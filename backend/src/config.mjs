@@ -44,6 +44,9 @@ export const config = {
   /** Hirist searches; set HIRIST=0 to skip Hirist, which needs no key. */
   hiristFile: process.env.HIRIST_FILE ?? join(backendRoot, "hirist.json"),
   hiristEnabled: Number(process.env.HIRIST ?? 1) > 0,
+  /** Naukri searches; set NAUKRI=0 to skip Naukri, which needs no key. */
+  naukriFile: process.env.NAUKRI_FILE ?? join(backendRoot, "naukri.json"),
+  naukriEnabled: Number(process.env.NAUKRI ?? 1) > 0,
   /** Indeed and Naukri through Google for Jobs; needs SERPAPI_KEY. */
   metasearchFile: process.env.METASEARCH_FILE ?? join(backendRoot, "metasearch.json"),
   metasearchEnabled: Number(process.env.METASEARCH ?? 1) > 0 && Boolean(process.env.SERPAPI_KEY),

@@ -131,7 +131,8 @@ Ads run only on the server version, not the GitHub Pages copy.
 | Breezy          | `{board}.breezy.hr/json`                                        | `published_date`  |
 | Shine           | `shine.com/pages/bff/api/v2/search/simple-pure` (site's key)    | `posted_date`     |
 | Hirist          | `gladiator.hirist.com/job/search` (site's header)               | `createdTime`     |
-| Indeed, Naukri, Glassdoor… | Google for Jobs via SerpApi (`engine=google_jobs`)         | relative text     |
+| Naukri          | `naukri.com/jobapi/v3/search` (site's public signing key)       | `createdDate`     |
+| Indeed, Glassdoor, Foundit… | Google for Jobs via SerpApi (`engine=google_jobs`)   | relative text     |
 
 The posted date is when a job was first published, so "Today" means new today.
 
@@ -188,6 +189,27 @@ a work-from-home flag. No key is needed.
 - `pages` in `backend/hirist.json` is pages of 100 per search.
 - `HIRIST_PAUSE_MS` (default `800`) is the gap between pages.
 
+### Naukri
+
+[Naukri](https://www.naukri.com) is India's largest job board. Its search page
+calls `/jobapi/v3/search`, which answers plain requests once it is given an
+`nkparam` token. That token is a small bit of text signed with a public key
+Naukri ships to every browser — the same approach the MIT-licensed
+[JobSpy](https://github.com/speedyapply/JobSpy) project uses. Each result has
+the title, employer, posted date, the cities the job is open in, an experience
+range and a short description. No key of your own is needed.
+
+`backend/naukri.json` lists one search per role; `keyword` is the role,
+`location` is optional, and `jobAge` (days) keeps the list recent.
+
+- `NAUKRI=0` skips Naukri.
+- `pages` in `backend/naukri.json` is pages of 100 per search. The six starter
+  roles at two pages read up to about 1,200 jobs a refresh.
+- `NAUKRI_PAUSE_MS` (default `4000`) is the gap between pages. Naukri
+  rate-limits bursts, and answers a too-fast request with `406` (recaptcha).
+- `jobAge: 30` matches the map's default "Last month" view, so every job it
+  reads is one the page would show.
+
 ### Jobfound
 
 `backend/jobfound.json` reads [Jobfound](https://jobfound.org), an aggregator,
@@ -206,25 +228,26 @@ Not supported: **Workday** and **Darwinbox** refuse automated requests (HTTP
 429 and 403), and **Zoho Recruit** has no public jobs feed. Companies hiring
 only through those can't be added.
 
-### Indeed, Naukri, Glassdoor and other boards (Google for Jobs)
+### Indeed, Glassdoor and other boards (Google for Jobs)
 
-Most job boards refuse direct reads: Naukri answers its search API with
-`406 recaptcha required`, and Indeed, Glassdoor, Foundit and Instahyre answer
-server requests with `403`. (`api.indeed.com` no longer resolves; Indeed's
-Publisher API and RSS are gone.) Google for Jobs indexes all of them, so
-Pinpoint reads them through [SerpApi](https://serpapi.com) instead:
+Naukri is read directly (see above). The rest still refuse direct reads:
+Indeed, Glassdoor, Foundit and Instahyre answer server requests with `403`
+(Glassdoor's GraphQL also needs a browser-like TLS fingerprint), and
+`api.indeed.com` no longer resolves; Indeed's Publisher API and RSS are gone.
+Google for Jobs indexes all of them, so Pinpoint reads them through
+[SerpApi](https://serpapi.com) instead:
 
 1. Create a SerpApi account and copy the API key.
 2. Set `SERPAPI_KEY` on the backend and redeploy.
 3. Edit `backend/metasearch.json` — one `{ "q": …, "location": … }` per search.
 
-`publishers` picks the boards to keep: Indeed, Naukri, Glassdoor,
-ZipRecruiter, Foundit (Monster India), Instahyre, Cutshort, TimesJobs, Shine,
-Wellfound, Hirist, Internshala and Apna by default. The board each job came
-from is used as its source name; remove one from `publishers` to drop it, or
-add another (LinkedIn, Monster, Dice, Bayt, BeBee, SimplyHired) if it shows up
-in Google's results for your searches. LinkedIn is left out because it has its
-own reader.
+`publishers` picks the boards to keep: Indeed, Glassdoor, ZipRecruiter,
+Foundit (Monster India), Instahyre, Cutshort, TimesJobs, Shine, Wellfound,
+Hirist, Internshala and Apna by default. The board each job came from is used
+as its source name; remove one from `publishers` to drop it, or add another
+(LinkedIn, Naukri, Monster, Dice, Bayt, BeBee, SimplyHired) if it shows up in
+Google's results for your searches. LinkedIn and Naukri are left out because
+they have their own readers.
 
 The reader keeps only postings Google attributes to a listed board, so a
 company-board job Google also lists is not added twice. Posted dates come from

@@ -1,0 +1,12 @@
+{
+  "_comment": "Jobs from Naukri (naukri.com), read through the search API the site itself calls and signed with its public key. One search per role; keyword is the role, location is optional, jobAge is days (30 keeps the list inside the map's default month), pages is pages of 100. Set NAUKRI=0 to skip Naukri, or NAUKRI_PAUSE_MS to change the gap between requests (default 4000). No key is needed.",
+  "pages": 2,
+  "searches": [
+    { "keyword": "software engineer", "jobAge": 30 },
+    { "keyword": "frontend developer", "jobAge": 30 },
+    { "keyword": "data analyst", "jobAge": 30 },
+    { "keyword": "product manager", "jobAge": 30 },
+    { "keyword": "digital marketing", "jobAge": 30 },
+    { "keyword": "business development", "jobAge": 30 }
+  ]
+}

@@ -8,6 +8,7 @@ import { searchLinkedIn, readDescription, GAP_MS as LINKEDIN_GAP_MS, MAX_DETAILS
 import { readJobfound } from "./sources/jobfound.mjs";
 import { readShine } from "./sources/shine.mjs";
 import { readHirist } from "./sources/hirist.mjs";
+import { readNaukri } from "./sources/naukri.mjs";
 import { readGoogleJobs } from "./sources/googlejobs.mjs";
 import { CITIES, matchCities, isRemote } from "./classify/cities.mjs";
 import { classifyRole, roleCatalog } from "./classify/roles.mjs";
@@ -259,8 +260,29 @@ export async function refreshJobs({ log = () => {} } = {}) {
     }
   }
 
-  // Indeed and Naukri: both refuse direct reads, so they arrive through Google
-  // for Jobs when SERPAPI_KEY is set.
+  // Naukri (naukri.com): the search API behind its site, signed with the
+  // public key its own frontend uses. India's largest board.
+  let naukri = null;
+  if (config.naukriEnabled) {
+    try {
+      naukri = JSON.parse(await readFile(config.naukriFile, "utf8"));
+    } catch {
+      naukri = null; // no naukri.json: Naukri is simply not used
+    }
+  }
+  if (naukri?.searches?.length) {
+    try {
+      const raw = await readNaukri(naukri, { log });
+      for (const job of raw) addJob(job, { name: "Naukri" });
+      log(`  Naukri: ${raw.length} jobs`);
+    } catch (error) {
+      errors.push({ company: "Naukri", error: String(error.message ?? error) });
+      log(`  Naukri: failed (${error.message ?? error})`);
+    }
+  }
+
+  // Indeed (and Naukri, when the direct read is skipped) can also arrive
+  // through Google for Jobs when SERPAPI_KEY is set.
   if (config.metasearchEnabled) {
     let metasearch = null;
     try {
