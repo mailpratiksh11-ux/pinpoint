@@ -38,6 +38,13 @@ export const config = {
   /** Jobfound job list; set JOBFOUND=0 to skip it. */
   jobfoundFile: process.env.JOBFOUND_FILE ?? join(backendRoot, "jobfound.json"),
   jobfoundEnabled: Number(process.env.JOBFOUND ?? 1) > 0,
+  /** Indeed and Naukri through Google for Jobs; needs SERPAPI_KEY. */
+  metasearchFile: process.env.METASEARCH_FILE ?? join(backendRoot, "metasearch.json"),
+  metasearchEnabled: Number(process.env.METASEARCH ?? 1) > 0 && Boolean(process.env.SERPAPI_KEY),
+  serpApiKey: process.env.SERPAPI_KEY ?? "",
+  /** Successful results are reused for this long, so each search costs few credits. */
+  metasearchCacheFile: process.env.METASEARCH_CACHE_FILE ?? join(backendRoot, "data", "metasearch-cache.json"),
+  metasearchTtlHours: Number(process.env.METASEARCH_TTL_HOURS ?? 24),
   dataFile: process.env.DATA_FILE ?? join(backendRoot, "data", "jobs.json"),
   /** Small totals for the landing page, written beside the jobs file. */
   summaryFile: process.env.SUMMARY_FILE ?? join(backendRoot, "data", "summary.json"),

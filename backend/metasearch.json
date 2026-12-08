@@ -1,0 +1,13 @@
+{
+  "_comment": "Indeed and Naukri through Google for Jobs. Each query costs one SerpApi credit; results are cached for METASEARCH_TTL_HOURS (default 24) and every run needs SERPAPI_KEY. Add one query per role or city you want covered; pages is Google pages of 10, and publishers keeps only those boards. Set METASEARCH=0 to skip it.",
+  "gl": "in",
+  "hl": "en",
+  "pages": 1,
+  "publishers": ["indeed", "naukri"],
+  "queries": [
+    { "q": "software engineer", "location": "Bengaluru" },
+    { "q": "software engineer", "location": "Hyderabad" },
+    { "q": "data analyst", "location": "Pune" },
+    { "q": "product manager", "location": "Mumbai" }
+  ]
+}

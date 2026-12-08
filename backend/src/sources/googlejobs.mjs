@@ -1,0 +1,194 @@
+// Indeed and Naukri, read through Google for Jobs.
+//
+// Neither board can be read directly: Naukri answers its search API with
+// "406 recaptcha required" and Indeed refuses server requests with 403 on
+// every path, including its retired RSS and Publisher API. Google for Jobs
+// indexes both, and SerpApi serves that index as JSON, so this reader asks
+// SerpApi for each search and keeps the postings Google attributes to Indeed
+// or Naukri.
+//
+// Each search costs one SerpApi credit, so results are cached in
+// backend/data/metasearch-cache.json and reused until they age out. The
+// reader only runs when SERPAPI_KEY is set.
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+
+const ENDPOINT = "https://serpapi.com/search.json";
+const PER_PAGE = 10; // Google for Jobs returns ten listings a page
+const GAP_MS = Number(process.env.METASEARCH_PAUSE_MS ?? 1_200);
+const DEFAULT_PUBLISHERS = ["indeed", "naukri"];
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** "7 days ago", "Just posted", "30+ days ago" → an ISO date, or null. */
+export function relativeDate(phrase, now = Date.now()) {
+  if (!phrase) return null;
+  const text = String(phrase).toLowerCase();
+  if (/just posted|today|moments? ago/.test(text)) return new Date(now).toISOString();
+  const match = text.match(/(\d+)\+?\s*(minute|hour|day|week|month)s?\s*ago/);
+  if (!match) return null;
+  const unit = { minute: 60_000, hour: 3_600_000, day: 86_400_000, week: 604_800_000, month: 2_592_000_000 };
+  return new Date(now - Number(match[1]) * unit[match[2]]).toISOString();
+}
+
+/** Which wanted board listed this posting: "indeed", "naukri" or null. */
+function publisherOf(job, wanted) {
+  const via = `${job.via ?? ""}`.toLowerCase();
+  const first = job.apply_options?.[0];
+  const primary = `${first?.title ?? ""} ${first?.link ?? ""}`.toLowerCase();
+  return wanted.find((name) => via.includes(name)) ?? wanted.find((name) => primary.includes(name)) ?? null;
+}
+
+/** The apply link on the board that listed it, else the first link Google offers. */
+function applyLink(job, publisher) {
+  const options = job.apply_options ?? [];
+  const onBoard = options.find((option) => `${option.link}`.toLowerCase().includes(publisher));
+  return onBoard?.link ?? options.find((option) => option.link)?.link ?? job.share_link ?? null;
+}
+
+const slug = (s) => `${s ?? ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+
+function idOf(job) {
+  const raw = `${job.job_id ?? ""}`.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32);
+  return `gj-${raw || slug(`${job.title}-${job.company_name}-${job.location}`)}`;
+}
+
+/**
+ * Google for Jobs results → the shape refresh.mjs wants. Keeps only postings
+ * published by one of `publishers`, so a company-board job Google also lists
+ * is not added twice.
+ */
+export function parseGoogleJobs(data, { publishers = DEFAULT_PUBLISHERS, now = Date.now() } = {}) {
+  const wanted = publishers.map((name) => name.toLowerCase());
+  const jobs = [];
+  const seen = new Set();
+  for (const job of data.jobs_results ?? []) {
+    if (!job.title || !job.company_name) continue;
+    const publisher = publisherOf(job, wanted);
+    if (!publisher) continue;
+    const url = applyLink(job, publisher);
+    if (!url) continue;
+    const id = idOf(job);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const remote = job.detected_extensions?.work_from_home === true || /\bremote\b/i.test(job.location ?? "");
+    const postedAt =
+      relativeDate(job.detected_extensions?.posted_at, now) ??
+      relativeDate((job.extensions ?? []).find((e) => /ago|posted|today/i.test(e)), now);
+    jobs.push({
+      id,
+      title: job.title,
+      company: job.company_name,
+      url,
+      postedAt,
+      locations: [...new Set([job.location, remote ? "Remote" : null].filter(Boolean))],
+      department: null,
+      workMode: remote ? "remote" : null,
+      description: job.description ?? "",
+      source: publisher === "naukri" ? "Naukri" : "Indeed",
+    });
+  }
+  return jobs;
+}
+
+/**
+ * Runs every search in backend/metasearch.json, one at a time. Results are
+ * cached for `ttlHours` so an hourly refresh does not spend a credit each
+ * time; pass 0 to always ask SerpApi.
+ */
+export async function readGoogleJobs(
+  { queries = [], gl = "in", hl = "en", pages = 1, publishers = DEFAULT_PUBLISHERS },
+  { key, cacheFile, ttlHours = 24, log = () => {} } = {},
+) {
+  if (!key) throw new Error("SERPAPI_KEY is not set");
+  const wanted = queries.filter((search) => search?.q);
+  if (!wanted.length) return [];
+  const cache = cacheFile ? await readCache(cacheFile) : {};
+  const now = Date.now();
+  const ttlMs = Math.max(0, ttlHours) * 3_600_000;
+  const jobs = [];
+  const seen = new Set();
+  let credits = 0;
+  let cacheChanged = false;
+  let errors = 0;
+
+  for (const search of wanted) {
+    const cacheKey = [search.q, search.location, gl, hl].filter(Boolean).join("|");
+    const cached = cache[cacheKey];
+    const fresh = cached && ttlMs && Date.now() - Date.parse(cached.fetchedAt) < ttlMs;
+    let results;
+    if (fresh && cached.results?.length) {
+      results = cached.results;
+      log(`  Google for Jobs "${search.q}": ${results.length} cached results`);
+    } else {
+      results = [];
+      try {
+        for (let page = 0; page < Math.min(pages, 10); page++) {
+          if (credits) await sleep(GAP_MS);
+          const data = await getSerpApi({
+            engine: "google_jobs",
+            q: search.location ? `${search.q} in ${search.location}` : search.q,
+            gl,
+            hl,
+            start: String(page * PER_PAGE),
+            api_key: key,
+          });
+          credits++;
+          const list = data.jobs_results ?? [];
+          results.push(...list);
+          if (list.length < PER_PAGE) break;
+        }
+      } catch (error) {
+        errors++;
+        log(`  Google for Jobs "${search.q}": failed (${error.message ?? error})`);
+        if (cached?.results?.length) {
+          results = cached.results;
+          log(`  Google for Jobs "${search.q}": using ${results.length} cached results`);
+        }
+      }
+      if (results.length) {
+        cache[cacheKey] = { fetchedAt: new Date(now).toISOString(), results };
+        cacheChanged = true;
+      }
+    }
+
+    for (const job of parseGoogleJobs({ jobs_results: results }, { publishers, now })) {
+      if (seen.has(job.id)) continue;
+      seen.add(job.id);
+      jobs.push(job);
+    }
+  }
+
+  if (cacheChanged && cacheFile) await writeCache(cacheFile, cache);
+  if (!jobs.length && errors === wanted.length) throw new Error("every Google for Jobs search failed");
+  log(`  Google for Jobs: ${jobs.length} Indeed/Naukri jobs (${credits} searches)`);
+  return jobs;
+}
+
+async function getSerpApi(params) {
+  const response = await fetch(`${ENDPOINT}?${new URLSearchParams(params)}`, {
+    headers: { accept: "application/json", "user-agent": "pinpoint-job-map/0.4" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) {
+    const body = await response.text().catch(() => "");
+    throw new Error(`HTTP ${response.status} from SerpApi${body ? `: ${body.slice(0, 120)}` : ""}`);
+  }
+  const data = await response.json();
+  if (data.error) throw new Error(`SerpApi: ${data.error}`);
+  return data;
+}
+
+async function readCache(file) {
+  try {
+    return JSON.parse(await readFile(file, "utf8"));
+  } catch {
+    return {}; // no cache yet
+  }
+}
+
+async function writeCache(file, cache) {
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(`${file}.tmp`, JSON.stringify(cache));
+  await rename(`${file}.tmp`, file);
+}

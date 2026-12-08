@@ -5,6 +5,7 @@ import { config } from "./config.mjs";
 import { SOURCES } from "./sources/index.mjs";
 import { searchLinkedIn, readDescription, GAP_MS as LINKEDIN_GAP_MS, MAX_DETAILS as LINKEDIN_MAX_DETAILS } from "./sources/linkedin.mjs";
 import { readJobfound } from "./sources/jobfound.mjs";
+import { readGoogleJobs } from "./sources/googlejobs.mjs";
 import { CITIES, matchCities, isRemote } from "./classify/cities.mjs";
 import { classifyRole, roleCatalog } from "./classify/roles.mjs";
 import { classifyExperience } from "./classify/experience.mjs";
@@ -211,6 +212,31 @@ export async function refreshJobs({ log = () => {} } = {}) {
     } catch (error) {
       errors.push({ company: "Jobfound", error: String(error.message ?? error) });
       log(`  Jobfound: failed (${error.message ?? error})`);
+    }
+  }
+
+  // Indeed and Naukri: both refuse direct reads, so they arrive through Google
+  // for Jobs when SERPAPI_KEY is set.
+  if (config.metasearchEnabled) {
+    let metasearch = null;
+    try {
+      metasearch = JSON.parse(await readFile(config.metasearchFile, "utf8"));
+    } catch {
+      metasearch = null; // no metasearch.json: nothing to search
+    }
+    if (metasearch?.queries?.length) {
+      try {
+        const raw = await readGoogleJobs(metasearch, {
+          key: config.serpApiKey,
+          cacheFile: config.metasearchCacheFile,
+          ttlHours: config.metasearchTtlHours,
+          log,
+        });
+        for (const job of raw) addJob(job, { name: job.source ?? "Google for Jobs" });
+      } catch (error) {
+        errors.push({ company: "Indeed/Naukri (Google for Jobs)", error: String(error.message ?? error) });
+        log(`  Google for Jobs: failed (${error.message ?? error})`);
+      }
     }
   }
 
