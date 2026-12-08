@@ -39,9 +39,17 @@
   "miss": true,
   "checkedAt": "2026-12-06T17:29:48.217Z"
  },
+ "accenture-in-india|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:49.919Z"
+ },
  "acron-aviation|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T11:01:22.398Z"
+ },
+ "acuiti-labs|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:44.332Z"
  },
  "agoda|chicago": {
   "miss": true,
@@ -415,6 +423,30 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:07:27.198Z"
  },
+ "amazon-music|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:42.363Z"
+ },
+ "amazon-web-services-aws|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:31.060Z"
+ },
+ "amazon|bengaluru": {
+  "lat": 12.9799,
+  "lng": 77.69542,
+  "label": "Amazon",
+  "checkedAt": "2026-12-08T02:52:20.750Z"
+ },
+ "amazon|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:29.715Z"
+ },
+ "amazon|gurugram": {
+  "lat": 28.50304,
+  "lng": 77.09472,
+  "label": "DEL24 Amazon (ADCI)",
+  "checkedAt": "2026-12-08T02:52:24.272Z"
+ },
  "anaplan|atlanta": {
   "miss": true,
   "checkedAt": "2026-12-06T10:57:28.160Z"
@@ -585,6 +617,14 @@
   "miss": true,
   "checkedAt": "2026-12-07T16:44:01.577Z"
  },
+ "apna-advantage|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:53:09.080Z"
+ },
+ "appian|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:59.266Z"
+ },
  "arcesium|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:05:49.027Z"
@@ -614,6 +654,10 @@
  "arcesium|stockholm": {
   "miss": true,
   "checkedAt": "2026-12-07T13:05:47.507Z"
+ },
+ "arctic-wolf|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:02.872Z"
  },
  "articore-group|gurugram": {
   "miss": true,
@@ -687,6 +731,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:51:16.685Z"
  },
+ "avaloq|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:42.712Z"
+ },
  "axelera-ai|amsterdam": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:09.440Z"
@@ -715,6 +763,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:03:03.342Z"
  },
+ "axelera-ai|munich": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:17.827Z"
+ },
  "axelera-ai|paris": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:14.852Z"
@@ -730,6 +782,20 @@
  "axelera-ai|zurich": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:16.309Z"
+ },
+ "bidgely|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:07.649Z"
+ },
+ "birlasoft|pune": {
+  "lat": 18.59271,
+  "lng": 73.73575,
+  "label": "Birlasoft SDB2",
+  "checkedAt": "2026-12-08T02:52:32.578Z"
+ },
+ "blackbaud-india|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:56.117Z"
  },
  "blast|berlin": {
   "miss": true,
@@ -907,6 +973,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:01:52.661Z"
  },
+ "cashflo|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:18.631Z"
+ },
  "certifyos|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:59:28.764Z"
@@ -922,6 +992,10 @@
  "certifyos|pune": {
   "miss": true,
   "checkedAt": "2026-12-06T10:59:30.633Z"
+ },
+ "chargebee|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:22.262Z"
  },
  "ciroos|bengaluru": {
   "miss": true,
@@ -1101,6 +1175,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:04:57.401Z"
  },
+ "coinbase|berlin": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:06.373Z"
+ },
  "coinbase|dublin": {
   "miss": true,
   "checkedAt": "2026-12-06T10:45:57.877Z"
@@ -1168,6 +1246,14 @@
  "colliers|tokyo": {
   "miss": true,
   "checkedAt": "2026-12-07T13:04:50.817Z"
+ },
+ "colliers|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:03.416Z"
+ },
+ "colliers|vijayawada": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:04.749Z"
  },
  "collinear-ai|bengaluru": {
   "miss": true,
@@ -1381,6 +1467,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:50:51.182Z"
  },
+ "credhive|delhi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:51.299Z"
+ },
  "crewai|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T16:46:10.581Z"
@@ -1404,6 +1494,10 @@
  "crux|chennai": {
   "miss": true,
   "checkedAt": "2026-12-07T13:09:10.556Z"
+ },
+ "crux|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:24.459Z"
  },
  "cynlr|bengaluru": {
   "miss": true,
@@ -1675,6 +1769,18 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:44:06.195Z"
  },
+ "dbs-bank|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:56.717Z"
+ },
+ "delhivery|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:13.774Z"
+ },
+ "deliveroo|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T03:03:11.017Z"
+ },
  "delivery-hero|barcelona": {
   "miss": true,
   "checkedAt": "2026-12-07T13:04:28.651Z"
@@ -1737,6 +1843,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T16:45:37.610Z"
  },
+ "dfarm-india|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:51.455Z"
+ },
  "diagrid|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T11:01:41.957Z"
@@ -1797,6 +1907,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:05:30.637Z"
  },
+ "dozee|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:09.194Z"
+ },
  "dozee|delhi": {
   "miss": true,
   "checkedAt": "2026-12-07T13:05:28.833Z"
@@ -1817,9 +1931,17 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:05:39.684Z"
  },
+ "dozee|lucknow": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:12.266Z"
+ },
  "dozee|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-07T13:05:37.694Z"
+ },
+ "dozee|vijayawada": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:10.863Z"
  },
  "dropbox|sanfrancisco": {
   "lat": 37.76574,
@@ -1854,6 +1976,10 @@
   "lng": -121.96134,
   "label": "Druva",
   "checkedAt": "2026-12-06T10:41:36.680Z"
+ },
+ "eiris|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:17.059Z"
  },
  "elastic|austin": {
   "miss": true,
@@ -1935,6 +2061,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T16:46:17.163Z"
  },
+ "elsevier|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:04.922Z"
+ },
  "emergent-labs|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:57:31.489Z"
@@ -1997,6 +2127,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:59:26.021Z"
  },
+ "energasia|delhi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:40.918Z"
+ },
  "energytec-ai|hyderabad": {
   "miss": true,
   "checkedAt": "2026-12-07T16:44:14.939Z"
@@ -2012,6 +2146,10 @@
  "enterpret|sanfrancisco": {
   "miss": true,
   "checkedAt": "2026-12-07T13:09:28.425Z"
+ },
+ "epam-systems|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:46.569Z"
  },
  "eurofins|ahmedabad": {
   "miss": true,
@@ -2041,6 +2179,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:02:07.985Z"
  },
+ "eurofins|chandigarh": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:21.113Z"
+ },
  "eurofins|chennai": {
   "miss": true,
   "checkedAt": "2026-12-07T13:02:52.115Z"
@@ -2049,6 +2191,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:02:20.381Z"
  },
+ "eurofins|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:13.559Z"
+ },
  "eurofins|delhi": {
   "miss": true,
   "checkedAt": "2026-12-07T13:02:44.492Z"
@@ -2056,6 +2202,10 @@
  "eurofins|dublin": {
   "miss": true,
   "checkedAt": "2026-12-07T13:02:12.769Z"
+ },
+ "eurofins|faridabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:15.183Z"
  },
  "eurofins|gurugram": {
   "miss": true,
@@ -2088,6 +2238,10 @@
  "eurofins|losangeles": {
   "miss": true,
   "checkedAt": "2026-12-07T13:02:24.996Z"
+ },
+ "eurofins|ludhiana": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:18.148Z"
  },
  "eurofins|madrid": {
   "lat": 40.43694,
@@ -2171,6 +2325,14 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:02:31.644Z"
  },
+ "eurofins|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:19.474Z"
+ },
+ "eurofins|tiruppur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:16.815Z"
+ },
  "eurofins|tokyo": {
   "miss": true,
   "checkedAt": "2026-12-07T13:02:47.630Z"
@@ -2209,6 +2371,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T17:30:07.052Z"
  },
+ "factset|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:45.230Z"
+ },
  "falkonry|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-06T15:17:03.690Z"
@@ -2216,6 +2382,10 @@
  "fampay|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:51:09.481Z"
+ },
+ "fareportal|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:54.703Z"
  },
  "fe-fundinfo|chennai": {
   "miss": true,
@@ -2441,6 +2611,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T17:28:28.819Z"
  },
+ "goodscore|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:53:07.066Z"
+ },
  "grab|bengaluru": {
   "lat": 12.93135,
   "lng": 77.6912,
@@ -2456,6 +2630,10 @@
   "lng": 103.853,
   "label": "Grab",
   "checkedAt": "2026-12-07T13:02:01.233Z"
+ },
+ "grapes-worldwide|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:53:00.752Z"
  },
  "groww|bengaluru": {
   "miss": true,
@@ -2522,6 +2700,12 @@
  "hackerrank|washingtondc": {
   "miss": true,
   "checkedAt": "2026-12-06T10:58:17.758Z"
+ },
+ "harman-india|bengaluru": {
+  "lat": 12.95333,
+  "lng": 77.69781,
+  "label": "Harman India",
+  "checkedAt": "2026-12-08T02:53:03.994Z"
  },
  "harvey|bengaluru": {
   "miss": true,
@@ -2635,6 +2819,22 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:41:57.704Z"
  },
+ "hitachi-solutions-india-pvt-ltd|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:27.547Z"
+ },
+ "home-credit-india|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:32.438Z"
+ },
+ "honeywell-aerospace|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:53:05.677Z"
+ },
+ "honhr|kolkata": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:28.928Z"
+ },
  "hyde|london": {
   "miss": true,
   "checkedAt": "2026-12-07T16:45:32.130Z"
@@ -2646,6 +2846,14 @@
  "hyde|newyork": {
   "miss": true,
   "checkedAt": "2026-12-07T16:45:30.019Z"
+ },
+ "idfc-first-bank|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:36.438Z"
+ },
+ "indmoney|gurugram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:01.208Z"
  },
  "inmobi|bengaluru": {
   "lat": 12.93518,
@@ -2660,6 +2868,10 @@
  "inmobi|losangeles": {
   "miss": true,
   "checkedAt": "2026-12-06T10:41:53.720Z"
+ },
+ "inmobi|lucknow": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:13:14.706Z"
  },
  "inmobi|mumbai": {
   "miss": true,
@@ -2749,6 +2961,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:00:29.111Z"
  },
+ "jpmorganchase|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:26.208Z"
+ },
  "jumpcloud|atlanta": {
   "miss": true,
   "checkedAt": "2026-12-06T15:17:32.543Z"
@@ -2804,6 +3020,10 @@
  "kaigentic|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:09:49.285Z"
+ },
+ "kanini|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:30.346Z"
  },
  "karat|bengaluru": {
   "miss": true,
@@ -2933,6 +3153,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:01:20.734Z"
  },
+ "larsen-toubro|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:25.717Z"
+ },
  "lendingkart|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:01:54.028Z"
@@ -2977,6 +3201,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:02:43.778Z"
  },
+ "light-wonder|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T03:03:07.277Z"
+ },
  "linear|london": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:18.245Z"
@@ -2984,6 +3212,10 @@
  "linear|singapore": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:19.611Z"
+ },
+ "lion-and-child|mumbai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:59.420Z"
  },
  "liveramp|hyderabad": {
   "miss": true,
@@ -3131,6 +3363,20 @@
   "miss": true,
   "checkedAt": "2026-12-07T16:45:57.327Z"
  },
+ "mastercard|pune": {
+  "lat": 18.54998,
+  "lng": 73.89454,
+  "label": "Mastercard",
+  "checkedAt": "2026-12-08T02:51:37.679Z"
+ },
+ "maxiq|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T03:03:08.930Z"
+ },
+ "meesho|agra": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:18:54.746Z"
+ },
  "meesho|ahmedabad": {
   "miss": true,
   "checkedAt": "2026-12-06T10:51:01.204Z"
@@ -3157,6 +3403,14 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:51:02.626Z"
  },
+ "meesho|ranchi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:13:17.949Z"
+ },
+ "meesho|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:13:16.312Z"
+ },
  "meraki-labs|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T11:01:23.733Z"
@@ -3168,6 +3422,10 @@
  "mercari-india|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:03:06.197Z"
+ },
+ "meritto|delhi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:55.336Z"
  },
  "mindtickle|bengaluru": {
   "miss": true,
@@ -3407,6 +3665,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:42:52.993Z"
  },
+ "nava|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:10.548Z"
+ },
  "navig8|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-07T16:46:44.072Z"
@@ -3414,6 +3676,10 @@
  "navig8|tokyo": {
   "miss": true,
   "checkedAt": "2026-12-07T16:46:45.404Z"
+ },
+ "ncr-voyix|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:43.787Z"
  },
  "netgear|bengaluru": {
   "miss": true,
@@ -3617,9 +3883,17 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:01:56.164Z"
  },
+ "nexaintel-consulting|noida": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:53.069Z"
+ },
  "nexthire|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:19.373Z"
+ },
+ "nice|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:39.524Z"
  },
  "notion|atlanta": {
   "miss": true,
@@ -3760,6 +4034,10 @@
  "okta|washingtondc": {
   "miss": true,
   "checkedAt": "2026-12-06T10:44:29.493Z"
+ },
+ "olentra-technologies|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:58.022Z"
  },
  "openai|amsterdam": {
   "miss": true,
@@ -3931,45 +4209,131 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:54:35.459Z"
  },
+ "palo-alto-networks|bengaluru": {
+  "lat": 12.98001,
+  "lng": 77.66496,
+  "label": "Palo Alto Networks",
+  "checkedAt": "2026-12-08T02:52:06.352Z"
+ },
  "paypay-india|gurugram": {
   "miss": true,
   "checkedAt": "2026-12-06T10:59:45.628Z"
+ },
+ "paytm-payments-services|agra": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:59.252Z"
  },
  "paytm-payments-services|ahmedabad": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:05.131Z"
  },
+ "paytm-payments-services|amritsar": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:29.308Z"
+ },
  "paytm-payments-services|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:03.484Z"
+ },
+ "paytm-payments-services|bhopal": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:43.710Z"
+ },
+ "paytm-payments-services|bhubaneswar": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:54.096Z"
+ },
+ "paytm-payments-services|chandigarh": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:47.313Z"
  },
  "paytm-payments-services|chennai": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:54.451Z"
  },
+ "paytm-payments-services|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:36.354Z"
+ },
+ "paytm-payments-services|dehradun": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:27.974Z"
+ },
  "paytm-payments-services|delhi": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:10.130Z"
+ },
+ "paytm-payments-services|faridabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:15.900Z"
+ },
+ "paytm-payments-services|ghaziabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:48.931Z"
+ },
+ "paytm-payments-services|goa": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:16.473Z"
  },
  "paytm-payments-services|gurugram": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:08.489Z"
  },
+ "paytm-payments-services|guwahati": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:50.611Z"
+ },
+ "paytm-payments-services|hubballi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:11.428Z"
+ },
  "paytm-payments-services|hyderabad": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:13.479Z"
+ },
+ "paytm-payments-services|indore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:45.357Z"
  },
  "paytm-payments-services|jaipur": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:06.848Z"
  },
+ "paytm-payments-services|jammu": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:35.008Z"
+ },
+ "paytm-payments-services|jodhpur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:12.746Z"
+ },
  "paytm-payments-services|kochi": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:55.869Z"
  },
+ "paytm-payments-services|kolhapur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:19.477Z"
+ },
  "paytm-payments-services|kolkata": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:11.779Z"
+ },
+ "paytm-payments-services|lucknow": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:39.376Z"
+ },
+ "paytm-payments-services|ludhiana": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:31.326Z"
+ },
+ "paytm-payments-services|madurai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:21.142Z"
+ },
+ "paytm-payments-services|mangaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:01.151Z"
  },
  "paytm-payments-services|mohali": {
   "miss": true,
@@ -3979,13 +4343,69 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:55:01.829Z"
  },
+ "paytm-payments-services|mysuru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:02.551Z"
+ },
+ "paytm-payments-services|nagpur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:17.810Z"
+ },
+ "paytm-payments-services|nashik": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:55.744Z"
+ },
  "paytm-payments-services|noida": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:59.145Z"
  },
+ "paytm-payments-services|patna": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:42.372Z"
+ },
  "paytm-payments-services|pune": {
   "miss": true,
   "checkedAt": "2026-12-06T10:54:57.503Z"
+ },
+ "paytm-payments-services|raipur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:37.686Z"
+ },
+ "paytm-payments-services|ranchi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:57.625Z"
+ },
+ "paytm-payments-services|srinagar": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:09.254Z"
+ },
+ "paytm-payments-services|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:32.994Z"
+ },
+ "paytm-payments-services|thiruvananthapuram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:04.206Z"
+ },
+ "paytm-payments-services|tiruppur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:05.560Z"
+ },
+ "paytm-payments-services|udaipur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:52.637Z"
+ },
+ "paytm-payments-services|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:14.069Z"
+ },
+ "paytm-payments-services|vijayawada": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:07.599Z"
+ },
+ "paytm-payments-services|visakhapatnam": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:40.710Z"
  },
  "paytm|ahmedabad": {
   "miss": true,
@@ -3995,13 +4415,29 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:53:09.053Z"
  },
+ "paytm|chandigarh": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:06.963Z"
+ },
  "paytm|chennai": {
   "miss": true,
   "checkedAt": "2026-12-06T10:53:22.822Z"
  },
+ "paytm|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:03.750Z"
+ },
+ "paytm|dehradun": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:13.042Z"
+ },
  "paytm|delhi": {
   "miss": true,
   "checkedAt": "2026-12-06T10:53:24.596Z"
+ },
+ "paytm|faridabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:14.946Z"
  },
  "paytm|gurugram": {
   "miss": true,
@@ -4027,6 +4463,18 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:53:26.560Z"
  },
+ "paytm|lucknow": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:08.386Z"
+ },
+ "paytm|ludhiana": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:10.045Z"
+ },
+ "paytm|madurai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:05.296Z"
+ },
  "paytm|mohali": {
   "miss": true,
   "checkedAt": "2026-12-06T10:53:28.192Z"
@@ -4039,9 +4487,29 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:53:10.718Z"
  },
+ "paytm|patna": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:18:56.407Z"
+ },
  "paytm|pune": {
   "miss": true,
   "checkedAt": "2026-12-06T10:53:19.119Z"
+ },
+ "paytm|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:19:01.401Z"
+ },
+ "paytm|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:19:00.068Z"
+ },
+ "paytm|vijayawada": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:11.391Z"
+ },
+ "paytm|visakhapatnam": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:18:58.006Z"
  },
  "pear-vc-portfolio|bengaluru": {
   "miss": true,
@@ -4082,6 +4550,10 @@
  "pear-vc-portfolio|seattle": {
   "miss": true,
   "checkedAt": "2026-12-07T16:45:52.030Z"
+ },
+ "peoplefy|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:38.075Z"
  },
  "perplexity|austin": {
   "miss": true,
@@ -4133,9 +4605,21 @@
   "label": "PhonePe",
   "checkedAt": "2026-12-06T11:03:26.269Z"
  },
+ "phonepe|bhopal": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:28.048Z"
+ },
  "phonepe|chennai": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:41.695Z"
+ },
+ "phonepe|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:24.698Z"
+ },
+ "phonepe|dehradun": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:19.835Z"
  },
  "phonepe|delhi": {
   "miss": true,
@@ -4144,6 +4628,10 @@
  "phonepe|gurugram": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:40.244Z"
+ },
+ "phonepe|hubballi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:31.095Z"
  },
  "phonepe|hyderabad": {
   "miss": true,
@@ -4157,9 +4645,21 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:03:29.784Z"
  },
+ "phonepe|kolhapur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:29.362Z"
+ },
+ "phonepe|lucknow": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:22.890Z"
+ },
  "phonepe|mumbai": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:31.213Z"
+ },
+ "phonepe|nagpur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:21.487Z"
  },
  "phonepe|noida": {
   "miss": true,
@@ -4168,6 +4668,14 @@
  "phonepe|pune": {
   "miss": true,
   "checkedAt": "2026-12-06T11:03:34.350Z"
+ },
+ "phonepe|raipur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:26.734Z"
+ },
+ "phonepe|vijayawada": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:32.464Z"
  },
  "pinterest|chicago": {
   "miss": true,
@@ -4322,6 +4830,10 @@
  "pravah|sanfrancisco": {
   "miss": true,
   "checkedAt": "2026-12-07T16:43:31.856Z"
+ },
+ "prime-video-amazon-mgm-studios|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:08.992Z"
  },
  "prodigal|bengaluru": {
   "miss": true,
@@ -4508,6 +5020,18 @@
  "qlub|singapore": {
   "miss": true,
   "checkedAt": "2026-12-06T11:02:58.557Z"
+ },
+ "qube-cinema|chennai": {
+  "lat": 13.03318,
+  "lng": 80.26152,
+  "label": "Qube Cinema Technologies",
+  "checkedAt": "2026-12-08T02:52:12.453Z"
+ },
+ "quest-global|bengaluru": {
+  "lat": 12.93063,
+  "lng": 77.69241,
+  "label": "Quest Global",
+  "checkedAt": "2026-12-08T02:52:46.105Z"
  },
  "ramboll|atlanta": {
   "miss": true,
@@ -4783,6 +5307,10 @@
   "miss": true,
   "checkedAt": "2026-12-06T10:46:08.790Z"
  },
+ "rockwell-automation|pune": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:48.242Z"
+ },
  "rubrik|amsterdam": {
   "miss": true,
   "checkedAt": "2026-12-06T17:30:16.989Z"
@@ -4982,6 +5510,10 @@
  "sigmoid|newyork": {
   "miss": true,
   "checkedAt": "2026-12-06T10:56:16.097Z"
+ },
+ "silicon-labs|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:40.709Z"
  },
  "singlestore|hyderabad": {
   "miss": true,
@@ -5273,9 +5805,17 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:01:02.338Z"
  },
+ "sourcingxpress|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:39.375Z"
+ },
  "spotdraft|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:00:27.399Z"
+ },
+ "spreetail|delhi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:53.070Z"
  },
  "sprinto|bengaluru": {
   "miss": true,
@@ -5527,6 +6067,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:05:04.208Z"
  },
+ "sutherland|bhopal": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:07.837Z"
+ },
  "sutherland|chennai": {
   "lat": 12.9005,
   "lng": 80.0928,
@@ -5585,6 +6129,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:05:21.812Z"
  },
+ "sutherland|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:06.430Z"
+ },
  "swiggy|ahmedabad": {
   "miss": true,
   "checkedAt": "2026-12-07T04:34:28.985Z"
@@ -5595,15 +6143,31 @@
   "label": "Swiggy Mall",
   "checkedAt": "2026-12-07T04:34:30.743Z"
  },
+ "swiggy|chandigarh": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:49.919Z"
+ },
  "swiggy|chennai": {
   "miss": true,
   "checkedAt": "2026-12-07T04:34:36.880Z"
+ },
+ "swiggy|coimbatore": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:57.630Z"
  },
  "swiggy|delhi": {
   "lat": 28.64418,
   "lng": 77.17671,
   "label": "Swiggy Retail Limited",
   "checkedAt": "2026-12-07T04:34:27.298Z"
+ },
+ "swiggy|goa": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:34.080Z"
+ },
+ "swiggy|guwahati": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:51.662Z"
  },
  "swiggy|hyderabad": {
   "miss": true,
@@ -5613,9 +6177,25 @@
   "miss": true,
   "checkedAt": "2026-12-07T04:34:42.212Z"
  },
+ "swiggy|jammu": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:40.940Z"
+ },
+ "swiggy|kolhapur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:59.288Z"
+ },
  "swiggy|kolkata": {
   "miss": true,
   "checkedAt": "2026-12-07T04:34:33.694Z"
+ },
+ "swiggy|ludhiana": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:35.735Z"
+ },
+ "swiggy|mangaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:44.320Z"
  },
  "swiggy|mohali": {
   "miss": true,
@@ -5625,9 +6205,53 @@
   "miss": true,
   "checkedAt": "2026-12-07T04:34:35.430Z"
  },
+ "swiggy|nagpur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:56.239Z"
+ },
  "swiggy|pune": {
   "miss": true,
   "checkedAt": "2026-12-07T04:34:32.258Z"
+ },
+ "swiggy|ranchi": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:54.622Z"
+ },
+ "swiggy|srinagar": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:42.652Z"
+ },
+ "swiggy|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:38.722Z"
+ },
+ "swiggy|tiruppur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:53.299Z"
+ },
+ "swiggy|udaipur": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:45.827Z"
+ },
+ "swiggy|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:48.577Z"
+ },
+ "swiggy|vijayawada": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:37.080Z"
+ },
+ "swiggy|visakhapatnam": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:50:47.227Z"
+ },
+ "symphonyai|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:15.615Z"
+ },
+ "teamviewer|noida": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:53:02.607Z"
  },
  "tenstorrent|austin": {
   "miss": true,
@@ -5815,6 +6439,20 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:01:01.876Z"
  },
+ "tomtom|pune": {
+  "lat": 18.55387,
+  "lng": 73.90391,
+  "label": "TomTom",
+  "checkedAt": "2026-12-08T02:52:27.315Z"
+ },
+ "tonik|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:34.230Z"
+ },
+ "truveta|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:36.168Z"
+ },
  "turing|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T17:28:40.380Z"
@@ -5874,6 +6512,14 @@
  "twin-health|newyork": {
   "miss": true,
   "checkedAt": "2026-12-07T13:07:51.088Z"
+ },
+ "twin-health|paloalto": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:23.008Z"
+ },
+ "ubs|hyderabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:49.696Z"
  },
  "uipath|austin": {
   "miss": true,
@@ -5969,6 +6615,10 @@
   "label": "Unacademy",
   "checkedAt": "2026-12-07T13:01:47.357Z"
  },
+ "ust|thiruvananthapuram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:34.246Z"
+ },
  "vegrow|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:01:03.537Z"
@@ -6049,6 +6699,14 @@
   "miss": true,
   "checkedAt": "2026-12-06T11:03:45.243Z"
  },
+ "walgreens-india|chennai": {
+  "miss": true,
+  "checkedAt": "2026-12-08T03:03:05.168Z"
+ },
+ "walnutt|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:52:47.852Z"
+ },
  "warner-music-group|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-07T13:06:09.862Z"
@@ -6081,9 +6739,17 @@
   "miss": true,
   "checkedAt": "2026-12-06T15:16:41.148Z"
  },
+ "weekday-ai|amritsar": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:19.905Z"
+ },
  "weekday-ai|bengaluru": {
   "miss": true,
   "checkedAt": "2026-12-06T15:16:35.586Z"
+ },
+ "weekday-ai|chandigarh": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:18.489Z"
  },
  "weekday-ai|chennai": {
   "miss": true,
@@ -6097,6 +6763,14 @@
   "miss": true,
   "checkedAt": "2026-12-06T15:16:46.046Z"
  },
+ "weekday-ai|faridabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:13.544Z"
+ },
+ "weekday-ai|ghaziabad": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:11.869Z"
+ },
  "weekday-ai|gurugram": {
   "miss": true,
   "checkedAt": "2026-12-06T15:16:34.242Z"
@@ -6108,6 +6782,10 @@
  "weekday-ai|jaipur": {
   "miss": true,
   "checkedAt": "2026-12-06T15:16:44.135Z"
+ },
+ "weekday-ai|jammu": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:15.153Z"
  },
  "weekday-ai|kochi": {
   "miss": true,
@@ -6149,9 +6827,21 @@
   "miss": true,
   "checkedAt": "2026-12-06T15:16:57.747Z"
  },
+ "weekday-ai|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:23.046Z"
+ },
+ "weekday-ai|thiruvananthapuram": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:21.380Z"
+ },
  "weekday-ai|toronto": {
   "miss": true,
   "checkedAt": "2026-12-06T15:16:50.460Z"
+ },
+ "weekday-ai|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T00:34:17.052Z"
  },
  "weekday|ahmedabad": {
   "miss": true,
@@ -6192,6 +6882,14 @@
  "weekday|pune": {
   "miss": true,
   "checkedAt": "2026-12-06T10:55:27.117Z"
+ },
+ "weekday|surat": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:08.012Z"
+ },
+ "weekday|vadodara": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:49:09.648Z"
  },
  "wisdom-ai|bengaluru": {
   "miss": true,
@@ -6291,6 +6989,10 @@
   "miss": true,
   "checkedAt": "2026-12-07T13:03:13.403Z"
  },
+ "wns-global-services|nashik": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:02.074Z"
+ },
  "wns-global-services|pune": {
   "miss": true,
   "checkedAt": "2026-12-07T13:03:08.032Z"
@@ -6302,6 +7004,10 @@
  "wns-global-services|sydney": {
   "miss": true,
   "checkedAt": "2026-12-07T13:03:28.991Z"
+ },
+ "wns-global-services|visakhapatnam": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:00.678Z"
  },
  "xebia|gurugram": {
   "miss": true,
@@ -6560,5 +7266,9 @@
  "zscaler|tokyo": {
   "miss": true,
   "checkedAt": "2026-12-06T10:50:09.374Z"
+ },
+ "zyris-ai|bengaluru": {
+  "miss": true,
+  "checkedAt": "2026-12-08T02:51:57.869Z"
  }
 }
