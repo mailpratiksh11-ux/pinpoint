@@ -53,13 +53,14 @@ export function createMap(element, { onCompany, loadPin }) {
 
   const cluster = L.markerClusterGroup({
     showCoverageOnHover: false,
-    // Group tightly when zoomed out; at city zoom each company gets its own pin.
-    maxClusterRadius: (zoom) => (zoom >= 11 ? 18 : 48),
+    // Group tightly when zoomed right in; at city zoom merge overlapping
+    // clusters so the centre does not become a pile of touching bubbles.
+    maxClusterRadius: (zoom) => (zoom >= 13 ? 16 : zoom >= 11 ? 54 : 48),
     iconCreateFunction(group) {
       const children = group.getAllChildMarkers();
       const roles = children.reduce((n, m) => n + m.jobCount, 0);
       const today = children.some((m) => m.fresh === 0);
-      const size = Math.round(32 + Math.min(24, Math.log2(roles + 1) * 3));
+      const size = Math.round(28 + Math.min(22, Math.log2(roles + 1) * 2.8));
       const label = roles >= 1000 ? `${(roles / 1000).toFixed(1)}k` : roles;
       return L.divIcon({
         className: "",

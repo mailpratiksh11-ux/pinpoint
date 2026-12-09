@@ -6,26 +6,36 @@
   color-scheme: light;
   --paper: #f6f7fa;
   --surface: #ffffff;
-  --hover: #f4f5f8;
+  --surface-2: #f9fafc;
+  --hover: #f2f4f8;
   --ink: #14181f;
   --ink-soft: #5b6472;
-  --ink-faint: #8d95a3;
+  --ink-faint: #7d8695;
   --line: #e6e8ee;
   --line-strong: #d3d7e0;
   --tint: #eef0ff;
+  --selected-bg: #eef0ff;
+  --selected-ink: #3d4ee8;
   --chip: #f1f3f7;
   --chip-ink: #4d5665;
   --mode-bg: #e9f4ef;
   --mode-ink: #1f5a4c;
-  --cluster: #14181f; /* map cluster bubble */
+  --cluster: #222a36; /* map cluster bubble */
+  --cluster-ink: #f6f7fa;
+  --cluster-edge: rgba(255, 255, 255, 0.88);
+  --map-bg: #e9edf3;
+  --pin-edge: #ffffff;
+  --pin-halo: transparent;
   --fresh-0: #3d4ee8; /* posted today */
   --brand: #3d4ee8; /* logomark tile, fixed in both themes */
   --fresh-1: #7a86ee; /* this week */
   --fresh-2: #b3bbf3; /* this month */
   --fresh-3: #b8bec8; /* older */
-  --radius: 12px;
+  --radius: 10px;
+  --radius-control: 6px;
+  --radius-card: 10px;
   --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
-  --shadow-md: 0 8px 28px rgba(20, 24, 31, 0.1);
+  --shadow-md: 0 8px 24px rgba(20, 24, 31, 0.1);
   --topbar: 60px;
   font-family: "Schibsted Grotesk", system-ui, sans-serif;
   font-size: 15px;
@@ -38,27 +48,35 @@
    data-theme="dark" before the page paints only if the person chose dark. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0b0f16;
-  --surface: #121722;
-  --hover: #171d2a;
-  --ink: #f0f3f8;
-  --ink-soft: #9aa3b2;
-  --ink-faint: #6c7583;
-  --line: #222a38;
-  --line-strong: #323c4d;
-  --tint: #1c2340;
-  --chip: #1a2230;
-  --chip-ink: #aab3c2;
-  --mode-bg: #153029;
-  --mode-ink: #8fd3c0;
-  --cluster: #2b3447;
-  --fresh-0: #6b7bf2;
-  --brand: #4254f0; /* lighter than light-mode indigo so the tile holds on ink */
-  --fresh-1: #8b96f0;
-  --fresh-2: #4e5cc0;
-  --fresh-3: #515b70;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 32px rgba(0, 0, 0, 0.4);
+  --paper: #0b0e13;
+  --surface: #11151c;
+  --surface-2: #161b24;
+  --hover: #1a202a;
+  --ink: #e6e9ef;
+  --ink-soft: #9ba4b2;
+  --ink-faint: #7a8494;
+  --line: #202632;
+  --line-strong: #313a48;
+  --tint: #1a2238;
+  --selected-bg: #1a2238;
+  --selected-ink: #e6e9ef;
+  --chip: #1a202b;
+  --chip-ink: #aab3c1;
+  --mode-bg: #132a24;
+  --mode-ink: #92d5c2;
+  --cluster: #232c3a;
+  --cluster-ink: #e8ebf0;
+  --cluster-edge: rgba(255, 255, 255, 0.16);
+  --map-bg: #0d1117;
+  --pin-edge: #0b0e13;
+  --pin-halo: rgba(255, 255, 255, 0.16);
+  --fresh-0: #7181f5;
+  --brand: #4f5df0; /* lighter than light-mode indigo so the tile holds on ink */
+  --fresh-1: #5b69d8;
+  --fresh-2: #434ea4;
+  --fresh-3: #4c5565;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; }
@@ -80,7 +98,7 @@ svg { flex: none; }
 .theme-toggle {
   display: inline-grid; place-items: center;
   width: 36px; height: 36px; flex: none;
-  border: 1px solid var(--line); border-radius: 10px;
+  border: 1px solid var(--line); border-radius: var(--radius-control);
   background: var(--surface); color: var(--ink-soft);
   transition: color 120ms, border-color 120ms, background 120ms;
 }
@@ -90,17 +108,33 @@ svg { flex: none; }
 :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 
-/* Company initials badge, shared by both pages: darker tint at night. */
-:root[data-theme="dark"] .avatar {
-  background: hsl(var(--hue, 230) 24% 20%);
-  color: hsl(var(--hue, 230) 45% 78%);
+/* Company initials badge, shared by both pages. */
+
+/* Basemap: Esri's dark grey tiles are flat by default. Lift the roads and
+   boundaries away from the land, then brighten the labels layer so place names
+   stay readable. The filters live on the tile layers, not the map, so pins and
+   controls keep their own colour. */
+:root[data-theme="dark"] .leaflet-tile-pane > .leaflet-layer:nth-child(1) {
+  filter: contrast(1.45) brightness(0.8) saturate(0.85);
 }
+:root[data-theme="dark"] .leaflet-tile-pane > .leaflet-layer:nth-child(2) {
+  filter: brightness(1.35) contrast(0.95);
+}
+
+/* Leaflet chrome, themed on both pages. */
+.leaflet-container { font-family: inherit; font-size: 13px; }
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
+  color: var(--ink-faint); font-size: 10px;
+  border-radius: 0;
+}
+.leaflet-control-attribution a { color: var(--ink-soft); }
 
 /* ---------- Ads and cookie notice (only present when AdSense is on) ---------- */
 .ad-slot {
   display: grid; gap: 6px;
   padding: 12px;
-  border: 1px dashed var(--line-strong); border-radius: var(--radius);
+  border: 1px dashed var(--line-strong); border-radius: var(--radius-card);
   background: var(--surface);
 }
 .ad-label { font-size: 12px; color: var(--ink-faint); }
@@ -112,15 +146,15 @@ svg { flex: none; }
   display: flex; align-items: center; gap: 14px;
   padding: 12px 14px;
   background: var(--surface); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
   font-size: 14px;
 }
 .cookie-notice p { margin: 0; flex: 1; color: var(--ink-soft); }
 .cookie-notice a { color: var(--fresh-0); font-weight: 600; }
 .cookie-notice button {
-  flex: none; height: 36px; padding: 0 16px;
-  border: 0; border-radius: 8px;
-  background: var(--fresh-0); color: #fff; font-weight: 700;
+  flex: none; height: 34px; padding: 0 15px;
+  border: 0; border-radius: var(--radius-control);
+  background: var(--ink); color: var(--paper); font-weight: 600;
 }
-:root[data-theme="dark"] .cookie-notice button { color: #0d131f; }
+.cookie-notice button:hover { opacity: 0.88; }
