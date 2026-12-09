@@ -355,8 +355,7 @@ export async function refreshJobs({ log = () => {} } = {}) {
     }
   }
 
-  // Indeed (and Naukri, when the direct read is skipped) can also arrive
-  // through Google for Jobs when SERPAPI_KEY is set.
+  // Glassdoor can also arrive through Google for Jobs when SERPAPI_KEY is set.
   if (config.metasearchEnabled) {
     let metasearch = null;
     try {
