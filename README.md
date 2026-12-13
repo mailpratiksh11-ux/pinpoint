@@ -398,12 +398,16 @@ To pin a company at an office yourself (this wins over OpenStreetMap):
 
 ## Frontend (`frontend/src/`)
 
-- `index.html` + `landing.js`, `landing.css`: the landing page at `/`
-- `map/index.html` + `main.js`: the job map at `/map/` (filters, list, saved jobs, drawer, phone tabs)
+Both interactive pages are React (no router; Vite builds three entry HTML files).
+
+- `index.html` + `entries/landing.jsx` + `pages/LandingPage.jsx`, `landing.css`: the landing page at `/`
+- `map/index.html` + `entries/map.jsx` + `pages/MapPage.jsx`: the job map at `/map/` (filters, list, saved jobs, drawer, phone tabs)
+- `components/`: `landing/` and `map/` sections, plus shared `Brand`, `ThemeToggle` and `AdSlot`
+- `hooks/`: `useMeta`, `useFilters`, `useSearch`, `useSavedJobs`, `useMapController`, `useUpdateWatcher`, `useTheme`
 - `tokens.css`: colours, type and base rules shared by both pages; `pins.js`: pin placement shared by both maps
-- `filters.js`: date ranges, experience bands, filtering, sorting and the link format
-- `map.js`: Leaflet map, pins and clusters
-- `format.js`, `api.js`, `saved.js`, `styles.css`
+- `filters.js`: date ranges, experience bands, filter state and the link format
+- `map.js`: Leaflet map, pins and clusters; `filterLabels.js`: active-filter tags
+- `format.js`, `api.js`, `saved.js`, `links.js`, `styles.css`
 
 Saved jobs are kept in the browser only.
 

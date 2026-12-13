@@ -1,0 +1,238 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { requestRefresh, search } from "../api.js";
+import { POPUP_LIMIT } from "../map.js";
+import { DEFAULT_RANGE, toQuery } from "../filters.js";
+import { activeFilters } from "../filterLabels.js";
+import { useMeta } from "../hooks/useMeta.js";
+import { useFilters } from "../hooks/useFilters.js";
+import { useSearch } from "../hooks/useSearch.js";
+import { useSavedJobs } from "../hooks/useSavedJobs.js";
+import { useMapController } from "../hooks/useMapController.js";
+import { useUpdateWatcher } from "../hooks/useUpdateWatcher.js";
+import { useDebouncedValue } from "../hooks/useDebouncedValue.js";
+import { showCookieNotice } from "../ads.js";
+import Topbar from "../components/map/Topbar.jsx";
+import Tabs from "../components/map/Tabs.jsx";
+import FiltersPanel from "../components/map/FiltersPanel.jsx";
+import ResultsPane from "../components/map/ResultsPane.jsx";
+import MapPane from "../components/map/MapPane.jsx";
+
+const REFRESH_LABEL = "Fetch latest jobs";
+
+export default function MapPage() {
+  const { meta, error: metaError, reload } = useMeta();
+  const { filters, dispatch, hydrated } = useFilters(meta);
+  const { ids: savedIds, toggle: toggleSavedJob } = useSavedJobs();
+
+  const [view, setView] = useState("list");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [cityQuery, setCityQuery] = useState("");
+  const [openGroups, setOpenGroups] = useState(() => new Set());
+  const [query, setQuery] = useState(() => new URLSearchParams(location.search).get("q") ?? "");
+  const [refreshLabel, setRefreshLabel] = useState(REFRESH_LABEL);
+  const [refreshDisabled, setRefreshDisabled] = useState(false);
+  const [locateJob, setLocateJob] = useState(null);
+
+  const debouncedQuery = useDebouncedValue(query, 200);
+
+  // The search box writes into the filters once typing pauses.
+  useEffect(() => {
+    if (!hydrated) return;
+    const next = debouncedQuery.trim();
+    if (next !== filters.q) dispatch({ type: "patch", patch: { q: next } });
+  }, [debouncedQuery, hydrated, filters.q, dispatch]);
+
+  const citiesById = useMemo(() => new Map((meta?.cities ?? []).map((city) => [city.id, city])), [meta]);
+  const rolesById = useMemo(() => new Map((meta?.roles ?? []).map((role) => [role.id, role])), [meta]);
+  const tags = useMemo(() => activeFilters(filters, meta, rolesById, citiesById), [filters, meta, rolesById, citiesById]);
+
+  const filtersRef = useRef(filters);
+  const savedRef = useRef(savedIds);
+  filtersRef.current = filters;
+  savedRef.current = savedIds;
+
+  const onCompany = useCallback(
+    (name) => {
+      setQuery(name);
+      dispatch({ type: "patch", patch: { q: name } });
+      setView("list");
+    },
+    [dispatch],
+  );
+
+  // A pin's popup asks for that company's roles in that city, under the current filters.
+  const loadPin = useCallback(async (company, city) => {
+    const answer = await search({
+      ...toQuery(filtersRef.current, savedRef.current),
+      company,
+      pinCity: city,
+      offset: 0,
+      limit: POPUP_LIMIT,
+    });
+    return { total: answer.total, jobs: answer.jobs };
+  }, []);
+
+  const { containerRef, controller } = useMapController({ onCompany, loadPin });
+  const { pollFast } = useUpdateWatcher({ generatedAt: meta?.generatedAt, onNewVersion: reload });
+
+  const result = useSearch({ meta, filters, saved: savedIds, enabled: Boolean(meta) && hydrated });
+  const { status, runId, total, counts, jobs, pins, companies, loadMore, retry } = result;
+
+  useEffect(() => {
+    if (!meta) return;
+    controller.current?.render(pins, companies, citiesById);
+  }, [meta, runId, pins, companies, citiesById]);
+
+  // Fit after the first answer, so a shared link frames its cities.
+  const fitted = useRef(false);
+  useEffect(() => {
+    if (!runId || !meta || fitted.current) return;
+    fitted.current = true;
+    const chosen = filtersRef.current.cities.map((id) => citiesById.get(id)).filter(Boolean);
+    requestAnimationFrame(() => controller.current?.fitCities(chosen));
+  }, [runId, meta, citiesById]);
+
+  useEffect(() => {
+    document.body.dataset.view = view;
+    if (view === "map") requestAnimationFrame(() => controller.current?.resize());
+  }, [view, controller]);
+
+  useEffect(() => {
+    document.body.classList.toggle("filters-open", filtersOpen);
+    if (filtersOpen) document.querySelector("#filters button, #filters select, #filters input")?.focus();
+  }, [filtersOpen]);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === "Escape") setFiltersOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!locateJob) return;
+    const id = requestAnimationFrame(() => {
+      controller.current?.resize();
+      controller.current?.locate(locateJob, filtersRef.current.cities);
+      setLocateJob(null);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [locateJob, controller]);
+
+  const clearTag = (key) => {
+    if (key === "range") dispatch({ type: "patch", patch: { range: DEFAULT_RANGE } });
+    else if (key === "exp") dispatch({ type: "patch", patch: { exp: "any" } });
+    else if (key.startsWith("role:")) dispatch({ type: "remove", key: "roles", value: key.slice(5) });
+    else if (key.startsWith("group:")) {
+      const group = key.slice(6);
+      dispatch({ type: "roles", roles: filters.roles.filter((id) => !meta.roles.some((role) => role.id === id && role.group === group)) });
+    } else if (key.startsWith("mode:")) dispatch({ type: "remove", key: "modes", value: key.slice(5) });
+    else if (key.startsWith("city:")) dispatch({ type: "remove", key: "cities", value: key.slice(5) });
+    else if (key === "saved") dispatch({ type: "patch", patch: { savedOnly: false } });
+    else if (key === "q") {
+      setQuery("");
+      dispatch({ type: "patch", patch: { q: "" } });
+    }
+  };
+
+  const clearAll = () => {
+    setQuery("");
+    setCityQuery("");
+    dispatch({ type: "clear" });
+  };
+
+  const toggleCity = (id) => {
+    const next = filters.cities.includes(id) ? filters.cities.filter((city) => city !== id) : [...filters.cities, id];
+    dispatch({ type: "patch", patch: { cities: next } });
+    const chosen = next.map((city) => citiesById.get(city)).filter(Boolean);
+    requestAnimationFrame(() => controller.current?.fitCities(chosen));
+  };
+
+  const onRefresh = async () => {
+    setRefreshDisabled(true);
+    try {
+      const answer = await requestRefresh();
+      setRefreshLabel(answer.skipped ? "Already up to date" : "Updating in the background…");
+      if (!answer.skipped) pollFast();
+    } catch (error) {
+      setRefreshLabel("Couldn't start an update");
+    } finally {
+      setTimeout(() => {
+        setRefreshDisabled(false);
+        setRefreshLabel(REFRESH_LABEL);
+      }, 5000);
+    }
+  };
+
+  const shownError = status === "error" ? result.error : !meta && metaError ? metaError : null;
+  const shownStatus = shownError ? "error" : status;
+  const onRetry = () => {
+    if (!meta && metaError) reload().catch(() => {});
+    else retry();
+  };
+
+  return (
+    <>
+      <Topbar
+        meta={meta}
+        query={query}
+        onQuery={setQuery}
+        refreshLabel={refreshLabel}
+        refreshDisabled={refreshDisabled}
+        onRefresh={onRefresh}
+      />
+
+      <Tabs view={view} onChange={setView} />
+
+      <div className="layout">
+        <FiltersPanel
+          meta={meta}
+          filters={filters}
+          counts={counts}
+          tags={tags}
+          cityQuery={cityQuery}
+          onCityQuery={setCityQuery}
+          onToggleCity={toggleCity}
+          onToggleRole={(roles) => dispatch({ type: "roles", roles })}
+          openGroups={openGroups}
+          setOpenGroups={setOpenGroups}
+          onClearAll={clearAll}
+          onClose={() => setFiltersOpen(false)}
+          savedCount={savedIds.length}
+          dispatch={dispatch}
+        />
+
+        <div className="scrim" hidden={!filtersOpen} onClick={() => setFiltersOpen(false)} />
+
+        <ResultsPane
+          filters={filters}
+          total={total}
+          jobs={jobs}
+          status={shownStatus}
+          error={shownError}
+          tags={tags}
+          companies={companies}
+          citiesById={citiesById}
+          rolesById={rolesById}
+          savedIds={savedIds}
+          onClearTag={clearTag}
+          onClearAll={clearAll}
+          onRetry={onRetry}
+          onSort={(sort) => dispatch({ type: "patch", patch: { sort } })}
+          onLocate={(job) => {
+            setView("map");
+            setLocateJob(job);
+          }}
+          onSave={toggleSavedJob}
+          onHover={(job) => controller.current?.highlight(job, filtersRef.current.cities)}
+          onLoadMore={loadMore}
+          onOpenFilters={() => setFiltersOpen(true)}
+        />
+
+        <MapPane mapRef={containerRef} />
+      </div>
+    </>
+  );
+}

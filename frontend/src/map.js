@@ -49,7 +49,7 @@ function popupHtml(company, office, city, total, jobs) {
 export function createMap(element, { onCompany, loadPin }) {
   const map = L.map(element, { zoomControl: true, worldCopyJump: true }).setView([20.6, 78.9], 5);
 
-  addBasemap(map);
+  const stopBasemap = addBasemap(map);
 
   const cluster = L.markerClusterGroup({
     showCoverageOnHover: false,
@@ -73,12 +73,13 @@ export function createMap(element, { onCompany, loadPin }) {
 
   const markers = new Map(); // "company|city" -> marker
 
-  element.addEventListener("click", (e) => {
+  const onElementClick = (e) => {
     const button = e.target.closest("[data-company]");
     if (!button) return;
     map.closePopup();
     onCompany(button.dataset.company);
-  });
+  };
+  element.addEventListener("click", onElementClick);
 
   /**
    * Draw the pins from a search answer: [{ company, city, count, newest }],
@@ -150,5 +151,16 @@ export function createMap(element, { onCompany, loadPin }) {
     else map.flyToBounds(L.latLngBounds(list.map((c) => [c.lat, c.lng])), { padding: [48, 48], maxZoom: 10, duration: 0.8 });
   }
 
-  return { render, locate, highlight, fitCities, resize: () => map.invalidateSize() };
+  return {
+    render,
+    locate,
+    highlight,
+    fitCities,
+    resize: () => map.invalidateSize(),
+    destroy: () => {
+      element.removeEventListener("click", onElementClick);
+      stopBasemap();
+      map.remove();
+    },
+  };
 }

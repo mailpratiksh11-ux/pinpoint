@@ -1,5 +1,8 @@
 export const DAY = 86_400_000;
 
+/** Thousands separators for counts. */
+export const count = (n) => Number(n).toLocaleString();
+
 export const startOfToday = () => new Date().setHours(0, 0, 0, 0);
 
 export const postedMs = (job) => (job.postedAt ? Date.parse(job.postedAt) : NaN);
