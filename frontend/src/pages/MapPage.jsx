@@ -32,6 +32,7 @@ export default function MapPage() {
   const [refreshLabel, setRefreshLabel] = useState(REFRESH_LABEL);
   const [refreshDisabled, setRefreshDisabled] = useState(false);
   const [locateJob, setLocateJob] = useState(null);
+  const locatingRef = useRef(false);
 
   const debouncedQuery = useDebouncedValue(query, 200);
 
@@ -94,8 +95,16 @@ export default function MapPage() {
 
   useEffect(() => {
     document.body.dataset.view = view;
-    if (view === "map") requestAnimationFrame(() => controller.current?.resize());
-  }, [view, controller]);
+    if (view !== "map") return;
+    const id = requestAnimationFrame(() => {
+      controller.current?.resize();
+      if (locatingRef.current) return;
+      // On phones the map was hidden while the filters were chosen, so frame them now.
+      const chosen = filtersRef.current.cities.map((city) => citiesById.get(city)).filter(Boolean);
+      if (chosen.length) controller.current?.fitCities(chosen);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [view, controller, citiesById]);
 
   useEffect(() => {
     document.body.classList.toggle("filters-open", filtersOpen);
@@ -116,6 +125,7 @@ export default function MapPage() {
     const id = requestAnimationFrame(() => {
       controller.current?.resize();
       controller.current?.locate(locateJob, filtersRef.current.cities);
+      locatingRef.current = false;
       setLocateJob(null);
     });
     return () => cancelAnimationFrame(id);
@@ -222,6 +232,7 @@ export default function MapPage() {
           onRetry={onRetry}
           onSort={(sort) => dispatch({ type: "patch", patch: { sort } })}
           onLocate={(job) => {
+            locatingRef.current = true;
             setView("map");
             setLocateJob(job);
           }}
@@ -231,7 +242,7 @@ export default function MapPage() {
           onOpenFilters={() => setFiltersOpen(true)}
         />
 
-        <MapPane mapRef={containerRef} />
+        <MapPane mapRef={containerRef} onOpenFilters={() => setFiltersOpen(true)} filterCount={tags.length} />
       </div>
     </>
   );

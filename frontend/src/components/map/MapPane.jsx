@@ -1,7 +1,10 @@
-export default function MapPane({ mapRef }) {
+export default function MapPane({ mapRef, onOpenFilters, filterCount = 0 }) {
   return (
     <main className="map-pane">
       <div id="map" ref={mapRef} aria-label="Map of companies hiring" />
+      <button className="button map-filters" type="button" onClick={onOpenFilters}>
+        Filters {filterCount > 0 && <span className="badge">{filterCount}</span>}
+      </button>
       <div className="legend" aria-hidden="true">
         <span className="legend-title">Newest role</span>
         <span>
