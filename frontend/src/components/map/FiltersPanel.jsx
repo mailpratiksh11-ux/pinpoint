@@ -19,13 +19,21 @@ export default function FiltersPanel({
   setOpenGroups,
   onClearAll,
   onClose,
+  drawer = false,
   savedCount,
   dispatch,
 }) {
   return (
-    <aside className="filters" id="filters" aria-label="Filters">
+    <aside
+      className="filters"
+      id="filters"
+      aria-labelledby="filters-title"
+      tabIndex={-1}
+      role={drawer ? "dialog" : undefined}
+      aria-modal={drawer ? "true" : undefined}
+    >
       <div className="filters-head">
-        <h2>Filters</h2>
+        <h2 id="filters-title">Filters</h2>
         {tags.length > 0 && (
           <button className="link" id="clear" type="button" onClick={onClearAll}>
             Clear all

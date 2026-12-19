@@ -77,6 +77,7 @@ export default function HeroMap({ city }) {
     <div
       id="hero-map"
       ref={ref}
+      role="group"
       aria-label={city ? `Map of companies hiring in ${city.name}` : "Map of companies hiring"}
       onClick={onClick}
     />

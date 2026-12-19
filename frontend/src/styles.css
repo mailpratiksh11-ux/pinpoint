@@ -61,6 +61,7 @@ select {
   min-width: 18px; height: 18px; padding: 0 6px;
   border-radius: 999px; background: var(--fresh-0); color: #fff;
   font-size: 11px; font-weight: 700; display: inline-grid; place-items: center;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Top bar ---------- */
@@ -114,7 +115,7 @@ select {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--fresh-0) 20%, transparent);
 }
 
-.stats { margin: 0 0 0 auto; color: var(--ink-faint); font-size: 12px; white-space: nowrap; }
+.stats { margin: 0 0 0 auto; color: var(--ink-faint); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .stats strong { color: var(--ink-soft); font-weight: 600; }
 
 #refresh { color: var(--ink-soft); border-color: transparent; background: transparent; }
@@ -256,7 +257,7 @@ select {
   border-right: 1px solid var(--line);
 }
 .results-head {
-  position: sticky; top: 0; z-index: 2;
+  position: sticky; top: 0; z-index: var(--z-sticky);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 14px 16px 11px;
   background: var(--surface);
@@ -268,7 +269,7 @@ select {
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
-.results-head .results-count { display: block; }
+.results-head .results-count { display: block; font-variant-numeric: tabular-nums; }
 .results-head .results-when { display: block; font-size: 12px; font-weight: 400; color: var(--ink-soft); letter-spacing: 0; }
 .results-tools { display: flex; gap: 6px; align-items: center; flex: none; }
 .sort select {
@@ -377,7 +378,7 @@ select {
 
 /* An empty search leaves the map bare; say why, in the middle of it. */
 .map-empty {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 600;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: var(--z-map-popup);
   display: grid; justify-items: center; gap: 10px;
   width: max-content; max-width: min(280px, calc(100% - 32px));
   padding: 16px 18px 14px;
@@ -389,7 +390,7 @@ select {
 .map-empty p { margin: 0; }
 
 .legend {
-  position: absolute; left: 14px; bottom: 16px; z-index: 500;
+  position: absolute; left: 14px; bottom: 16px; z-index: var(--z-map-overlay);
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   padding: 6px 10px;
   background: var(--surface);
@@ -465,8 +466,9 @@ select {
   .layout { grid-template-columns: minmax(360px, 430px) minmax(0, 1fr); }
   .open-filters { display: inline-flex; }
   .filters {
-    position: fixed; z-index: 1000; top: 0; bottom: 0; left: 0;
+    position: fixed; z-index: var(--z-drawer); top: 0; bottom: 0; left: 0;
     width: min(340px, 88vw);
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
     border-right: 1px solid var(--line);
     box-shadow: var(--shadow-md);
     transform: translateX(-102%);
@@ -475,10 +477,12 @@ select {
   .filters-open .filters { transform: none; visibility: visible; }
   .close-filters { display: inline-grid; }
   .show-results { display: flex; width: 100%; margin-top: 10px; position: sticky; bottom: 0; }
-  .scrim { position: fixed; inset: 0; z-index: 999; background: rgba(8, 11, 16, 0.55); }
+  .scrim { position: fixed; inset: 0; z-index: var(--z-drawer-scrim); background: rgba(8, 11, 16, 0.55); }
   .stats { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .filters { transition: transform 180ms ease-out, visibility 180ms; }
+    /* Show at once when opening; hide only after the slide-out finishes. */
+    .filters { transition: transform 180ms ease-out, visibility 0s linear 180ms; }
+    .filters-open .filters { transition: transform 180ms ease-out, visibility 0s; }
   }
 }
 
@@ -516,10 +520,10 @@ select {
   .job-side { grid-column: 2; flex-direction: row; align-items: center; }
   .map-filters {
     display: inline-flex;
-    position: absolute; top: 12px; right: 12px; z-index: 500;
+    position: absolute; top: 12px; right: 12px; z-index: var(--z-map-overlay);
     box-shadow: var(--shadow-sm);
   }
-  .legend { left: 10px; right: 10px; bottom: 30px; gap: 8px; }
+  .legend { left: 10px; right: 10px; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
   .legend-title { display: none; }
 }
 

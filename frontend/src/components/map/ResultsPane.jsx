@@ -39,6 +39,7 @@ export default function ResultsPane({
   onLoadMore,
   onOpenFilters,
   onSort,
+  filtersOpen = false,
 }) {
   const rangeInfo = {
     today: "posted today",
@@ -60,6 +61,16 @@ export default function ResultsPane({
   const heading = `${Number(total).toLocaleString()} ${total === 1 ? "job" : "jobs"}${place ? ` in ${place}` : ""}`;
 
   const showSkeleton = status === "loading" && !jobs.length;
+  const statusText =
+    status === "loading"
+      ? "Loading jobs…"
+      : status === "error"
+        ? (error?.message ?? "Jobs could not be loaded.")
+        : status === "updating"
+          ? "Updating jobs…"
+          : total === 0
+            ? "No jobs found"
+            : `${total.toLocaleString()} jobs found`;
 
   const rows = [];
   jobs.forEach((job, index) => {
@@ -92,13 +103,23 @@ export default function ResultsPane({
 
   return (
     <section className={`results${status === "updating" ? " is-updating" : ""}`} aria-labelledby="results-title">
+      <p className="visually-hidden" role="status">
+        {statusText}
+      </p>
       <div className="results-head">
-        <h1 id="results-title">
+        <h1 id="results-title" tabIndex={-1}>
           <span className="results-count">{loadingFirst ? "Jobs" : heading}</span>
           {!loadingFirst && rangeInfo && <span className="results-when">{rangeInfo}</span>}
         </h1>
         <div className="results-tools">
-          <button className="button ghost open-filters" id="open-filters" type="button" onClick={onOpenFilters}>
+          <button
+            className="button ghost open-filters"
+            id="open-filters"
+            type="button"
+            aria-expanded={filtersOpen}
+            aria-controls="filters"
+            onClick={onOpenFilters}
+          >
             Filters {tags.length > 0 && <span className="badge">{tags.length}</span>}
           </button>
           <label className="sort">
@@ -131,7 +152,7 @@ export default function ResultsPane({
         </div>
       )}
 
-      <ol className="jobs" aria-live="polite">
+      <ol className="jobs">
         {showSkeleton && Array.from({ length: 6 }, (_, index) => <Skeleton key={index} />)}
 
         {status === "error" && (

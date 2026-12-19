@@ -49,8 +49,11 @@ export default function LandingPage() {
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero summary={summary} failed={failed} />
         <MapSection summary={summary} hidden={failed} />
         <AdSlot as="div" name="landing" className="wrap ad-wrap" />

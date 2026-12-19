@@ -48,7 +48,9 @@ export default function Topbar({ meta, query, onQuery, refreshLabel, refreshDisa
             <path d="M16 10a6 6 0 1 1-1.7-4.2" />
             <path d="M16 3.4v4.2h-4.2" />
           </svg>
-          <span id="refresh-label">{refreshLabel}</span>
+          <span id="refresh-label" aria-live="polite">
+            {refreshLabel}
+          </span>
         </button>
       )}
     </header>

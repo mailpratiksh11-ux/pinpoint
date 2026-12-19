@@ -33,6 +33,8 @@ export default function MapPage() {
   const [refreshDisabled, setRefreshDisabled] = useState(false);
   const [locateJob, setLocateJob] = useState(null);
   const locatingRef = useRef(false);
+  const locateFromListRef = useRef(false);
+  const openerRef = useRef(null);
 
   const debouncedQuery = useDebouncedValue(query, 200);
 
@@ -106,18 +108,70 @@ export default function MapPage() {
     return () => cancelAnimationFrame(id);
   }, [view, controller, citiesById]);
 
+  // Below 1180px the filters are a modal drawer (see styles.css).
+  const [drawer, setDrawer] = useState(() => matchMedia("(max-width: 1180px)").matches);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 1180px)");
+    const onChange = () => {
+      setDrawer(query.matches);
+      if (!query.matches) setFiltersOpen(false);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  const openFilters = () => {
+    openerRef.current = document.activeElement;
+    setFiltersOpen(true);
+  };
+
+  // Focus moves into the drawer, Tab stays inside it, and Escape or closing
+  // returns focus to the button that opened it.
   useEffect(() => {
     document.body.classList.toggle("filters-open", filtersOpen);
-    if (filtersOpen) document.querySelector("#filters button, #filters select, #filters input")?.focus();
+    if (!filtersOpen) return;
+
+    const panel = document.getElementById("filters");
+    if (!panel) return;
+    const focusable = () =>
+      [
+        ...panel.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((element) => element.getClientRects().length > 0);
+
+    panel.focus({ preventScroll: true });
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setFiltersOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = panel.contains(document.activeElement);
+      if (event.shiftKey && (!inside || document.activeElement === panel || document.activeElement === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (!inside || document.activeElement === last)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      const opener = openerRef.current;
+      openerRef.current = null;
+      if (opener?.isConnected) opener.focus();
+    };
   }, [filtersOpen]);
 
   useEffect(() => {
-    const onKey = (event) => {
-      if (event.key === "Escape") setFiltersOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
     showCookieNotice(`${import.meta.env.BASE_URL}privacy/`);
-    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
@@ -127,6 +181,11 @@ export default function MapPage() {
       controller.current?.locate(locateJob, filtersRef.current.cities);
       locatingRef.current = false;
       setLocateJob(null);
+      // The button that asked lives in the list, which phones hide in map view.
+      if (locateFromListRef.current) {
+        locateFromListRef.current = false;
+        requestAnimationFrame(() => document.getElementById("map")?.focus({ preventScroll: true }));
+      }
     });
     return () => cancelAnimationFrame(id);
   }, [locateJob, controller]);
@@ -185,6 +244,10 @@ export default function MapPage() {
 
   return (
     <>
+      <a className="skip-link" href="#results-title">
+        Skip to jobs
+      </a>
+
       <Topbar
         meta={meta}
         query={query}
@@ -210,6 +273,7 @@ export default function MapPage() {
           setOpenGroups={setOpenGroups}
           onClearAll={clearAll}
           onClose={() => setFiltersOpen(false)}
+          drawer={drawer}
           savedCount={savedIds.length}
           dispatch={dispatch}
         />
@@ -233,18 +297,21 @@ export default function MapPage() {
           onSort={(sort) => dispatch({ type: "patch", patch: { sort } })}
           onLocate={(job) => {
             locatingRef.current = true;
+            locateFromListRef.current = true;
             setView("map");
             setLocateJob(job);
           }}
           onSave={toggleSavedJob}
           onHover={(job) => controller.current?.highlight(job, filtersRef.current.cities)}
           onLoadMore={loadMore}
-          onOpenFilters={() => setFiltersOpen(true)}
+          onOpenFilters={openFilters}
+          filtersOpen={filtersOpen}
         />
 
         <MapPane
           mapRef={containerRef}
-          onOpenFilters={() => setFiltersOpen(true)}
+          onOpenFilters={openFilters}
+          filtersOpen={filtersOpen}
           filterCount={tags.length}
           empty={shownStatus === "ready" && total === 0}
           onClearAll={clearAll}
