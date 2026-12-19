@@ -242,7 +242,13 @@ export default function MapPage() {
           onOpenFilters={() => setFiltersOpen(true)}
         />
 
-        <MapPane mapRef={containerRef} onOpenFilters={() => setFiltersOpen(true)} filterCount={tags.length} />
+        <MapPane
+          mapRef={containerRef}
+          onOpenFilters={() => setFiltersOpen(true)}
+          filterCount={tags.length}
+          empty={shownStatus === "ready" && total === 0}
+          onClearAll={clearAll}
+        />
       </div>
     </>
   );

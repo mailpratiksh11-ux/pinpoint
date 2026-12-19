@@ -5,9 +5,9 @@ const KEY = "pinpoint:theme";
 
 /**
  * Run before paint, inlined into each page's <head>, so there is no flash.
- * Light is the default for everyone; dark only after the person picks it.
+ * A saved choice wins; otherwise the system setting decides.
  */
-export const inlineThemeScript = `(function(){try{var t=localStorage.getItem('${KEY}');if(t!=='dark')t='light';document.documentElement.dataset.theme=t;}catch(e){}})();`;
+export const inlineThemeScript = `(function(){try{var t=localStorage.getItem('${KEY}');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export const currentTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 

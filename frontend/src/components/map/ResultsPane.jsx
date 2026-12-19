@@ -82,9 +82,12 @@ export default function ResultsPane({
     );
   });
 
-  const emptyHint =
-    filters.savedOnly && savedIds.length === 0
-      ? "You haven't saved any jobs yet. Use the bookmark on a job to save it."
+  const query = filters.q.trim();
+  const noSaved = filters.savedOnly && savedIds.length === 0;
+  const emptyHint = noSaved
+    ? "You haven't saved any jobs yet. Use the bookmark on a job to save it."
+    : query
+      ? `No jobs match “${query}”. Try a shorter search or fewer filters.`
       : "No jobs match these filters. Try a longer date range, another experience level or fewer roles.";
 
   return (
@@ -143,11 +146,19 @@ export default function ResultsPane({
         {status !== "error" && !showSkeleton && jobs.length === 0 && (
           <li className="empty">
             <p>{emptyHint}</p>
-            {tags.length > 0 && (
+            {noSaved ? (
+              <button type="button" className="button ghost" onClick={onClearAll}>
+                Show all jobs
+              </button>
+            ) : query ? (
+              <button type="button" className="button ghost" onClick={() => onClearTag("q")}>
+                Clear search
+              </button>
+            ) : tags.length > 0 ? (
               <button type="button" className="button ghost" onClick={onClearAll}>
                 Clear all filters
               </button>
-            )}
+            ) : null}
           </li>
         )}
 

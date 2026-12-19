@@ -375,6 +375,19 @@ select {
 /* On phones the list is hidden in map view, so the filters need their own way in. */
 .map-filters { display: none; }
 
+/* An empty search leaves the map bare; say why, in the middle of it. */
+.map-empty {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 600;
+  display: grid; justify-items: center; gap: 10px;
+  width: max-content; max-width: min(280px, calc(100% - 32px));
+  padding: 16px 18px 14px;
+  text-align: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  font-size: 13px; color: var(--ink-soft);
+}
+.map-empty p { margin: 0; }
+
 .legend {
   position: absolute; left: 14px; bottom: 16px; z-index: 500;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
