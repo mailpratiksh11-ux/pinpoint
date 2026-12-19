@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 
 const page = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -7,6 +8,7 @@ const page = (path) => fileURLToPath(new URL(path, import.meta.url));
 // BASE_PATH is the folder the site is served from, e.g. /pinpoint/ on
 // GitHub Pages. VITE_API_URL and VITE_STATIC are read in src/api.js.
 export default defineConfig({
+  plugins: [react()],
   base: process.env.BASE_PATH ?? "/",
   server: {
     port: 5173,

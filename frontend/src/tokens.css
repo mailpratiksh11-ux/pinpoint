@@ -1,82 +1,129 @@
 /*
-  Pinpoint shared tokens: colours, type and base rules for the landing page and the map.
-  Indigo is spent on freshness and selection only; everything else is ink on cool paper.
+  Pinpoint design tokens — "Survey atlas".
+  Warm stone paper, pine-black ink and a single vermilion signal accent.
+  Mono labels, display grotesk, serif italic accents. Indigo is gone.
+  The same idea at night: pine-black paper, cream ink, ember accent.
 */
 :root {
   color-scheme: light;
-  --paper: #f6f7fa;
-  --surface: #ffffff;
-  --surface-2: #f9fafc;
-  --hover: #f2f4f8;
-  --ink: #14181f;
-  --ink-soft: #5b6472;
-  --ink-faint: #7d8695;
-  --line: #e6e8ee;
-  --line-strong: #d3d7e0;
-  --tint: #eef0ff;
-  --selected-bg: #eef0ff;
-  --selected-ink: #3d4ee8;
-  --chip: #f1f3f7;
-  --chip-ink: #4d5665;
-  --mode-bg: #e9f4ef;
-  --mode-ink: #1f5a4c;
-  --cluster: #222a36; /* map cluster bubble */
-  --cluster-ink: #f6f7fa;
-  --cluster-edge: rgba(255, 255, 255, 0.88);
-  --map-bg: #e9edf3;
-  --pin-edge: #ffffff;
+
+  --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --paper: #f1ede3;
+  --surface: #fbf9f3;
+  --surface-2: #f6f2e8;
+  --hover: #ebe5d7;
+  --ink: #131810;
+  --ink-soft: #4c5245;
+  --ink-faint: #666c5e;
+  --line: #dfd8c7;
+  --line-strong: #c7bea8;
+  --tint: #f9e2d6;
+  --selected-bg: #f9e2d6;
+  --selected-ink: #a9320d;
+  --chip: #ebe5d6;
+  --chip-ink: #474d40;
+  --mode-bg: #dde9d9;
+  --mode-ink: #1f5236;
+  --accent: #c23a10; /* text, links, fills — passes AA on paper and surface */
+  --accent-ink: #fff8ee; /* text on an accent fill */
+  --accent-hover: #a8320c;
+
+  --brand: #d1400f; /* logomark tile, fixed in both themes */
+  --brand-ink: #fff8ee;
+
+  --cluster: #171d14; /* map cluster bubble */
+  --cluster-ink: #f6f2e6;
+  --cluster-edge: rgba(251, 249, 243, 0.9);
+  --map-bg: #e7e1d4;
+  --pin-edge: #fbf9f3;
   --pin-halo: transparent;
-  --fresh-0: #3d4ee8; /* posted today */
-  --brand: #3d4ee8; /* logomark tile, fixed in both themes */
-  --fresh-1: #7a86ee; /* this week */
-  --fresh-2: #b3bbf3; /* this month */
-  --fresh-3: #b8bec8; /* older */
-  --radius: 10px;
-  --radius-control: 6px;
-  --radius-card: 10px;
-  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
-  --shadow-md: 0 8px 24px rgba(20, 24, 31, 0.1);
-  --topbar: 60px;
-  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  --fresh-0: #c23a10; /* posted today */
+  --fresh-1: #c97a16; /* this week */
+  --fresh-2: #e7c485; /* this month */
+  --fresh-3: #bdb9aa; /* older */
+
+  /* Pine-black chrome: topbar, filter column, dark bands, footer, map legend. */
+  --chrome: #151a12;
+  --chrome-2: #1e251b;
+  --chrome-ink: #f4f0e4;
+  --chrome-soft: #b3b8a8;
+  --chrome-faint: #868d7d;
+  --chrome-line: rgba(244, 240, 228, 0.1);
+  --chrome-line-strong: rgba(244, 240, 228, 0.22);
+  --chrome-hover: rgba(244, 240, 228, 0.07);
+  --chrome-focus: #ff8a5f;
+
+  --radius: 16px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(19, 24, 16, 0.06);
+  --shadow-md: 0 14px 34px rgba(19, 24, 16, 0.14);
+
+  /* One z-index scale. Leaflet's own controls sit at 1000 inside the
+     isolated .map-pane, so the drawer and scrim live above that pane. */
+  --z-sticky: 2;
+  --z-nav: 40;
+  --z-map-overlay: 500;
+  --z-map-popup: 600;
+  --z-drawer-scrim: 999;
+  --z-drawer: 1000;
+  --z-notice: 2000;
+  --z-skip: 2500;
+
+  --topbar: 66px;
+  font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink);
   background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* The same idea at night. Light is the default; an inline <head> script sets
-   data-theme="dark" before the page paints only if the person chose dark. */
+/* Night survey. Light follows the system unless a choice is saved; an inline
+   <head> script sets data-theme before the page paints. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0b0e13;
-  --surface: #11151c;
-  --surface-2: #161b24;
-  --hover: #1a202a;
-  --ink: #e6e9ef;
-  --ink-soft: #9ba4b2;
-  --ink-faint: #7a8494;
-  --line: #202632;
-  --line-strong: #313a48;
-  --tint: #1a2238;
-  --selected-bg: #1a2238;
-  --selected-ink: #e6e9ef;
-  --chip: #1a202b;
-  --chip-ink: #aab3c1;
-  --mode-bg: #132a24;
-  --mode-ink: #92d5c2;
-  --cluster: #232c3a;
-  --cluster-ink: #e8ebf0;
-  --cluster-edge: rgba(255, 255, 255, 0.16);
-  --map-bg: #0d1117;
-  --pin-edge: #0b0e13;
-  --pin-halo: rgba(255, 255, 255, 0.16);
-  --fresh-0: #7181f5;
-  --brand: #4f5df0; /* lighter than light-mode indigo so the tile holds on ink */
-  --fresh-1: #5b69d8;
-  --fresh-2: #434ea4;
-  --fresh-3: #4c5565;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --paper: #0b0f0b;
+  --surface: #121712;
+  --surface-2: #171d16;
+  --hover: #1c231a;
+  --ink: #f1ede0;
+  --ink-soft: #acb1a1;
+  --ink-faint: #868d7c;
+  --line: #232b20;
+  --line-strong: #394233;
+  --tint: #3b2015;
+  --selected-bg: #3b2015;
+  --selected-ink: #ffb79c;
+  --chip: #1c231a;
+  --chip-ink: #b7bcac;
+  --mode-bg: #17301f;
+  --mode-ink: #95d6a8;
+  --accent: #ff7448;
+  --accent-ink: #1a0f0a;
+  --accent-hover: #ff8a63;
+
+  --cluster: #232a21;
+  --cluster-ink: #f1ede0;
+  --cluster-edge: rgba(244, 240, 228, 0.22);
+  --map-bg: #0e120e;
+  --pin-edge: #0e120e;
+  --pin-halo: rgba(255, 255, 255, 0.14);
+  --fresh-0: #ff7448;
+  --fresh-1: #f4ad45;
+  --fresh-2: #c9a25c;
+  --fresh-3: #8b9284;
+
+  --chrome: #10150f;
+  --chrome-2: #1a2018;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 * { box-sizing: border-box; }
@@ -85,30 +132,49 @@
 body { margin: 0; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--fresh-0); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 svg { flex: none; }
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* First Tab stop on every page: jumps past the nav to the content. */
+.skip-link {
+  position: fixed; top: 10px; left: 10px; z-index: var(--z-skip);
+  display: inline-flex; align-items: center; min-height: 40px;
+  padding: 0 16px;
+  background: var(--ink); color: var(--paper);
+  border-radius: var(--radius-pill);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform: none; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
+/* Logomark: reticle tile, shared by both pages and the privacy page. */
+.brand-mark { width: 28px; height: 28px; flex: none; }
+.brand-tile { fill: var(--brand); }
+.brand-ring, .brand-ticks { fill: none; stroke: var(--brand-ink); stroke-width: 2.2; stroke-linecap: round; }
+.brand-core { fill: var(--brand-ink); }
+
 /* Theme toggle: shows the moon in light mode (click for dark) and the sun in
-   dark mode (click for light). Shared by the landing nav and the map topbar. */
+   dark mode (click for light). Landing nav, privacy nav and map topbar. */
 .theme-toggle {
   display: inline-grid; place-items: center;
-  width: 36px; height: 36px; flex: none;
-  border: 1px solid var(--line); border-radius: var(--radius-control);
+  width: 38px; height: 38px; flex: none;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
   background: var(--surface); color: var(--ink-soft);
   transition: color 120ms, border-color 120ms, background 120ms;
 }
-.theme-toggle:hover { color: var(--ink); border-color: var(--line-strong); background: var(--hover); }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); background: var(--surface); }
 .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle .i-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
-
-/* Company initials badge, shared by both pages. */
 
 /* Basemap: Esri's dark grey tiles are flat by default. Lift the roads and
    boundaries away from the land, then brighten the labels layer so place names
@@ -121,40 +187,44 @@ svg { flex: none; }
   filter: brightness(1.35) contrast(0.95);
 }
 
-/* Leaflet chrome, themed on both pages. */
-.leaflet-container { font-family: inherit; font-size: 13px; }
-.leaflet-control-attribution {
+/* Leaflet chrome, themed on both pages. Leaflet's own stylesheet loads with
+   the map chunk, after the page styles, so every override here carries one
+   extra class to win regardless of order. */
+div.leaflet-container { font-family: var(--font-body); font-size: 13px; }
+.leaflet-container .leaflet-control-attribution {
   background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
   color: var(--ink-faint); font-size: 10px;
-  border-radius: 0;
+  padding: 2px 8px;
+  border-radius: 10px 0 0 0;
 }
-.leaflet-control-attribution a { color: var(--ink-soft); }
+.leaflet-container .leaflet-control-attribution a { color: var(--ink-soft); }
 
 /* ---------- Ads and cookie notice (only present when AdSense is on) ---------- */
 .ad-slot {
   display: grid; gap: 6px;
-  padding: 12px;
+  padding: 14px;
   border: 1px dashed var(--line-strong); border-radius: var(--radius-card);
   background: var(--surface);
 }
-.ad-label { font-size: 12px; color: var(--ink-faint); }
+.ad-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
 .ad-slot ins { min-height: 90px; }
 
 .cookie-notice {
-  position: fixed; z-index: 2000; left: 16px; right: 16px; bottom: 16px;
-  max-width: 560px; margin-inline: auto;
+  position: fixed; z-index: var(--z-notice); left: 16px; right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  max-width: 580px; margin-inline: auto;
   display: flex; align-items: center; gap: 14px;
-  padding: 12px 14px;
+  padding: 12px 12px 12px 18px;
   background: var(--surface); color: var(--ink);
-  border: 1px solid var(--line); border-radius: var(--radius-card);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
   font-size: 14px;
 }
 .cookie-notice p { margin: 0; flex: 1; color: var(--ink-soft); }
-.cookie-notice a { color: var(--fresh-0); font-weight: 600; }
+.cookie-notice a { color: var(--accent); font-weight: 600; }
 .cookie-notice button {
-  flex: none; height: 34px; padding: 0 15px;
-  border: 0; border-radius: var(--radius-control);
+  flex: none; height: 44px; padding: 0 20px;
+  border: 0; border-radius: var(--radius-pill);
   background: var(--ink); color: var(--paper); font-weight: 600;
 }
-.cookie-notice button:hover { opacity: 0.88; }
+.cookie-notice button:hover { background: var(--accent); color: var(--accent-ink); }
