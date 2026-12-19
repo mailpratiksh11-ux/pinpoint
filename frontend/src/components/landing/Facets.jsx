@@ -5,7 +5,7 @@ const MODES = ["On-site", "Hybrid", "Remote"];
 
 export default function Facets() {
   return (
-    <section className="band" id="filters">
+    <section className="band band-dark" id="filters">
       <div className="wrap section-grid">
         <div className="section-head">
           <p className="eyebrow">02 / Filters</p>

@@ -19,7 +19,7 @@ export default function HeroMap({ city }) {
 
     const styles = getComputedStyle(document.documentElement);
     const colors = [0, 1, 2, 3].map((step) => styles.getPropertyValue(`--fresh-${step}`).trim());
-    const opacities = [0.85, 0.7, 0.55, 0.45];
+    const opacities = [0.95, 0.9, 0.85, 0.7];
 
     const map = L.map(node, {
       zoomControl: false,
@@ -42,7 +42,7 @@ export default function HeroMap({ city }) {
     const pins = [...city.pins].sort((a, b) => (b.newest ?? "").localeCompare(a.newest ?? ""));
     pins.forEach((pin) => {
       const fresh = freshness(Date.parse(pin.newest));
-      const radius = 1.6 + Math.min(3, Math.log2(pin.jobs + 1) * 0.7);
+      const radius = 1.8 + Math.min(3, Math.log2(pin.jobs + 1) * 0.7);
       L.circleMarker(pinPosition(pin.company, city, pin.office), {
         radius,
         fillColor: colors[fresh],

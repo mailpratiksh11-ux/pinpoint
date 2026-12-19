@@ -30,45 +30,18 @@ export default function Hero({ summary, failed }) {
         Live job map, updated hourly
       </p>
 
-      <div className="hero-head">
-        <h1>
-          Jobs near you,
-          <br />
-          pinned to the map.
-        </h1>
+      <h1>
+        Jobs near you,
+        <br />
+        <em className="hero-em">pinned</em> to the map.
+      </h1>
 
-        <div className="hero-side">
+      <div className="hero-row">
+        <div className="hero-intro">
           <p className="lede">
             See who's hiring near you, how fresh each opening is and the experience it asks for. Every job links to the
             company's own page.
           </p>
-
-          <form className="search" id="search" role="search" action="map/" onSubmit={onSubmit}>
-            <label className="field grow">
-              <span className="visually-hidden">Job title or company</span>
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <circle cx="8.5" cy="8.5" r="5.5" />
-                <path d="m13 13 4 4" />
-              </svg>
-              <input name="q" type="search" placeholder="Job title or company" autoComplete="off" />
-            </label>
-            <div className="search-row">
-              <label className="field city-field">
-                <span className="visually-hidden">City</span>
-                <select name="city" id="city">
-                  <option value="">All cities</option>
-                  {cities.map((city) => (
-                    <option key={city.id} value={city.id}>
-                      {`${city.name} (${count(city.jobs)})`}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button className="cta" type="submit">
-                Find jobs
-              </button>
-            </div>
-          </form>
 
           <p className="try">
             <span>Try</span>
@@ -78,6 +51,34 @@ export default function Hero({ summary, failed }) {
             <a href="map/?city=bengaluru&mode=hybrid">Hybrid in Bengaluru</a>
           </p>
         </div>
+
+        <form className="search" id="search" role="search" action="map/" onSubmit={onSubmit}>
+          <label className="field grow">
+            <span className="visually-hidden">Job title or company</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="m13 13 4 4" />
+            </svg>
+            <input name="q" type="search" placeholder="Job title or company" autoComplete="off" />
+          </label>
+          <label className="field city-field">
+            <span className="visually-hidden">City</span>
+            <select name="city" id="city">
+              <option value="">All cities</option>
+              {cities.map((city) => (
+                <option key={city.id} value={city.id}>
+                  {`${city.name} (${count(city.jobs)})`}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className="cta" type="submit">
+            Find jobs
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.5 8h10M8.5 4l4 4-4 4" />
+            </svg>
+          </button>
+        </form>
       </div>
 
       <div className="stats" id="live" aria-live="polite">

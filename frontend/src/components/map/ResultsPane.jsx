@@ -3,6 +3,18 @@ import { adsEnabled } from "../../ads.js";
 import { PAGE_SIZE } from "../../filters.js";
 import JobCard from "./JobCard.jsx";
 
+function EmptyMark() {
+  return (
+    <span className="empty-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="6" />
+        <path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4" />
+        <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+  );
+}
+
 function Skeleton() {
   return (
     <li className="job skeleton" aria-hidden="true">
@@ -157,6 +169,7 @@ export default function ResultsPane({
 
         {status === "error" && (
           <li className="empty">
+            <EmptyMark />
             <p>{error?.message ?? "Jobs could not be loaded."}</p>
             <button type="button" className="button ghost" onClick={onRetry}>
               Try again
@@ -166,6 +179,7 @@ export default function ResultsPane({
 
         {status !== "error" && !showSkeleton && jobs.length === 0 && (
           <li className="empty">
+            <EmptyMark />
             <p>{emptyHint}</p>
             {noSaved ? (
               <button type="button" className="button ghost" onClick={onClearAll}>
