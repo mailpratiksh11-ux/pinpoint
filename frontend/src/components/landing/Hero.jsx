@@ -52,20 +52,22 @@ export default function Hero({ summary, failed }) {
               </svg>
               <input name="q" type="search" placeholder="Job title or company" autoComplete="off" />
             </label>
-            <label className="field city-field">
-              <span className="visually-hidden">City</span>
-              <select name="city" id="city">
-                <option value="">All cities</option>
-                {cities.map((city) => (
-                  <option key={city.id} value={city.id}>
-                    {`${city.name} (${count(city.jobs)})`}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button className="cta" type="submit">
-              Find jobs
-            </button>
+            <div className="search-row">
+              <label className="field city-field">
+                <span className="visually-hidden">City</span>
+                <select name="city" id="city">
+                  <option value="">All cities</option>
+                  {cities.map((city) => (
+                    <option key={city.id} value={city.id}>
+                      {`${city.name} (${count(city.jobs)})`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button className="cta" type="submit">
+                Find jobs
+              </button>
+            </div>
           </form>
 
           <p className="try">
