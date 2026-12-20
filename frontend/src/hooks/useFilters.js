@@ -17,7 +17,7 @@ function reducer(state, action) {
     case "remove":
       return { ...state, [action.key]: state[action.key].filter((entry) => entry !== action.value) };
     case "clear":
-      return { ...state, range: DEFAULT_RANGE, exp: "any", roles: [], modes: [], cities: [], savedOnly: false, q: "" };
+      return { ...state, range: DEFAULT_RANGE, exp: [], roles: [], modes: [], cities: [], savedOnly: false, q: "" };
     default:
       return state;
   }

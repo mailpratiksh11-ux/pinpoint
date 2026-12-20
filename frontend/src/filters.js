@@ -11,7 +11,7 @@ export { DEFAULT_RANGE, EXPERIENCE, PAGE_SIZE, RANGES, WORK_MODES } from "../../
 export function createState() {
   return {
     range: DEFAULT_RANGE,
-    exp: "any",
+    exp: [],
     modes: [],
     roles: [],
     cities: [],
@@ -45,7 +45,9 @@ const add = (list, value) => {
 export function readUrl(state, meta) {
   const p = new URLSearchParams(location.search);
   if (RANGES.some((r) => r.id === p.get("range"))) state.range = p.get("range");
-  if (EXPERIENCE.some((b) => b.id === p.get("exp"))) state.exp = p.get("exp");
+  for (const e of (p.get("exp") ?? "").split(",")) {
+    if (e !== "any" && EXPERIENCE.some((b) => b.id === e)) add(state.exp, e);
+  }
   // A role can be a family ("eng_backend") or a whole group ("engineering").
   for (const r of (p.get("role") ?? "").split(",")) {
     if (meta.roles.some((x) => x.id === r)) add(state.roles, r);
@@ -64,7 +66,7 @@ export function readUrl(state, meta) {
 export function writeUrl(state) {
   const p = new URLSearchParams();
   if (state.range !== DEFAULT_RANGE) p.set("range", state.range);
-  if (state.exp !== "any") p.set("exp", state.exp);
+  if (state.exp.length) p.set("exp", state.exp.join(","));
   if (state.roles.length) p.set("role", state.roles.join(","));
   if (state.modes.length) p.set("mode", state.modes.join(","));
   if (state.cities.length) p.set("city", state.cities.join(","));

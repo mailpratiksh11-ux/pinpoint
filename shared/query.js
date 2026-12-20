@@ -85,9 +85,10 @@ export function normalizeQuery(q = {}) {
     return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : fallback;
   };
   const now = int(q.now, Date.now(), Number.MAX_SAFE_INTEGER);
+  const exp = list(q.exp).filter((id) => id !== "any" && EXPERIENCE.some((b) => b.id === id));
   return {
     range: RANGES.some((r) => r.id === q.range) ? q.range : DEFAULT_RANGE,
-    exp: EXPERIENCE.some((b) => b.id === q.exp) ? q.exp : "any",
+    exp: exp.length ? exp : ["any"],
     roles: list(q.roles),
     modes: list(q.modes).filter((m) => WORK_MODES.some((x) => x.id === m)),
     cities: list(q.cities ?? q.city).filter((c) => c !== "all"),
@@ -108,7 +109,7 @@ export function normalizeQuery(q = {}) {
 export function queryToParams(q) {
   const p = new URLSearchParams();
   if (q.range && q.range !== DEFAULT_RANGE) p.set("range", q.range);
-  if (q.exp && q.exp !== "any") p.set("exp", q.exp);
+  if (q.exp?.length && !(q.exp.length === 1 && q.exp[0] === "any")) p.set("exp", [...q.exp].join(","));
   if (q.roles?.length) p.set("roles", [...q.roles].join(","));
   if (q.modes?.length) p.set("modes", [...q.modes].join(","));
   if (q.cities?.length) p.set("city", [...q.cities].join(","));
@@ -182,7 +183,7 @@ export function runQuery(data, query) {
     const t = posted[i];
     const mode = workModeOf(job);
     const okRange = q.range === "any" || t >= since;
-    const okExp = matchesExperience(job, q.exp);
+    const okExp = q.exp.includes("any") || q.exp.some((band) => matchesExperience(job, band));
     const okRole = !roles.size || roles.has(job.role);
     const okMode = !modes.size || modes.has(mode);
     const fails = !okRange + !okExp + !okRole + !okMode;

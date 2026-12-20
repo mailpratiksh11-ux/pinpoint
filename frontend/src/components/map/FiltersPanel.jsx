@@ -63,19 +63,30 @@ export default function FiltersPanel({
       <Facet
         id="experience"
         title="Experience"
-        hint="Years come from the job description. Where it gives none, they are estimated from the title."
+        hint="Years come from the job description. Where it gives none, they are estimated from the title. Pick as many bands as you like."
       >
-        {counts &&
-          EXPERIENCE.map((band) => (
+        {counts && (
+          <>
             <OptionButton
-              key={band.id}
-              id={band.id}
-              label={band.label}
-              value={counts.exp[band.id] ?? 0}
-              selected={filters.exp === band.id}
-              onClick={() => dispatch({ type: "patch", patch: { exp: band.id } })}
+              id="any"
+              label="Any experience"
+              value={counts.exp.any ?? 0}
+              selected={filters.exp.length === 0}
+              onClick={() => dispatch({ type: "patch", patch: { exp: [] } })}
             />
-          ))}
+            {EXPERIENCE.filter((band) => band.id !== "any").map((band) => (
+              <OptionButton
+                key={band.id}
+                id={band.id}
+                label={band.label}
+                value={counts.exp[band.id] ?? 0}
+                selected={filters.exp.includes(band.id)}
+                multi
+                onClick={() => dispatch({ type: "toggle", key: "exp", value: band.id })}
+              />
+            ))}
+          </>
+        )}
       </Facet>
 
       <Facet id="modes" title="Work mode">

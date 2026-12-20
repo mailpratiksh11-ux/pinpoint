@@ -7,8 +7,8 @@ export function activeFilters(filters, meta, rolesById, citiesById) {
   if (filters.range !== DEFAULT_RANGE) {
     list.push({ key: "range", label: RANGES.find((range) => range.id === filters.range)?.label ?? filters.range });
   }
-  if (filters.exp !== "any") {
-    list.push({ key: "exp", label: EXPERIENCE.find((band) => band.id === filters.exp)?.label ?? filters.exp });
+  for (const id of filters.exp) {
+    list.push({ key: `exp:${id}`, label: EXPERIENCE.find((band) => band.id === id)?.label ?? id });
   }
   for (const mode of filters.modes) {
     list.push({ key: `mode:${mode}`, label: WORK_MODES.find((item) => item.id === mode)?.label ?? mode });

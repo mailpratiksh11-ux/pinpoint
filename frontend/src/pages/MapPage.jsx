@@ -192,7 +192,8 @@ export default function MapPage() {
 
   const clearTag = (key) => {
     if (key === "range") dispatch({ type: "patch", patch: { range: DEFAULT_RANGE } });
-    else if (key === "exp") dispatch({ type: "patch", patch: { exp: "any" } });
+    else if (key === "exp") dispatch({ type: "patch", patch: { exp: [] } });
+    else if (key.startsWith("exp:")) dispatch({ type: "remove", key: "exp", value: key.slice(4) });
     else if (key.startsWith("role:")) dispatch({ type: "remove", key: "roles", value: key.slice(5) });
     else if (key.startsWith("group:")) {
       const group = key.slice(6);

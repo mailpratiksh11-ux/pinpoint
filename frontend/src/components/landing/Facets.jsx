@@ -28,11 +28,11 @@ export default function Facets() {
             <p>Dates come from the job board, so "today" means new today.</p>
           </a>
 
-          <a className="facet" href="map/?exp=3-5">
+          <a className="facet" href="map/?exp=1-3,3-5">
             <span className="facet-label">Experience</span>
             <span className="rows">
               {EXPERIENCE.map((label) => (
-                <b key={label} className={label === "3–5 years" ? "on" : undefined}>
+                <b key={label} className={label === "1–3 years" || label === "3–5 years" ? "on" : undefined}>
                   {label}
                 </b>
               ))}

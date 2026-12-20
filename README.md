@@ -417,7 +417,7 @@ Saved jobs are kept in the browser only.
 (older links that put these on `/` are forwarded to the map)
 
 - `range`: `today`, `24h`, `7d`, `30d` (default) or `any`
-- `exp`: `0-1`, `1-3`, `3-5`, `5-8` or `8+`
+- `exp`: `0-1`, `1-3`, `3-5`, `5-8` or `8+`, comma-separated for several bands
 - `mode`: `onsite`, `hybrid`, `remote` or `unknown`, comma-separated
 - `role`: family ids or group ids, comma-separated
 - `city`: city ids (`bengaluru`, `pune`, …) or `remote`, comma-separated for several
