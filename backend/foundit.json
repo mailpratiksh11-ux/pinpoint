@@ -11,6 +11,20 @@
     { "query": "python developer" },
     { "query": "devops engineer" },
     { "query": "data engineer" },
-    { "query": "react developer" }
+    { "query": "react developer" },
+    { "query": "product manager" },
+    { "query": "ui ux designer" },
+    { "query": "data analyst" },
+    { "query": "data scientist" },
+    { "query": "qa engineer" },
+    { "query": "security engineer" },
+    { "query": "android developer" },
+    { "query": "business analyst" },
+    { "query": "sales manager" },
+    { "query": "digital marketing" },
+    { "query": "customer support" },
+    { "query": "accountant" },
+    { "query": "operations manager" },
+    { "query": "human resources" }
   ]
 }

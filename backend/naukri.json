@@ -12,6 +12,20 @@
     { "keyword": "devops engineer", "jobAge": 30 },
     { "keyword": "data engineer", "jobAge": 30 },
     { "keyword": "react developer", "jobAge": 30 },
-    { "keyword": "sde", "jobAge": 30 }
+    { "keyword": "sde", "jobAge": 30 },
+    { "keyword": "product manager", "jobAge": 30 },
+    { "keyword": "ui ux designer", "jobAge": 30 },
+    { "keyword": "data analyst", "jobAge": 30 },
+    { "keyword": "data scientist", "jobAge": 30 },
+    { "keyword": "qa engineer", "jobAge": 30 },
+    { "keyword": "security engineer", "jobAge": 30 },
+    { "keyword": "android developer", "jobAge": 30 },
+    { "keyword": "business analyst", "jobAge": 30 },
+    { "keyword": "sales manager", "jobAge": 30 },
+    { "keyword": "digital marketing", "jobAge": 30 },
+    { "keyword": "customer support", "jobAge": 30 },
+    { "keyword": "accountant", "jobAge": 30 },
+    { "keyword": "operations manager", "jobAge": 30 },
+    { "keyword": "human resources", "jobAge": 30 }
   ]
 }

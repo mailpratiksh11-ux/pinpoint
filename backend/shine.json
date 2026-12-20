@@ -11,6 +11,20 @@
     { "q": "python developer" },
     { "q": "devops engineer" },
     { "q": "data engineer" },
-    { "q": "react developer" }
+    { "q": "react developer" },
+    { "q": "product manager" },
+    { "q": "ui ux designer" },
+    { "q": "data analyst" },
+    { "q": "data scientist" },
+    { "q": "qa engineer" },
+    { "q": "security engineer" },
+    { "q": "android developer" },
+    { "q": "business analyst" },
+    { "q": "sales manager" },
+    { "q": "digital marketing" },
+    { "q": "customer support" },
+    { "q": "accountant" },
+    { "q": "operations manager" },
+    { "q": "human resources" }
   ]
 }

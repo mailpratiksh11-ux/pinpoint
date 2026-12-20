@@ -33,7 +33,10 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-
 function jobKey(url) {
   try {
     const u = new URL(url);
-    return `${u.hostname.replace(/^www\./, "").toLowerCase()}${u.pathname.replace(/\/$/, "")}`;
+    const base = `${u.hostname.replace(/^www\./, "").toLowerCase()}${u.pathname.replace(/\/$/, "")}`;
+    // Indeed puts the job id in the query string (viewjob?jk=...), so keep it.
+    const jk = u.searchParams.get("jk");
+    return jk ? `${base}?jk=${jk}` : base;
   } catch {
     return String(url).toLowerCase();
   }

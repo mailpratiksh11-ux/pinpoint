@@ -206,8 +206,10 @@ range and a short description. No key of your own is needed.
 `location` is optional, and `jobAge` (days) keeps the list recent.
 
 - `NAUKRI=0` skips Naukri.
-- `pages` in `backend/naukri.json` is pages of 100 per search. The six starter
-  roles at two pages read up to about 1,200 jobs a refresh.
+- `pages` in `backend/naukri.json` is pages of 100 per search. The 25 searches
+  at three pages read up to about 7,500 jobs a refresh, covering engineering
+  plus product, design, data, QA, security, sales, marketing, support, finance,
+  operations and HR roles.
 - `NAUKRI_PAUSE_MS` (default `4000`) is the gap between pages. Naukri
   rate-limits bursts, and answers a too-fast request with `406` (recaptcha).
 - `jobAge: 30` matches the map's default "Last month" view, so every job it
@@ -225,8 +227,8 @@ needed, and no proxy.
 `location` is optional. Pages are requested with `start` in steps of 100.
 
 - `FOUNDIT=0` skips Foundit.
-- `pages` in `backend/foundit.json` is pages of about 100 per search. The five
-  starter roles at two pages read about 1,000 jobs a refresh.
+- `pages` in `backend/foundit.json` is pages of about 100 per search. The 24
+  searches at two pages read up to about 4,800 jobs a refresh.
 - `FOUNDIT_PAUSE_MS` (default `1200`) is the gap between pages.
 - The API returns a few related cards per page, so results are de-duplicated
   by Foundit's job id.
@@ -245,8 +247,10 @@ The feed names only the state, not the city, so `backend/indeed.json` lists one
 search per `keyword` and city, and each result is placed in the city searched.
 
 - `INDEED=0` skips Indeed.
-- `pages` in `backend/indeed.json` is pages of 100 per search. The starter
-  searches cover software roles across ten Indian cities.
+- `pages` in `backend/indeed.json` is pages of 100 per search. The 61 starter
+  searches cover software roles across ten Indian cities plus product, design,
+  data, QA, sales, marketing, support, finance, operations and HR roles across
+  the four largest.
 - `INDEED_PAUSE_MS` (default `1200`) is the gap between pages.
 - `INDEED_MAX_AGE_HOURS` (default `720`, a month) keeps old postings from
   filling the pages.

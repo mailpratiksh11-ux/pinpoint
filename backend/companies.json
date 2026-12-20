@@ -1025,6 +1025,161 @@
       "name": "SupportYourApp",
       "ats": "workable",
       "board": "supportyourapp"
+    },
+    {
+      "name": "Bosch",
+      "ats": "smartrecruiters",
+      "board": "boschgroup"
+    },
+    {
+      "name": "NielsenIQ",
+      "ats": "smartrecruiters",
+      "board": "nielseniq"
+    },
+    {
+      "name": "Sezzle",
+      "ats": "greenhouse",
+      "board": "sezzle"
+    },
+    {
+      "name": "Addepar",
+      "ats": "greenhouse",
+      "board": "addepar1"
+    },
+    {
+      "name": "Tether",
+      "ats": "recruitee",
+      "board": "tether"
+    },
+    {
+      "name": "iCapital",
+      "ats": "greenhouse",
+      "board": "icapitalnetwork"
+    },
+    {
+      "name": "Ubisoft",
+      "ats": "smartrecruiters",
+      "board": "ubisoft2"
+    },
+    {
+      "name": "FloQast",
+      "ats": "lever",
+      "board": "floqast"
+    },
+    {
+      "name": "Outreach",
+      "ats": "lever",
+      "board": "outreach"
+    },
+    {
+      "name": "Mixpanel",
+      "ats": "greenhouse",
+      "board": "mixpanel"
+    },
+    {
+      "name": "Sectigo",
+      "ats": "smartrecruiters",
+      "board": "sectigo"
+    },
+    {
+      "name": "Adyen",
+      "ats": "greenhouse",
+      "board": "adyen"
+    },
+    {
+      "name": "Office Hours",
+      "ats": "greenhouse",
+      "board": "officehours"
+    },
+    {
+      "name": "Bazaarvoice",
+      "ats": "lever",
+      "board": "bazaarvoice"
+    },
+    {
+      "name": "ICEYE",
+      "ats": "ashby",
+      "board": "iceye"
+    },
+    {
+      "name": "Ontic",
+      "ats": "ashby",
+      "board": "ontic"
+    },
+    {
+      "name": "LaunchDarkly",
+      "ats": "greenhouse",
+      "board": "launchdarkly"
+    },
+    {
+      "name": "Komodo Health",
+      "ats": "greenhouse",
+      "board": "komodohealth"
+    },
+    {
+      "name": "Acryl Data",
+      "ats": "greenhouse",
+      "board": "acryldata"
+    },
+    {
+      "name": "Coefficient",
+      "ats": "greenhouse",
+      "board": "coefficient"
+    },
+    {
+      "name": "Backblaze",
+      "ats": "greenhouse",
+      "board": "backblaze"
+    },
+    {
+      "name": "StarTree",
+      "ats": "greenhouse",
+      "board": "startree"
+    },
+    {
+      "name": "Resil Inc",
+      "ats": "lever",
+      "board": "resilinc"
+    },
+    {
+      "name": "Shakudo",
+      "ats": "lever",
+      "board": "shakudo"
+    },
+    {
+      "name": "ClickHouse",
+      "ats": "ashby",
+      "board": "clickhouse"
+    },
+    {
+      "name": "GigaML",
+      "ats": "ashby",
+      "board": "gigaml"
+    },
+    {
+      "name": "Cambly",
+      "ats": "ashby",
+      "board": "cambly"
+    },
+    {
+      "name": "Mythic AI",
+      "ats": "lever",
+      "board": "mythic-ai.com"
+    },
+    {
+      "name": "TripleLift",
+      "ats": "greenhouse",
+      "board": "triplelift"
+    },
+    {
+      "name": "AppZen",
+      "ats": "lever",
+      "board": "appzen"
+    },
+    {
+      "name": "Zomato",
+      "ats": "smartrecruiters",
+      "board": "zomato1"
     }
   ]
 }
