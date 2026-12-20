@@ -5,6 +5,7 @@ import { ago, escapeHtml, experienceLabel, freshness, postedMs, safeUrl } from "
 import { normalizeOffice, pinPosition } from "./pins.js";
 import { addBasemap } from "./basemap.js";
 import { NO_JOBS_AREA } from "./blankArea.js";
+import { INDIA_BOUNDS, INDIA_POLYGONS } from "./indiaShape.js";
 
 // leaflet.markercluster extends the global L, so it loads after L is set.
 window.L = L;
@@ -48,26 +49,44 @@ function popupHtml(company, office, city, total, jobs) {
  * when its popup opens: { total, jobs }.
  */
 export function createMap(element, { onCompany, loadPin }) {
-  const map = L.map(element, { zoomControl: true, worldCopyJump: true }).setView([20.6, 78.9], 5);
+  const map = L.map(element, { zoomControl: true, worldCopyJump: true, zoomSnap: 0.25 }).setView([22.5, 79], 5);
 
   // Place names come from our own data (cities with jobs) instead of the
   // basemap's label tiles, so neighbouring countries and their cities are not
   // named on the map.
   const stopBasemap = addBasemap(map, { labels: false });
 
-  // The base tiles still bake in a few country names, including Pakistan's,
-  // so cover that area with the land colour and leave a dry note in its place.
-  L.polygon(NO_JOBS_AREA, {
-    className: "map-blank",
-    interactive: false,
-    keyboard: false,
-    stroke: false,
-    fillOpacity: 1,
-  }).addTo(map);
+  // Esri's base tiles still bake in country labels and disputed dotted
+  // borders. Cover the part of Pakistan outside India's boundary with the land
+  // colour, then draw India's proper outline (Survey of India via DataMeet)
+  // over the basemap so the country looks right.
+  const noJobs = L.layerGroup().addTo(map);
+  for (const ring of NO_JOBS_AREA) {
+    L.polygon(ring, { className: "map-blank", interactive: false, keyboard: false, stroke: false, fillOpacity: 1 }).addTo(noJobs);
+  }
+
+  const india = L.layerGroup().addTo(map);
+  const indiaLayers = INDIA_POLYGONS.map((ring) =>
+    L.polygon(ring, {
+      className: "map-india",
+      interactive: false,
+      keyboard: false,
+      weight: 1.1,
+      opacity: 1,
+      fillOpacity: 1,
+    }).addTo(india),
+  );
+  // Fill over the basemap's dotted borders and state labels at country zoom;
+  // when zoomed into a region keep only the outline so streets and places show.
+  const updateIndia = () => {
+    const fill = map.getZoom() < 8 ? 1 : 0;
+    for (const layer of indiaLayers) layer.setStyle({ fillOpacity: fill });
+  };
+  updateIndia();
 
   // The area with no jobs gets a dry note where the labels used to be.
-  L.marker([30.0, 69.4], {
-    icon: L.divIcon({ className: "map-nowhere", html: "<span>Who wants a job here? Nobody.</span>", iconSize: [0, 0] }),
+  L.marker([29.2, 72.5], {
+    icon: L.divIcon({ className: "map-nowhere", html: "<span>Who wants a job here?<br>Nobody.</span>", iconSize: [0, 0] }),
     interactive: false,
     keyboard: false,
   }).addTo(map);
@@ -80,7 +99,7 @@ export function createMap(element, { onCompany, loadPin }) {
     const zoom = map.getZoom();
     for (const marker of placeMarkers) {
       const el = marker.getElement();
-      if (el) el.style.display = zoom >= marker.minZoom ? "" : "none";
+      if (el) el.style.display = zoom >= marker.minZoom && zoom <= (marker.maxZoom ?? 99) ? "" : "none";
     }
   };
   function syncPlaces(citiesById) {
@@ -88,6 +107,15 @@ export function createMap(element, { onCompany, loadPin }) {
     placesFor = citiesById;
     places.clearLayers();
     placeMarkers = [];
+    const country = L.marker([23.6, 79.2], {
+      icon: L.divIcon({ className: "map-place map-country", html: "<span>India</span>", iconSize: [0, 0] }),
+      interactive: false,
+      keyboard: false,
+    });
+    country.minZoom = 0;
+    country.maxZoom = 7.99;
+    country.addTo(places);
+    placeMarkers.push(country);
     for (const city of citiesById.values()) {
       if (!Number.isFinite(city.lat) || !Number.isFinite(city.lng)) continue;
       const marker = L.marker([city.lat, city.lng], {
@@ -102,6 +130,7 @@ export function createMap(element, { onCompany, loadPin }) {
     updatePlaces();
   }
   map.on("zoomend", updatePlaces);
+  map.on("zoomend", updateIndia);
 
   const cluster = L.markerClusterGroup({
     showCoverageOnHover: false,
@@ -194,21 +223,35 @@ export function createMap(element, { onCompany, loadPin }) {
     hot?.classList.add("is-hot");
   }
 
+  /** Frame the whole country when no city is chosen. */
+  function fitIndia() {
+    map.invalidateSize();
+    const size = map.getSize();
+    if (!size.x || !size.y) return;
+    map.fitBounds(L.latLngBounds(INDIA_BOUNDS), { padding: [10, 10], animate: false });
+  }
+
   /** Frame the chosen cities: one city zooms in, several fit together. */
   function fitCities(cities) {
     const list = cities.filter(Boolean);
-    if (!list.length) return;
+    if (!list.length) {
+      fitIndia();
+      return;
+    }
     // The pane may have been hidden or resized since the map was created.
     map.invalidateSize();
     if (list.length === 1) map.flyTo([list[0].lat, list[0].lng], 11, { duration: 0.8 });
     else map.flyToBounds(L.latLngBounds(list.map((c) => [c.lat, c.lng])), { padding: [48, 48], maxZoom: 10, duration: 0.8 });
   }
 
+  fitIndia();
+
   return {
     render,
     locate,
     highlight,
     fitCities,
+    fitIndia,
     resize: () => map.invalidateSize(),
     destroy: () => {
       element.removeEventListener("click", onElementClick);

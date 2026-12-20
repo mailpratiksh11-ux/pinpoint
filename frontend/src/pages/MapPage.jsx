@@ -104,6 +104,7 @@ export default function MapPage() {
       // On phones the map was hidden while the filters were chosen, so frame them now.
       const chosen = filtersRef.current.cities.map((city) => citiesById.get(city)).filter(Boolean);
       if (chosen.length) controller.current?.fitCities(chosen);
+      else controller.current?.fitIndia();
     });
     return () => cancelAnimationFrame(id);
   }, [view, controller, citiesById]);

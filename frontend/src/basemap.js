@@ -4,7 +4,7 @@ import { currentTheme } from "./theme.js";
 // Esri's grey basemaps, light and dark, which need no key. Each has a base
 // layer and a labels layer drawn on top.
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
-const ATTRIBUTION = "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors";
+const ATTRIBUTION = "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors &middot; Boundary: DataMeet";
 const SET = {
   light: ["World_Light_Gray_Base", "World_Light_Gray_Reference"],
   dark: ["World_Dark_Gray_Base", "World_Dark_Gray_Reference"],
