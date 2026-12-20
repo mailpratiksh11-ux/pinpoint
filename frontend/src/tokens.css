@@ -39,6 +39,7 @@
   --cluster-ink: #f6f2e6;
   --cluster-edge: rgba(251, 249, 243, 0.9);
   --map-bg: #e7e1d4;
+  --map-land: #efefef; /* matches Esri's light base land, for the blank patch */
   --pin-edge: #fbf9f3;
   --pin-halo: transparent;
   --fresh-0: #c23a10; /* posted today */
@@ -113,6 +114,7 @@
   --cluster-ink: #f1ede0;
   --cluster-edge: rgba(244, 240, 228, 0.22);
   --map-bg: #0e120e;
+  --map-land: #1b1b1d; /* Esri's dark base land after the tile filter */
   --pin-edge: #0e120e;
   --pin-halo: rgba(255, 255, 255, 0.14);
   --fresh-0: #ff7448;

@@ -518,6 +518,27 @@ select {
   transition: transform 120ms ease-out;
 }
 .cluster.has-today { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 0 2px var(--fresh-0); }
+
+/* Place names are drawn from our data (cities that have jobs), not the
+   basemap's label tiles. The note over the empty region uses the same style. */
+.map-place, .map-nowhere { background: none; border: 0; }
+.map-blank { fill: var(--map-land); stroke: none; }
+.map-place span, .map-nowhere span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  white-space: nowrap; pointer-events: none;
+  font-family: var(--font-body); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.01em; color: #4c483f;
+  text-shadow: 0 0 3px #f4f2ec, 0 0 3px #f4f2ec, 0 0 1px #f4f2ec;
+}
+.map-nowhere span {
+  font-size: 12px; font-weight: 500; font-style: italic;
+  letter-spacing: 0.02em; color: #6e685c;
+}
+:root[data-theme="dark"] .map-place span {
+  color: #cbc8bc;
+  text-shadow: 0 0 3px #101310, 0 0 3px #101310, 0 0 1px #101310;
+}
+:root[data-theme="dark"] .map-nowhere span { color: #b8b5a9; }
 .pin.is-hot, .cluster.is-hot { transform: scale(1.35); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fresh-0) 40%, transparent); }
 
 .leaflet-control-zoom.leaflet-bar {

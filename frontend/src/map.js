@@ -4,6 +4,7 @@ import "leaflet.markercluster/dist/MarkerCluster.css";
 import { ago, escapeHtml, experienceLabel, freshness, postedMs, safeUrl } from "./format.js";
 import { normalizeOffice, pinPosition } from "./pins.js";
 import { addBasemap } from "./basemap.js";
+import { NO_JOBS_AREA } from "./blankArea.js";
 
 // leaflet.markercluster extends the global L, so it loads after L is set.
 window.L = L;
@@ -49,7 +50,58 @@ function popupHtml(company, office, city, total, jobs) {
 export function createMap(element, { onCompany, loadPin }) {
   const map = L.map(element, { zoomControl: true, worldCopyJump: true }).setView([20.6, 78.9], 5);
 
-  const stopBasemap = addBasemap(map);
+  // Place names come from our own data (cities with jobs) instead of the
+  // basemap's label tiles, so neighbouring countries and their cities are not
+  // named on the map.
+  const stopBasemap = addBasemap(map, { labels: false });
+
+  // The base tiles still bake in a few country names, including Pakistan's,
+  // so cover that area with the land colour and leave a dry note in its place.
+  L.polygon(NO_JOBS_AREA, {
+    className: "map-blank",
+    interactive: false,
+    keyboard: false,
+    stroke: false,
+    fillOpacity: 1,
+  }).addTo(map);
+
+  // The area with no jobs gets a dry note where the labels used to be.
+  L.marker([30.0, 69.4], {
+    icon: L.divIcon({ className: "map-nowhere", html: "<span>Who wants a job here? Nobody.</span>", iconSize: [0, 0] }),
+    interactive: false,
+    keyboard: false,
+  }).addTo(map);
+
+  const places = L.layerGroup().addTo(map);
+  let placeMarkers = [];
+  let placesFor = null;
+  const minZoomFor = (jobs) => (jobs >= 1500 ? 4 : jobs >= 400 ? 5 : jobs >= 120 ? 6 : jobs >= 30 ? 7 : 8);
+  const updatePlaces = () => {
+    const zoom = map.getZoom();
+    for (const marker of placeMarkers) {
+      const el = marker.getElement();
+      if (el) el.style.display = zoom >= marker.minZoom ? "" : "none";
+    }
+  };
+  function syncPlaces(citiesById) {
+    if (placesFor === citiesById) return;
+    placesFor = citiesById;
+    places.clearLayers();
+    placeMarkers = [];
+    for (const city of citiesById.values()) {
+      if (!Number.isFinite(city.lat) || !Number.isFinite(city.lng)) continue;
+      const marker = L.marker([city.lat, city.lng], {
+        icon: L.divIcon({ className: "map-place", html: `<span>${escapeHtml(city.name)}</span>`, iconSize: [0, 0] }),
+        interactive: false,
+        keyboard: false,
+      });
+      marker.minZoom = minZoomFor(city.jobs ?? 0);
+      marker.addTo(places);
+      placeMarkers.push(marker);
+    }
+    updatePlaces();
+  }
+  map.on("zoomend", updatePlaces);
 
   const cluster = L.markerClusterGroup({
     showCoverageOnHover: false,
@@ -86,6 +138,7 @@ export function createMap(element, { onCompany, loadPin }) {
    * with `companies` for names and offices and `citiesById` for positions.
    */
   function render(pins, companies, citiesById) {
+    syncPlaces(citiesById);
     markers.clear();
     const layer = [];
     for (const pin of pins ?? []) {
