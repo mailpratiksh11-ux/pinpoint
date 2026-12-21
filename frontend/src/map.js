@@ -84,8 +84,9 @@ export function createMap(element, { onCompany, loadPin }) {
   };
   updateIndia();
 
-  // The area with no jobs gets a dry note where the labels used to be.
-  L.marker([29.2, 72.5], {
+  // The area with no jobs gets a dry note where the labels used to be. Keep it
+  // well inside Pakistan (not on the border) so it never sits over India.
+  L.marker([32.0, 71.0], {
     icon: L.divIcon({ className: "map-nowhere", html: "<span>Who wants a job here?<br>Nobody.</span>", iconSize: [0, 0] }),
     interactive: false,
     keyboard: false,

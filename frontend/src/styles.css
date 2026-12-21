@@ -546,6 +546,11 @@ select {
   text-shadow: 0 0 3px #101310, 0 0 3px #101310, 0 0 1px #101310;
 }
 :root[data-theme="dark"] .map-nowhere span { color: #b8b5a9; }
+/* Pakistan is only a narrow strip when the whole country is framed on a
+   phone, so let the note wrap inside it instead of spilling over India. */
+@media (max-width: 760px) {
+  .map-nowhere span { white-space: normal; width: 66px; font-size: 10px; }
+}
 .pin.is-hot, .cluster.is-hot { transform: scale(1.35); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fresh-0) 40%, transparent); }
 
 .leaflet-control-zoom.leaflet-bar {
