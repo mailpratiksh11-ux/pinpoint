@@ -13,6 +13,7 @@ import { dirname, extname, join, normalize, sep } from "node:path";
 import { config } from "./config.mjs";
 import { refreshJobs, placeOffices, buildSummary } from "./refresh.mjs";
 import { runQuery, buildMeta, paramsToQuery } from "../../shared/query.js";
+import { buildSeoIndex, renderSeoPage, renderSitemap, isSeoRequest } from "./seo.mjs";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -52,6 +53,9 @@ async function loadCache() {
     cache = null;
   }
 }
+
+/** Search-page index for the current dataset, built once per refresh. */
+const seoIndex = () => (cache.seoIndex ??= buildSeoIndex(cache.data));
 
 function refresh() {
   refreshing ??= refreshJobs()
@@ -283,6 +287,29 @@ const server = createServer(async (req, res) => {
   if (pathname === "/ads.txt") {
     if (!config.ads) return send(res, 404, "Not found");
     return send(res, 200, req.method === "HEAD" ? undefined : adsTxt(), { "content-type": "text/plain; charset=utf-8" });
+  }
+
+  // Search landing pages (/jobs/..., /companies/...) and the sitemap are
+  // rendered by the server from the same data the API serves. See seo.mjs.
+  if ((req.method === "GET" || req.method === "HEAD") && isSeoRequest(pathname)) {
+    if (!cache) {
+      refresh().catch(() => {});
+      res.setHeader("retry-after", "5");
+      const loading = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Pinpoint: loading jobs</title></head><body><p>Jobs are still loading. <a href="/jobs/">Try again</a> in a few seconds.</p></body></html>`;
+      return send(res, 503, req.method === "HEAD" ? undefined : loading, { "content-type": TYPES[".html"], "cache-control": "no-store" });
+    }
+    if (pathname === "/sitemap.xml") {
+      const xml = (cache.sitemap ??= renderSitemap(seoIndex(), config.siteUrl));
+      return send(res, 200, req.method === "HEAD" ? undefined : xml, { "content-type": TYPES[".xml"], "cache-control": "public, max-age=3600" });
+    }
+    const page = renderSeoPage(seoIndex(), cache.data, pathname, url.search, config.siteUrl);
+    if (page) {
+      if (page.redirect) return send(res, 301, undefined, { location: page.redirect });
+      return send(res, page.status, req.method === "HEAD" ? undefined : page.html, {
+        "content-type": TYPES[".html"],
+        "cache-control": page.status === 200 ? "public, max-age=300, stale-while-revalidate=600" : "no-store",
+      });
+    }
   }
 
   if ((req.method === "GET" || req.method === "HEAD") && existsSync(config.frontendDist)) {

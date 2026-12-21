@@ -82,6 +82,8 @@ export const config = {
   seedUrl: process.env.SEED_URL ?? "https://mailpratiksh11-ux.github.io/pinpoint/jobs.json",
   /** The built frontend. When the folder exists the backend serves it too. */
   frontendDist: process.env.FRONTEND_DIST ?? join(backendRoot, "..", "frontend", "dist"),
+  /** Public origin, used for canonical URLs, structured data and the sitemap. */
+  siteUrl: (process.env.SITE_URL ?? "https://pinpoint.heypratikk.com").replace(/\/$/, ""),
   /**
    * Google AdSense. Unset (the default) means no ads, no ad script and no
    * cookie notice. ADSENSE_CLIENT is the publisher id, "ca-pub-" + 16 digits;

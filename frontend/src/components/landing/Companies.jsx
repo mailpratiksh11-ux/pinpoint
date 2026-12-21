@@ -17,9 +17,14 @@ export default function Companies({ summary }) {
           <p className="section-lede" id="companies-lede">
             {lede}
           </p>
-          <a className="text-link" href="map/">
-            See every company on the map <span aria-hidden="true">→</span>
-          </a>
+          <div className="section-links">
+            <a className="text-link" href="companies/">
+              All companies hiring <span aria-hidden="true">→</span>
+            </a>
+            <a className="text-link" href="map/">
+              See every company on the map <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
         <ol className="company-grid">
           {companies.map((company) => (

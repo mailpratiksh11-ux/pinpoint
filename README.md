@@ -73,6 +73,23 @@ CORS_ORIGIN=https://jobs.example.com npm start          # backend
 | `GET /api/health`   | When the jobs were fetched and whether a fetch is running.      |
 | `POST /api/refresh` | Fetch the job boards now. Within 10 minutes of the last fetch it returns the current data instead. |
 
+### Search pages
+
+The server also renders plain HTML for search engines from the same job data
+(`backend/src/seo.mjs`), with canonical URLs, breadcrumb and job-list
+structured data, and links into the map:
+
+- `/jobs/` — every city and role
+- `/jobs/<city>/` — e.g. `/jobs/bengaluru/`
+- `/jobs/<role>/` — e.g. `/jobs/eng-backend/`
+- `/jobs/<role>/<city>/` — e.g. `/jobs/eng-backend/bengaluru/`
+- `/companies/` and `/companies/<slug>/`
+
+Pages with too few jobs are marked `noindex` and left out of the generated
+`/sitemap.xml`. `/jobs/<city>` and `/companies/<slug>` redirect to the trailing
+slash form, and the reversed `/jobs/<city>/<role>/` redirects to the canonical
+role-then-city URL.
+
 Settings, as environment variables:
 
 | Variable                   | Default               | Meaning                                            |
@@ -83,6 +100,7 @@ Settings, as environment variables:
 | `REFRESH_TOKEN`            | none                  | If set, `POST /api/refresh` needs header `x-refresh-token` |
 | `CORS_ORIGIN`              | `*`                   | Site allowed to call the API                       |
 | `FRONTEND_DIST`            | `../frontend/dist`    | Built site to serve, if the folder exists          |
+| `SITE_URL`                 | `https://pinpoint.heypratikk.com` | Public origin used in canonical URLs and the sitemap |
 
 Set `REFRESH_TOKEN` on a public server, so strangers can't trigger fetches.
 

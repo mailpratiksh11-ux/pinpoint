@@ -11,6 +11,8 @@ export default function Footer() {
           </div>
           <nav className="footer-links" aria-label="Footer">
             <a href="map/">Open the map</a>
+            <a href="jobs/">Jobs by city</a>
+            <a href="companies/">Companies</a>
             <a href="#cities">Cities</a>
             <a href="#filters">Filters</a>
             <a href="#sources">Sources</a>

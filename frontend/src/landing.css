@@ -294,6 +294,7 @@ h2 {
   font-size: 15px; line-height: 1.62;
   color: var(--ink-soft);
 }
+.section-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 
 /* Cities: a numbered ladder. */
 .city-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }

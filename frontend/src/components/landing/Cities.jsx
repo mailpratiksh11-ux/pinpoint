@@ -12,6 +12,9 @@ export default function Cities({ summary }) {
           <p className="eyebrow">01 / Cities</p>
           <h2>Where the jobs are</h2>
           <p className="section-lede">Open roles by city, and how many were posted in the last seven days.</p>
+          <a className="text-link" href="jobs/">
+            Browse jobs by city and role <span aria-hidden="true">→</span>
+          </a>
         </div>
         <ol className="city-list">
           {cities.map((city, index) => (
