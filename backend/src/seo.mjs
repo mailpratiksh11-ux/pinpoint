@@ -924,10 +924,10 @@ export const isSeoRequest = (pathname) => isSeoPath(pathname) || pathname === "/
 
 const escXml = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
-export function renderSitemap(index, siteUrl) {
+function sitemapEntries(index) {
   const lastmod = (index.generatedAt ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10);
   const urls = [];
-  const add = (path, changefreq, priority) => urls.push({ loc: `${siteUrl}${path}`, changefreq, priority, lastmod });
+  const add = (path, changefreq, priority) => urls.push({ path, changefreq, priority, lastmod });
 
   add("/", "daily", "1.0");
   add("/map/", "daily", "0.9");
@@ -938,6 +938,16 @@ export function renderSitemap(index, siteUrl) {
   add("/companies/", "daily", "0.6");
   for (const c of index.companies) if (c.jobs >= MIN_COMPANY_JOBS && c.slug) add(`/companies/${c.slug}/`, "daily", "0.5");
   add("/privacy/", "yearly", "0.1");
+  return urls;
+}
+
+/** Every indexable URL in the sitemap, for search engines that accept pushes (IndexNow). */
+export function sitemapLocations(index, siteUrl) {
+  return sitemapEntries(index).map((u) => `${siteUrl}${u.path}`);
+}
+
+export function renderSitemap(index, siteUrl) {
+  const urls = sitemapEntries(index).map((u) => ({ ...u, loc: `${siteUrl}${u.path}` }));
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

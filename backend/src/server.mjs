@@ -13,7 +13,8 @@ import { dirname, extname, join, normalize, sep } from "node:path";
 import { config } from "./config.mjs";
 import { refreshJobs, placeOffices, buildSummary } from "./refresh.mjs";
 import { runQuery, buildMeta, paramsToQuery } from "../../shared/query.js";
-import { buildSeoIndex, renderSeoPage, renderSitemap, isSeoRequest } from "./seo.mjs";
+import { buildSeoIndex, renderSeoPage, renderSitemap, sitemapLocations, isSeoRequest } from "./seo.mjs";
+import { notifyIndexNow } from "./indexnow.mjs";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -54,6 +55,11 @@ async function loadCache() {
   }
 }
 
+/** Push the latest sitemap to IndexNow (the helper rate-limits itself). */
+const announcePages = () => {
+  if (cache) notifyIndexNow(sitemapLocations(seoIndex(), config.siteUrl));
+};
+
 /** Search-page index for the current dataset, built once per refresh. */
 const seoIndex = () => (cache.seoIndex ??= buildSeoIndex(cache.data));
 
@@ -63,6 +69,7 @@ function refresh() {
       lastRefreshAt = Date.now();
       await loadCache();
       console.log(`Fetched ${result.jobs} jobs from ${result.companies} companies, ${result.errors.length} boards failed`);
+      announcePages();
       placeOfficesInBackground();
       return result;
     })
@@ -289,6 +296,11 @@ const server = createServer(async (req, res) => {
     return send(res, 200, req.method === "HEAD" ? undefined : adsTxt(), { "content-type": "text/plain; charset=utf-8" });
   }
 
+  // IndexNow proves ownership of the host with a plain key file at the root.
+  if ((req.method === "GET" || req.method === "HEAD") && config.indexNowKey && pathname === `/${config.indexNowKey}.txt`) {
+    return send(res, 200, req.method === "HEAD" ? undefined : config.indexNowKey, { "content-type": TYPES[".txt"], "cache-control": "public, max-age=3600" });
+  }
+
   // Search landing pages (/jobs/..., /companies/...) and the sitemap are
   // rendered by the server from the same data the API serves. See seo.mjs.
   if ((req.method === "GET" || req.method === "HEAD") && isSeoRequest(pathname)) {
@@ -323,6 +335,7 @@ server.listen(config.port, async () => {
   console.log(`API running at http://localhost:${config.port}/api/jobs`);
   if (existsSync(config.frontendDist)) console.log(`Site running at http://localhost:${config.port}`);
   await loadSeed();
+  announcePages();
   if (dataAgeHours() > config.refreshHours) {
     console.log("Job data is missing or old, fetching now…");
     refresh().catch((e) => console.error("Fetch failed:", e));

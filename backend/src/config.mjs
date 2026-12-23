@@ -84,6 +84,9 @@ export const config = {
   frontendDist: process.env.FRONTEND_DIST ?? join(backendRoot, "..", "frontend", "dist"),
   /** Public origin, used for canonical URLs, structured data and the sitemap. */
   siteUrl: (process.env.SITE_URL ?? "https://pinpoint.heypratikk.com").replace(/\/$/, ""),
+  /** IndexNow ownership key, served at /<key>.txt and sent to Bing and Yandex. */
+  indexNowKey: (process.env.INDEXNOW_KEY ?? "7f3a9c2e4b8d1f6a0c5e9b2d4f7a1c3e").trim(),
+  indexNowEnabled: Number(process.env.INDEXNOW ?? 1) > 0,
   /**
    * Google AdSense. Unset (the default) means no ads, no ad script and no
    * cookie notice. ADSENSE_CLIENT is the publisher id, "ca-pub-" + 16 digits;

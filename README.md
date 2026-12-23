@@ -90,6 +90,11 @@ Pages with too few jobs are marked `noindex` and left out of the generated
 slash form, and the reversed `/jobs/<city>/<role>/` redirects to the canonical
 role-then-city URL.
 
+On startup and at most twice a day after a refresh, the server pushes the same
+URLs to IndexNow (`backend/src/indexnow.mjs`), which Bing and Yandex read
+directly; the ownership key is served at `/<key>.txt`. Google ignores IndexNow
+and finds the pages through the sitemap.
+
 Settings, as environment variables:
 
 | Variable                   | Default               | Meaning                                            |
@@ -101,6 +106,8 @@ Settings, as environment variables:
 | `CORS_ORIGIN`              | `*`                   | Site allowed to call the API                       |
 | `FRONTEND_DIST`            | `../frontend/dist`    | Built site to serve, if the folder exists          |
 | `SITE_URL`                 | `https://pinpoint.heypratikk.com` | Public origin used in canonical URLs and the sitemap |
+| `INDEXNOW_KEY`             | built-in 32-char key  | IndexNow ownership key, served at `/<key>.txt`     |
+| `INDEXNOW`                 | `1`                   | Set to `0` to skip IndexNow pings                  |
 
 Set `REFRESH_TOKEN` on a public server, so strangers can't trigger fetches.
 
